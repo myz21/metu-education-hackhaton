@@ -1,6 +1,7 @@
 using Kopru.Domain.Assignments;
 using Kopru.Domain.Students;
 using Kopru.Domain.Texts;
+using Kopru.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace Kopru.Application.Abstractions;
@@ -11,6 +12,7 @@ public interface IAppDbContext
     DbSet<Student> Students { get; }
     DbSet<Text> Texts { get; }
     DbSet<Assignment> Assignments { get; }
+    DbSet<User> Users { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 }

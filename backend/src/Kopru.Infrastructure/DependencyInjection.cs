@@ -33,6 +33,9 @@ public static class DependencyInjection
                 c.Timeout = TimeSpan.FromSeconds(60); // LLM uyarlaması uzun sürebilir
             });
 
+        services.AddSingleton<IPasswordHasher, Auth.IdentityPasswordHasher>();
+        services.AddSingleton<ITokenService, Auth.JwtTokenService>();
+
         services.AddSignalR();
         services.AddScoped<IClassNotifier, SignalRClassNotifier>();
         return services;

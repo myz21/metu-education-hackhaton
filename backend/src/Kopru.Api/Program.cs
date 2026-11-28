@@ -4,7 +4,11 @@ using Kopru.Api.Endpoints;
 using Kopru.Application;
 using Kopru.Infrastructure;
 using Kopru.Infrastructure.Persistence;
+using Kopru.Application.Abstractions;
+using Kopru.Infrastructure.Auth;
 using Kopru.Infrastructure.Realtime;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +18,24 @@ builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
     o.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
 });
+
+// Kimlik doğrulama: girişte verilen JWT her istekte Authorization başlığıyla gelir
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>
+{
+    o.MapInboundClaims = false;
+    o.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidIssuer = builder.Configuration["Jwt:Issuer"] ?? "kopru",
+        ValidAudience = builder.Configuration["Jwt:Issuer"] ?? "kopru",
+        IssuerSigningKey = JwtTokenService.SigningKey(builder.Configuration),
+        RoleClaimType = System.Security.Claims.ClaimTypes.Role,
+        NameClaimType = System.Security.Claims.ClaimTypes.Name,
+    };
+});
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("Teacher", p => p.RequireRole("teacher"));
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -29,6 +51,8 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.UseMiddleware<ErrorMapping>();
 app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {
@@ -41,10 +65,11 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await db.Database.EnsureCreatedAsync();
-    await DemoSeed.SeedAsync(db);
+    await DemoSeed.SeedAsync(db, scope.ServiceProvider.GetRequiredService<IPasswordHasher>());
 }
 
-var api = app.MapGroup("/api");
+app.MapAuthEndpoints();
+var api = app.MapGroup("/api").RequireAuthorization();
 api.MapStudentEndpoints();
 api.MapTextEndpoints();
 api.MapAssignmentEndpoints();

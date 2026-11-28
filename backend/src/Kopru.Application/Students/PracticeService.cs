@@ -7,12 +7,13 @@ namespace Kopru.Application.Students;
 
 /// <summary>
 /// TİD pratik: öğrenci tek bir kelimenin işaretini dener. Hedef kelime ve öğrencinin
-/// bildiği 3 kelime aday olur. Pratik, kelime durumunu değiştirmez (sadece sorular değiştirir).
+/// bildiği 3 kelime aday olur. Pratik, kelime durumunu değiştirmez (sadece sorular değiştirir), ama doğru işaret puan kazandırır.
 /// </summary>
-public class PracticeService(IAppDbContext db, IMlService ml)
+public class PracticeService(IAppDbContext db, IMlService ml, ICurrentUser currentUser)
 {
     public async Task<PracticeResultDto> PracticeAsync(string studentId, PracticeRequest request, CancellationToken ct)
     {
+        currentUser.EnsureCanAccessStudent(studentId);
         var student = await db.Students.Include(s => s.Words).FirstOrDefaultAsync(s => s.Id == studentId, ct)
             ?? throw new NotFoundException($"Öğrenci bulunamadı: {studentId}");
 
@@ -23,7 +24,14 @@ public class PracticeService(IAppDbContext db, IMlService ml)
         candidates.AddRange(distractors);
 
         var recognition = await ml.RecognizeAsync(new MlRecognizeRequest(request.Frames, candidates), ct);
-        return new PracticeResultDto(recognition.Prediction, recognition.Prediction == target, recognition.Confidence);
+        var correct = recognition.Prediction == target;
+        if (correct)
+        {
+            student.RecordCorrectSign();
+            student.AddXp(XpRules.PracticeSuccess, Clock.Today);
+            await db.SaveChangesAsync(ct);
+        }
+        return new PracticeResultDto(recognition.Prediction, correct, recognition.Confidence);
     }
 
     /// <summary>Kökü AUTSL işaret adına çevirir: öğretmen → ogretmen</summary>

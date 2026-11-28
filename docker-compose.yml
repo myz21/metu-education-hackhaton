@@ -16,6 +16,7 @@ services:
     environment:
       ConnectionStrings__Kopru: "Host=db;Database=kopru;Username=kopru;Password=kopru"
       Ml__UseMock: "true"
+      Jwt__Key: "${JWT_KEY:?JWT_KEY ortam değişkeni gerekli (en az 32 karakter)}"
       Ml__BaseUrl: "http://ml:8000/ml/"
     ports:
       - "5000:5000"

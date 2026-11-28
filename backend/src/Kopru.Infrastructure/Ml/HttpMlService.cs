@@ -36,9 +36,25 @@ public class HttpMlService(HttpClient http) : IMlService
     {
         var body = new { frames = request.Frames, candidates = request.Candidates };
         var response = await http.PostAsJsonAsync("recognize", body, Json, ct);
+        // ML servisi kaydı reddederse (ör. kişi kadrajda değil) 422 ve Türkçe sebep döner: öğrenciye "tekrar dene"
+        if ((int)response.StatusCode == 422)
+            throw new UnprocessableException(await ReadDetailAsync(response, ct) ?? "İşaret tanınamadı. Tekrar dene.");
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadFromJsonAsync<MlRecognition>(Json, ct)
             ?? throw new InvalidOperationException("ML servisi boş cevap döndü.");
+    }
+
+    private static async Task<string?> ReadDetailAsync(HttpResponseMessage response, CancellationToken ct)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+            return doc.RootElement.TryGetProperty("detail", out var d) && d.ValueKind == JsonValueKind.String ? d.GetString() : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
     }
 
     private record AdaptResponse(List<Word> Words, List<Question> Questions, double NewWordRatio);

@@ -20,7 +20,7 @@ interface Props {
 function Guide() {
   return (
     <svg className={styles.guide} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <g fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="10 8" opacity="0.85">
+      <g fill="none" stroke="#14b8a6" strokeWidth="3" strokeDasharray="10 8" opacity="0.9">
         <ellipse cx="200" cy="92" rx="36" ry="44" />
         <path d="M110 300 C 112 200, 150 160, 200 158 C 250 160, 288 200, 290 300" />
         <rect x="40" y="150" width="90" height="110" rx="4" />
@@ -64,7 +64,7 @@ export function SignAnswer({ assignmentId, questionId, onAnswered }: Props) {
   if (state === "off") {
     return (
       <div className={styles.panel}>
-        <Button size="large" block onClick={start}>
+        <Button variant="tid" size="large" block onClick={start}>
           <Hand size={26} aria-hidden="true" /> İşaretle cevapla
         </Button>
       </div>
@@ -89,19 +89,25 @@ export function SignAnswer({ assignmentId, questionId, onAnswered }: Props) {
       <div className={styles.frame}>
         <video ref={videoRef} autoPlay playsInline muted />
         {phase === "ready" && <Guide />}
+        {(phase === "ready" || phase === "countdown") && state === "on" && (
+          <span className={styles.live}><span className={styles.dot} aria-hidden="true" /> Kamera açık</span>
+        )}
         {phase === "countdown" && count > 0 && (
           <div className={styles.overlay}><span key={count} className={styles.count}>{count}</span></div>
         )}
         {phase === "recording" && (
           <>
-            <span className={styles.rec}><Video size={18} aria-hidden="true" /> Kayıt</span>
-            <span className={styles.recBar} style={recStyle} />
+            <span className={`${styles.live} ${styles.rec}`}><span className={styles.dot} aria-hidden="true" /> Kayıt</span>
+            <div className={styles.strip} style={recStyle}>
+              <span className={styles.stripTop}><Video size={16} aria-hidden="true" /> İşaretini yap</span>
+              <div className={styles.progress}><span /></div>
+            </div>
           </>
         )}
         {(phase === "recognizing" || state === "starting") && (
-          <div className={styles.overlay}>
-            <span className={styles.status} role="status">
-              <LoaderCircle size={32} className={styles.spin} aria-hidden="true" />
+          <div className={styles.strip} role="status">
+            <span className={styles.stripTop}>
+              <LoaderCircle size={18} className={styles.spin} aria-hidden="true" />
               {state === "starting" ? "Kamera açılıyor" : "İşaretin tanınıyor"}
             </span>
           </div>
@@ -109,7 +115,7 @@ export function SignAnswer({ assignmentId, questionId, onAnswered }: Props) {
       </div>
       {phase === "ready" && state === "on" && (
         <div className={styles.controls}>
-          <Button size="large" block onClick={() => { setCount(3); setPhase("countdown"); }}>
+          <Button variant="tid" size="large" block onClick={() => { setCount(3); setPhase("countdown"); }}>
             Hazırım
           </Button>
           <Button size="large" variant="secondary" onClick={stop} aria-label="Kamerayı kapat">

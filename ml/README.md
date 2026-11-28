@@ -46,7 +46,8 @@ Ml__BaseUrl=http://127.0.0.1:8000/ml/        # docker-compose içinde: http://ml
 | GET | `/ml/health` | `{"status": "ready", "word_count": 226, ...}` |
 | GET | `/ml/words` | Modelin tanıdığı 226 AUTSL kelimesi (Türkçe karaktersiz: `ogretmen`) |
 | POST | `/ml/recognize` | İskelet noktalarından kelime tahmini |
-| POST | `/ml/adapt` | *(B5, henüz yok)* Metin uyarlama |
+| POST | `/ml/adapt` | Metni öğrencinin seviyesine uyarlar + 4 şıklı sorular (B5, B6) |
+| POST | `/ml/roots` | Metindeki her kelimenin kökü, eki, ek anlamı, yeni mi (B4) |
 
 ### `POST /ml/recognize`
 
@@ -79,10 +80,52 @@ Cevap:
 python -m ml.video_ile_test _local/ornek_videolar/okul__x.mp4 --istek-kaydet ml/ornek_istek.json
 ```
 
+### `POST /ml/adapt` (B4 + B5 + B6 + B7)
+
+Backend'deki `HttpMlService.AdaptAsync` ile aynı sözleşme:
+
+```jsonc
+// istek
+{ "text": "Ayşe hafta sonu ... kütüphanesine gitti ...", "known_roots": ["kitap", "ev", "git"],
+  "new_word_limit": 0.1, "known_word_count": 150 }   // known_word_count isteğe bağlı (yoksa 150)
+// cevap
+{ "words": [{ "surface": "kütüphaneye", "root": "kütüphane", "is_new": true, "suffix": "-ye",
+              "suffix_meaning": "bir yere doğru", "pictogram_url": "/pictograms/kutuphane.png", "sign_video_url": null }],
+  "questions": [{ "id": "q1", "text": "Ayşe ne aldı?", "answer": "kitap", "target_root": "kitap",
+                  "options": [{ "sign": "kitap", "label": "kitap", "pictogram_url": "..." }] }],
+  "new_word_ratio": 0.083, "passed_validation": true, "attempts": 1, "new_roots": ["kütüphane"] }
+```
+
+Nasıl çalışır:
+1. **Kök analizi (Zeyrek, `ml/kok.py`):** her kelimenin kökü A'nın biçiminde bulunur (gitti → git, görevliden → görevli, Ayşe'nin → özel isim). Bir kelime öğrencinin bilinen kökleri, temel listenin ilk N'i ve durak kelimeler dışındaysa yeni sayılır.
+2. **Anahtar kelime:** orijinal metinde öğrencinin bilmediği, ana olay için gerekli isim(ler) seçilir (ör. kütüphane). LLM'e "mutlaka kullan" denir. Böylece oranı tutturmak için anlamı değiştirmez (kütüphaneyi okul yapmaz).
+3. **Uyarlama döngüsü (`ml/uyarlama.py`):** Gemini metni yazar, oran ölçülür. Sınır aşılırsa ya da anahtar kelime eksikse yeni kelimeler LLM'e söylenip tekrar yazdırılır (en fazla 3 deneme), en iyisi döner.
+4. **Soru doğrulama:**
+   - şıklar AUTSL işaret listesinde olmalı (öğrenci işaretle cevap verebilsin)
+   - cevap metinde geçmeli
+   - LLM'in verdiği kanıt cümlesi metinde aynen bulunmalı, cevabı ve sorudaki fiili içermeli
+   - geçerli soru yoksa önce ayrı bir soru isteği atılır, o da olmazsa yedek soru ("Metinde hangisi var?") üretilir
+5. **Önbellek (B7, `ml/llm.py`):** her Gemini cevabı `ml/.cache/llm/` altına yazılır. Aynı metin ve öğrenci tekrar gelirse internete çıkılmaz. `KOPRU_LLM_SADECE_ONBELLEK=1` ile tamamen çevrimdışı çalışır.
+
+Ayarlar (`ml/.env`, repoya girmez):
+
+| Değişken | Açıklama |
+|---|---|
+| `GEMINI_API_KEY` | Zorunlu. Google AI Studio anahtarı |
+| `GEMINI_MODEL` | İsteğe bağlı ana model. Yedekler: `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` |
+| `KOPRU_LLM_SADECE_ONBELLEK` | `1` ise sadece önbellek (demo sırasında internet yoksa) |
+
+> **Ücretsiz katman kotası:** bazı modellerde günde 20 istek. Bir metni 3 öğrenciye uyarlamak 5–15 istek harcıyor. Kotası dolan model (429) Google'ın söylediği süre boyunca atlanır, sıradakine geçilir. Demo öncesi metinleri bir kez uyarlayıp önbelleğe almak ya da faturalandırmayı açmak önerilir.
+
+Varsayımlar:
+- Backend `known_roots` olarak sadece "öğrenildi" işaretli birkaç kökü gönderiyor (Ali için 7). Bu yüzden `ml/data/temel_kelimeler.txt` (yaygınlık sırasına göre ~300 kelime) eklendi; öğrencinin bildiği kelime sayısı N ise ilk N kelime bilinir sayılır.
+- `HttpMlService` şu an `known_word_count` göndermiyor, varsayılan 150. A gönderirse (`MlAdaptRequest.KnownWordCount` zaten var) seviye öğrenciye göre ayarlanır: cümle uzunluğu, anahtar kelime sayısı, temel liste.
+- Demo metninin öğretilecek kelimeleri (kütüphane, raf, görevli, ödünç) temel listede bilerek yok.
+
 ## Test
 
 ```powershell
-python -m pytest ml/tests -q                         # birim testleri (videolar varsa uçtan uca test de çalışır)
+python -m pytest ml/tests -q                         # 50 test: tanıma, kök analizi, uyarlama döngüsü, Gemini istemcisi (internetsiz, sahte LLM)
 python -m ml.video_ile_test _local/ornek_videolar    # çalışan servise videoları HTTP ile gönderir
 python -m tid.predict_video _local/ornek_videolar --json ml/sonuclar/sonuc.json   # servissiz, doğrudan model
 python -m ml.backend_ile_test                        # A'nın backend'i üzerinden uçtan uca (ön koşullar dosyanın başında)

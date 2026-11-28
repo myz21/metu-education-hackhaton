@@ -1,0 +1,90 @@
+# Temel kelimeler, yaygınlık sırasına göre (en yaygın başta). Kök biçiminde: fiiller mastarsız (git, al).
+# Öğrencinin bildiği kelime sayısı N ise bu listenin ilk N kelimesi "biliniyor" kabul edilir
+# (backend sadece "öğrenildi" işaretli birkaç kökü gönderiyor; bu liste aradaki boşluğu doldurur).
+# Kaynak: çocuk kitaplarında ve okuma-yazma setlerinde sık geçen somut kelimelerden elle derlendi (hackathon varsayımı).
+# Demo metninin öğretilecek kelimeleri (kütüphane, raf, görevli, ödünç) bilerek listede yok.
+
+# 1–50: aile, ev, temel eylemler
+anne baba ev okul su git gel al ver ye iç yap gör bak oku yaz otur kalk koş oyna uyu
+çocuk kız erkek kardeş abla ağabey dede nine aile arkadaş öğretmen
+gün gece sabah akşam büyük küçük güzel iyi kötü yeni eski sev
+kapı oda masa sandalye yatak
+
+# 51–100
+kitap kalem defter çanta okul sınıf ders oyun top bebek
+el ayak göz baş ağız kulak saç yüz
+ekmek süt peynir yumurta elma çay yemek kahvaltı
+kedi köpek kuş balık at inek tavuk
+anla bil söyle konuş dinle iste sor cevap
+sıcak soğuk mutlu üzgün
+
+# 101–150
+araba otobüs yol sokak park bahçe ağaç çiçek
+güneş ay yıldız yağmur kar hava deniz
+kırmızı mavi sarı yeşil beyaz siyah
+uzun kısa hızlı yavaş açık kapalı
+aç kapa koy getir götür bekle başla bitir yardım
+hafta pazar okul market
+
+# 151–200
+doktor hastane hasta ilaç
+pencere duvar mutfak banyo
+giy ayakkabı elbise şapka
+ağla gül uyan yürü atla çiz boya
+para dükkan satın
+resim şarkı müzik dans
+köy şehir ülke
+kahverengi turuncu pembe mor
+ara bul unut hatırla düşün
+
+# 201–250
+kardeş teyze amca hala dayı
+öğrenci müdür polis aşçı
+yaz kış bahar sonbahar
+sabah öğle
+temiz kirli dolu boş ağır hafif
+yüksek alçak geniş dar
+taşı tut at çek it düş
+sinema tiyatro müze
+masal hikaye
+sayfa
+
+# 251–300
+doğum gün parti hediye pasta
+meyve sebze portakal muz armut üzüm domates patates
+tabak bardak kaşık çatal bıçak
+bilgisayar telefon televizyon
+gönder yolla
+hayvanat orman dağ göl nehir
+uçak tren gemi bisiklet
+durak istasyon
+
+# 301–350
+satıcı şoför çiftçi
+yaşa öl doğ büyü
+mektup kart
+saat dakika
+ilk son orta
+sağ sol
+kolay zor doğru yanlış
+öğren öğret çalış dinlen
+sevin kız kork
+
+# 351–400
+eczane fırın kasap manav
+oyuncak kukla balon
+uçurtma salıncak kaydırak
+kuzu civciv ördek tavşan fil aslan maymun
+yaprak dal kök tohum
+taş toprak kum
+temizle yıka sil topla
+
+# 401–450
+bayram tatil gezi
+düğün
+komşu misafir
+hediye sürpriz
+ses gürültü sessiz
+yorgun aç tok
+korku cesaret
+kahraman prenses kral

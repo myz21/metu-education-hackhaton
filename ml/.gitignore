@@ -2,6 +2,7 @@
 .venv/
 .pytest_cache/
 sonuclar/
+.cache/
 
 # Gizli anahtarlar (GEMINI_API_KEY vb.)
 .env

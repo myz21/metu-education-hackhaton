@@ -30,6 +30,8 @@ from pydantic import BaseModel, Field
 
 from tid.core import load_labels, load_model, predict
 
+from . import kok, llm, uyarlama
+
 N_NOKTA = 75
 N_VUCUT = 33
 MIN_KARE = 10      # ~0,3 sn (30 fps). Daha kısası işaret değil, tahmin rastgele olur.
@@ -45,6 +47,7 @@ async def lifespan(app: FastAPI):
     _durum["model"] = load_model()
     _durum["etiketler"] = load_labels()
     _durum["etiket_kumesi"] = set(_durum["etiketler"])
+    kok.isin()  # Zeyrek'i yükle (~2 sn), ilk istek beklemesin
     _durum["yukleme_sn"] = round(time.time() - t0, 2)
     yield
     _durum.clear()
@@ -139,6 +142,39 @@ def recognize(req: RecognizeRequest):
         confidence=round(sonuc[0][1], 4),
         scores={w: round(p, 4) for w, p in sonuc},
     )
+
+
+# --------------------------------------------------------------------------- #
+# B4: kök analizi, B5: metin uyarlama (backend HttpMlService.AdaptAsync)
+# --------------------------------------------------------------------------- #
+class RootsRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=5000)
+    known_roots: list[str] = Field(default_factory=list, description="Öğrencinin öğrendiği kökler")
+    known_word_count: int | None = Field(
+        None, ge=0, description="Öğrencinin bildiği kelime sayısı (yoksa 150). Temel listenin ilk N'i bilinir sayılır")
+
+
+class AdaptRequest(RootsRequest):
+    new_word_limit: float = Field(0.1, gt=0, le=1, description="Yeni kelime oranı üst sınırı (0.1 = %10)")
+
+
+@router.post("/roots")
+def roots(req: RootsRequest):
+    """Metindeki her kelimenin kökü, eki, ek anlamı ve öğrenci için yeni olup olmadığı."""
+    bilinen = kok.bilinen_kume(req.known_roots, req.known_word_count)
+    kelimeler = kok.analiz_et(req.text, bilinen)
+    return {"words": [k.sozlesme() for k in kelimeler], "new_word_ratio": round(kok.yeni_oran(kelimeler), 4)}
+
+
+@router.post("/adapt")
+def adapt(req: AdaptRequest):
+    """Metni öğrencinin seviyesine uyarlar ve 4 şıklı sorular üretir (şıklar işaretle cevaplanabilir)."""
+    try:
+        sonuc = uyarlama.uyarla(req.text, req.known_roots, req.new_word_limit, req.known_word_count)
+    except llm.LlmHatasi as e:
+        _log.warning("Uyarlama başarısız: %s", e)
+        raise HTTPException(status_code=503, detail=f"Metin uyarlanamadı: {e}") from e
+    return sonuc.sozlesme()
 
 
 app.include_router(router)

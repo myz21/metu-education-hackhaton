@@ -1,0 +1,14 @@
+# Durak kelimeler: her öğrencinin bildiği kabul edilen işlev kelimeleri. Hiçbir zaman "yeni" sayılmaz.
+# Kök biçiminde (küçük harf). Satırda birden çok kelime olabilir, '#' sonrası yorum.
+ve ile veya ya ama fakat çünkü ki de da mi mı mu mü
+bir iki üç dört beş altı yedi sekiz dokuz on
+bu şu o bunlar şunlar onlar ben sen biz siz kendi
+ora bura şura nere
+ne kim hangi nasıl niçin neden kaç
+çok az daha en her hiç hep bazı birkaç tüm bütün
+var yok değil evet hayır
+gibi kadar için sonra önce şimdi bugün dün yarın
+içinde üstünde altında yanında önünde arkasında
+iç üst alt yan ön arka
+tek tek birlikte beraber
+ol et   # yardımcı fiiller: oldu, etti

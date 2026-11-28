@@ -4,6 +4,10 @@ uvicorn[standard]>=0.29
 numpy>=1.26
 torch>=2.2          # Windows'ta PyPI sürümü zaten CPU'lu
 
+# Kök analizi (B4) ve LLM uyarlama (B5)
+zeyrek>=0.2
+httpx>=0.27
+
 # Video ile test / kamera demosu için (servisin kendisi kullanmaz)
 mediapipe>=0.10.14
 opencv-python>=4.9

@@ -1,69 +1,77 @@
 ---
 name: Köprü
-description: İşitme engelli çocuklar için kelime düzeyine göre uyarlanan okuma ödevleri. Elişi kâğıdı kolajı.
+description: İşitme engelli çocuklar için kelime düzeyine göre uyarlanan okuma ödevleri. Yazılı Türkçe ile TİD arasında sakin bir köprü.
 colors:
-  ground: "#f1f4f7"
+  ground: "#f8fafc"
   sheet: "#ffffff"
-  ink: "#1b2333"
-  ink-soft: "#46516a"
-  line: "#cbd3de"
-  line-strong: "#9aa6b8"
-  blue: "#2457e6"
-  blue-deep: "#1a3fb0"
-  blue-tint: "#e3eafd"
-  yellow: "#ffc629"
-  yellow-tint: "#fff3cc"
-  orange: "#ff7a2f"
-  orange-tint: "#ffe6d6"
-  green: "#1a8a4c"
-  green-tint: "#d7f0e1"
-  red: "#d33a2c"
-  red-tint: "#fbe1de"
-  paper-ali: "#e5566f"
-  paper-ece: "#7a4de0"
-  paper-mert: "#0a8287"
+  tray: "#f1f5f9"
+  ink: "#0f172a"
+  ink-soft: "#475569"
+  line: "#cbd5e1"
+  line-soft: "#e2e8f0"
+  line-strong: "#94a3b8"
+  blue: "#1e40af"
+  blue-deep: "#1e3a8a"
+  blue-hover: "#2563eb"
+  blue-tint: "#dbeafe"
+  blue-wash: "#eef2ff"
+  teal: "#0d9488"
+  teal-bright: "#14b8a6"
+  teal-ink: "#115e59"
+  teal-tint: "#ccfbf1"
+  yellow: "#f59e0b"
+  yellow-ink: "#78350f"
+  yellow-tint: "#fef3c7"
+  orange: "#f97316"
+  orange-ink: "#9a3412"
+  orange-tint: "#ffedd5"
+  green: "#15803d"
+  green-tint: "#dcfce7"
+  red: "#b91c1c"
+  red-tint: "#fee2e2"
+  paper-ali: "#db2777"
+  paper-ece: "#7c3aed"
+  paper-mert: "#0e7490"
 typography:
+  display:
+    fontFamily: "Lexend, Inter, system-ui, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "2.75rem"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    fontFamily: "Lexend, Inter, system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
   title:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "2rem"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
-  reading:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 1.2rem + 1.4vw, 2rem)"
-    fontWeight: 400
-    lineHeight: 1.3
-  body-lg:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontFamily: "Lexend, Inter, system-ui, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 400
-    lineHeight: 1.6
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
+  reading:
+    fontFamily: "Lexend, Inter, system-ui, sans-serif"
+    fontSize: "clamp(1.375rem, 1.15rem + 1vw, 1.75rem)"
+    fontWeight: 600
+    lineHeight: 1.35
   body:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.6
+    fontFeature: "\"cv11\", \"ss01\""
   label:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "0.75rem"
     fontWeight: 700
-    lineHeight: 1.5
-    fontFeature: "tnum"
-  caption:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.5
+    letterSpacing: "0.06em"
 rounded:
-  mark: "2px"
-  paper: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  full: "9999px"
 spacing:
   "1": "4px"
   "2": "8px"
@@ -73,253 +81,290 @@ spacing:
   "6": "32px"
   "7": "48px"
   "8": "64px"
-  touch: "48px"
-  touch-child: "64px"
 components:
   button-primary:
     backgroundColor: "{colors.blue}"
     textColor: "{colors.sheet}"
-    typography: "{typography.body}"
-    rounded: "{rounded.paper}"
+    rounded: "{rounded.md}"
     padding: "0 24px"
     height: "48px"
   button-primary-hover:
-    backgroundColor: "{colors.blue-deep}"
-  button-secondary:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.paper}"
+    backgroundColor: "{colors.blue-hover}"
+  button-tid:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.sheet}"
+    rounded: "{rounded.md}"
     padding: "0 24px"
     height: "48px"
-  button-quiet:
-    backgroundColor: "transparent"
+  button-tid-hover:
+    backgroundColor: "{colors.teal-ink}"
+  button-secondary:
+    backgroundColor: "{colors.blue-wash}"
     textColor: "{colors.blue-deep}"
-    rounded: "{rounded.paper}"
+    rounded: "{rounded.md}"
+    padding: "0 24px"
+    height: "48px"
+  button-secondary-hover:
+    backgroundColor: "{colors.blue-tint}"
+  button-quiet:
+    textColor: "{colors.blue}"
+    rounded: "{rounded.md}"
     padding: "0 12px"
     height: "48px"
-  button-quiet-hover:
-    backgroundColor: "{colors.blue-tint}"
   button-large:
-    rounded: "{rounded.paper}"
     padding: "0 32px"
-    height: "64px"
-  input-field:
+    height: "56px"
+  word-chip-new:
+    backgroundColor: "{colors.yellow-tint}"
+    textColor: "{colors.yellow-ink}"
+    typography: "{typography.reading}"
+    rounded: "{rounded.sm}"
+  word-chip-learning:
+    backgroundColor: "{colors.orange-tint}"
+    textColor: "{colors.orange-ink}"
+    typography: "{typography.reading}"
+    rounded: "{rounded.sm}"
+  word-chip-learned:
+    backgroundColor: "{colors.green-tint}"
+    textColor: "{colors.green}"
+    typography: "{typography.reading}"
+    rounded: "{rounded.sm}"
+  word-chip-plain:
+    textColor: "{colors.blue-deep}"
+    typography: "{typography.reading}"
+  pill-blue:
+    backgroundColor: "{colors.blue-tint}"
+    textColor: "{colors.blue-deep}"
+    rounded: "{rounded.full}"
+    padding: "2px 12px"
+  pill-teal:
+    backgroundColor: "{colors.teal-tint}"
+    textColor: "{colors.teal-ink}"
+    rounded: "{rounded.full}"
+    padding: "2px 12px"
+  pill-amber:
+    backgroundColor: "{colors.yellow-tint}"
+    textColor: "{colors.yellow-ink}"
+    rounded: "{rounded.full}"
+    padding: "2px 12px"
+  pill-coral:
+    backgroundColor: "{colors.orange-tint}"
+    textColor: "{colors.orange-ink}"
+    rounded: "{rounded.full}"
+    padding: "2px 12px"
+  pill-green:
+    backgroundColor: "{colors.green-tint}"
+    textColor: "{colors.green}"
+    rounded: "{rounded.full}"
+    padding: "2px 12px"
+  pill-neutral:
+    backgroundColor: "{colors.tray}"
+    textColor: "{colors.ink-soft}"
+    rounded: "{rounded.full}"
+    padding: "2px 12px"
+  card:
+    backgroundColor: "{colors.sheet}"
+    rounded: "{rounded.lg}"
+  input:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.paper}"
-    padding: "12px"
-  teacher-shell-bar:
-    backgroundColor: "{colors.blue}"
+    rounded: "{rounded.md}"
+    padding: "12px 16px"
+  nav-link-active:
+    backgroundColor: "{colors.blue-tint}"
+    textColor: "{colors.blue-deep}"
+    rounded: "{rounded.full}"
+    padding: "0 16px"
+    height: "40px"
+  avatar:
     textColor: "{colors.sheet}"
-    height: "64px"
-  paper-strip-new:
-    backgroundColor: "{colors.yellow}"
-    textColor: "{colors.ink}"
-  paper-strip-learning:
-    backgroundColor: "{colors.orange}"
-    textColor: "{colors.ink}"
-  paper-strip-learned:
-    backgroundColor: "{colors.green}"
-    textColor: "{colors.sheet}"
-  answer-option:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    padding: "16px 12px"
+    rounded: "{rounded.full}"
+    size: "40px"
 ---
 
 # Design System: Köprü
 
 ## Overview
 
-**Creative North Star: "Okul Masasındaki Elişi Kâğıdı"**
+**Creative North Star: "Kök ve Ek Köprüsü"**
 
-Köprü, açık soğuk bir karton zemine yapıştırılmış elişi kâğıtlarından kurulur. Metin beyaz kâğıt yapraklarda durur, yeni kelimeler bu yaprağa makasla kesilip yapıştırılmış sarı şeritlerdir. Çocuk bir şeride dokunduğunda kâğıt hafifçe kalkar, kelime öğrenildikçe şeridin rengi ve şekli değişir ve sonunda yeşil olarak yerine oturur. Bütün görsel dil bu tek fikirden çıkar. Kesik kenarlar, en çok 1.5° eğim, yumuşak kâğıt gölgesi ve elişi paketinin doygun renkleri.
+Köprü, yazılı Türkçeyi yeni öğrenen ve TİD'i birinci dil olarak kullanan çocuklar ile onların öğretmenleri için sakin, kurumsal ve sıcak bir çalışma yüzeyidir. Zemin parlamayan açık kayrak, içerik beyaz kartlarda durur ve ayrım gölgeyle değil ince kenarlıkla kurulur. Ekranda en çok konuşan şey kelimenin kendisidir. Her kelime kökü kalın, eki ayrı bir parça olarak gösterilen bir çiptir ve yeni kelime kehribar renkle öne çıkar.
 
-Öğrenci tarafı tek sütunlu, büyük yazılı ve büyük dokunma alanlıdır. Kabuk şeridinin rengi o öğrencinin kendi kâğıdıdır. Öğretmen tarafı daha sıkı bir ızgara disipliniyle çalışır, mavi kabuk şeridi altında sayılar tabular hizalanır ve aynı metnin öğrenci başına uyarlanmış hâlleri yan yana sütunlarda karşılaştırılır. İki taraf aynı malzemeyi paylaşır, yoğunlukları farklıdır.
+Renkler süs değil, görevdir. Kobalt eylemi ve gezinmeyi, turkuaz işaret dilini, kehribar kökü ve yeni kelimeyi, mercan eki ve öğrenilmekte olanı, yeşil öğrenileni taşır. Bir rengi gördüğünde çocuk ve öğretmen ne olduğunu bilir. Bu yüzden roller karışmaz ve hiçbir renk yalnız başına anlam taşımaz: kelime durumu şekille de kodlanır.
 
-Dünya, eğitim uygulamalarının beyaz zemin, yuvarlak kart, maskot ve rozet düzenini bilerek reddeder. Ciddiyet ile çocuksuluk arasındaki denge malzemeden gelir. Kâğıt oyunbazdır ama süs değildir, her şerit bir kelimenin durumunu taşır.
+Dünya, kullanıcının Stitch tasarımından ("Bimodal Educational Literacy") seçilerek alındı ve çocuklara göre sadeleştirildi. Ekranda teknik terim, hız düğmesi, uydurma iddia ve fotoğraflı avatar yoktur. Kategorinin maskotlu, oyuncaklı ve kalabalık rozetli düzeni reddedilir.
 
 **Key Characteristics:**
-- Açık soğuk karton zemin üstünde kesik kenarlı beyaz kâğıt yapraklar
-- İmza öğe: yeni kelimeye yapıştırılmış, dokununca kalkan sarı kâğıt şerit
-- Kelime durumu renkle birlikte şekille kodlanır (kesik çizgi, yarım dolu, tam dolu)
-- Tek yazı ailesi, başlıkta kalın ağırlık
-- Köşeler en çok 4px, eğim en çok 1.5°
-- Tek hareket dili: 0.4s, hafif taşma, reduced-motion'da kapalı
-- Her öğrencinin kendi kâğıt rengi var
+- Kayrak zemin, beyaz kart, 1px kenarlık, 16px köşe.
+- Kök-ek kelime çipi imza öğedir.
+- Renk rolleri katıdır, her renk tek bir anlam taşır.
+- Kelime durumu renkle birlikte şekille kodlanır (kesik çizgi, yarım dolu, dolu).
+- Lexend okuma ve başlık, Inter arayüz.
+- Rozet, filtre ve gezinme hap biçiminde.
+- Ses yok. Her işaret eyleminin dokunmatik karşılığı var.
 
 ## Colors
 
-Elişi paketinden alınmış doygun düz renkler, soğuk açık bir karton zemin ve koyu lacivert mürekkep. Renkler yüzey boyamak için değil, kâğıt parçası olmak için vardır.
+Sakin kayrak nötrler üzerinde, her biri tek bir göreve bağlı beş doygun vurgu.
 
 ### Primary
-- **Elişi Mavisi** (blue): Öğretmen kabuk şeridi, birincil eylem butonu, odak halkası ve imleç rengi. Üzerine beyaz yazı gelir.
-- **Koyu Mavi** (blue-deep): Mavinin üzerine gelme hâli, bağlantı ve sessiz buton yazısı, aktif sekmenin yazısı.
-- **Mavi Tül** (blue-tint): Sessiz butonun üzerine gelme zemini.
+- **Kobalt** (`blue`): Ana eylem ve gezinme. Birincil buton, etkin gezinme hapı (`blue-tint` zemin, `blue-deep` yazı), bağlantılar, marka adı ve logo karesi. Üzerine gelindiğinde `blue-hover`, odak halkası da `blue-hover`. İkincil buton `blue-wash` zemin ile kobaltın sessiz hâlidir.
 
 ### Secondary
-- **Yeni Kelime Sarısı** (yellow): Sadece yeni kelime şeridi, metin seçimi ve logodaki üst şerit. Mavi kabuk üzerindeki odak halkası da sarıdır.
-- **Sarı Tül** (yellow-tint): Öğretmenin özgün metin özetinde eşleşen kelimenin arka planı.
+- **TİD Turkuazı** (`teal`): İşaret diline ait her şey. TİD butonu, kamera çerçevesi ve kayıt göstergesi (`teal-bright`), kelime kartındaki TİD video alanı, "TİD ile cevap" hapı. İkinci ve tek onaylı kullanımı "bilinen kelime" payıdır: kehribar "yeni" ile çift olarak durduğunda (hap ve ikili oran çubuğu).
 
 ### Tertiary
-- **Öğreniliyor Turuncusu** (orange) ve tülü (orange-tint): Öğreniliyor durumu. Şeritte yarım dolu degrade olarak kullanılır.
-- **Öğrenildi Yeşili** (green) ve tülü (green-tint): Öğrenildi durumu ve doğru cevap. Değer sözleşmedeki #1F9D57'den koyulaştırıldı, çünkü öğrenilen şeritte üstüne beyaz yazı gelir ve kontrastın geçmesi gerekir.
-- **Hata Kırmızısı** (red) ve tülü (red-tint): Yanlış cevap ve hata notu.
+- **Kök Kehribarı** (`yellow`, `yellow-tint`, `yellow-ink`): Kelimenin kökü ve yeni kelime. Yeni kelime çipi, metinde eşleşen kelimenin alt çizgisi, seçili çipin 3px halkası, metin seçimi (`::selection`).
+- **Ek Mercanı** (`orange`, `orange-tint`, `orange-ink`): Ek ve öğreniliyor durumu. Yeni çipin içindeki ek parçası, öğreniliyor çipi, "Soru 2/4" gibi devam eden etkinlik hapı.
 
-### Öğrenci Kâğıtları
-- **Mercan** (paper-ali), **Mor** (paper-ece), **Turkuaz** (paper-mert): Her öğrencinin kendi kâğıdı. Öğrenci kabuk şeridinin zemini, öğretmen önizlemesindeki isim şeridi ve öğrenci baş harfinin rengi. Üçü de üzerine kalın büyük beyaz yazı için kontrast geçecek kadar koyulaştırıldı. Bilinmeyen öğrenci kimliği maviye düşer.
+### Geri Bildirim
+- **Doğrulama Yeşili** (`green`, `green-tint`): Öğrenildi ve doğru. Öğrenilmiş çip, "Bitirdi" hapı, haftalık kazanım.
+- **Hata Kırmızısı** (`red`, `red-tint`): Yalnız hata durumu ve yanlış cevap.
+
+### Öğrenci Renkleri
+- **Ali** (`paper-ali`), **Ece** (`paper-ece`), **Mert** (`paper-mert`): Sadece öğrencinin baş harf dairesinde ve ad hapında. Bilinmeyen öğrenci kobalta düşer. Bu renkler hiçbir anlam rolüyle çakışmayacak şekilde seçildi.
 
 ### Neutral
-- **Soğuk Karton** (ground): Sayfa zemini. Saf beyaz değil, kâğıtların üstünde durduğu masa.
-- **Beyaz Kâğıt** (sheet): Yapraklar, girdiler, seçenek kutuları, ikincil buton.
-- **Lacivert Mürekkep** (ink): Gövde ve başlık yazısı.
-- **Soluk Mürekkep** (ink-soft): Yardımcı metin, sayaç etiketleri, bilinmiyor işaretinin kesik çizgisi.
-- **Çizgi** (line) ve **Koyu Çizgi** (line-strong): Girdi kenarı, ayraçlar, ikincil buton kenarı, kaydırma çubuğu.
+- **Kayrak Zemin** (`ground`): Sayfa zemini, parlamaz.
+- **Kart Beyazı** (`sheet`): Kart, sayfa, üst çubuk.
+- **Gömme Alan** (`tray`): Kart içindeki ikincil alan, nötr hap, gezinme hover.
+- **Gece Mürekkebi** (`ink`): Ana metin. **Yumuşak Mürekkep** (`ink-soft`): ikincil metin, etiket, yardımcı not.
+- **Kenarlıklar** (`line`, `line-soft`, `line-strong`): Kart kenarı `line`, pictogram kutusu `line-soft`, girdi hover ve kaydırma çubuğu `line-strong`.
 
 ### Named Rules
-**The Şerit Rengi Rule.** Sarı, turuncu ve yeşil kelime durumuna ayrılmıştır. Süs, vurgu ya da kategori rengi olarak kullanılmaz. Sarı bir şey görüldüğünde anlamı "bu kelime yeni" olmalıdır.
+**The Tek Anlam Rule.** Her vurgu rengi tek bir şey söyler. Kobalt eylem, turkuaz işaret dili, kehribar kök ve yeni, mercan ek ve öğreniliyor, yeşil öğrenildi, kırmızı hata. Bir rengi başka bir amaç için ödünç almak yasaktır.
 
-**The Öğrenci Kâğıdı Rule.** Öğrenci rengi kimliktir. Bir öğrenciye ait her şerit ve kabuk o öğrencinin kâğıt renginden gelir, başka bir anlam taşımaz.
+**The Turkuaz Kapı Rule.** Turkuaz bir işaret dili kapısıdır. Bir eleman kamerayı, videoyu ya da işaret etmeyi göstermiyorsa turkuaz olamaz. Tek istisna kehribar "yeni" ile çift duran "bilinen" payıdır.
+
+**The Renk Yetmez Rule.** Kelime durumu asla yalnız renkle anlatılmaz. Bilinmiyor kesik çizgili, öğreniliyor yarım dolu, öğrenildi tam dolu işaretle gösterilir.
 
 ## Typography
 
-**Display Font:** Atkinson Hyperlegible Next (system-ui, sans-serif yedeğiyle)
-**Body Font:** Atkinson Hyperlegible Next
+**Display Font:** Lexend (Inter ve system-ui yedekli)
+**Body Font:** Inter (system-ui yedekli)
 
-**Character:** Tek aile, değişken ağırlık (200 ile 800 arası, latin ve latin-ext alt kümeleri yerelde barındırılır). Okuma güçlüğü yaşayan çocuklar için ayırt edilebilir harf biçimleri seçildi. Hiyerarşi aile değiştirerek değil, ağırlık ve boyutla kurulur.
+**Character:** Lexend geniş harf aralığıyla okumayı öğrenen çocuğa nefes aldırır ve başlıklarda sıcak bir ses verir. Inter arayüzde nötr ve sıkı kalır. İkisi de değişken ağırlıklı woff2 olarak projede barındırılır (`frontend/src/design/fonts`). Inter kullanıcının sabitlediği seçimdir.
 
 ### Hierarchy
-- **Headline** (800, 2.75rem, 1.15): Sayfa başlıkları. Sıkı harf aralığıyla.
-- **Title** (800, 2rem, 1.15): Bölüm başlıkları, öğrenci isim şeritleri, yeni kelime oranı sayısı.
-- **Reading** (400, 1.5rem ile 2rem arası akışkan, 1.3): Öğrencinin okuma metni. Telefonda bile 24px altına inmez.
-- **Body Large** (400, 1.25rem, 1.6): Öğretmen tarafında özgün metin, 75ch sınırıyla.
-- **Body** (400, 1rem, 1.5): Arayüz metni. Buton ve etiketlerde 700.
-- **Label** (700 veya 400, 0.875rem): Sayaçlar, ölçü etiketleri, kabuk meta bilgisi. Sayılar tabular.
-- **Caption** (400, 0.8125rem): Alt bilgi ve pictogram kaynak notu.
-
-Sonuç ekranındaki tek büyük sayı (5rem, 800) bu ekrana özgüdür, ölçeğe eklenmez.
+- **Display** (Lexend 700, 2.5rem, 1.25): Yalnız giriş ekranındaki marka başlığı.
+- **Headline** (Lexend 700, 1.75rem, 1.25): Sayfa başlığı, ödev başlığı, büyük istatistik rakamı.
+- **Title** (Lexend 600, 1.25rem, 1.25): Kart ve panel başlığı, marka adı.
+- **Reading** (Lexend 600 kök ve 400 ek, 1.375rem ile 1.75rem arası akışkan, 1.35): Öğrencinin okuduğu metin. Kelimeler çip olarak sarılır, satır arası çip aralığıyla (12px) açılır.
+- **Body** (Inter 400, 1rem, 1.6): Arayüz metni, açıklama. Uzun metin 60 ile 75ch arasında tutulur.
+- **Label** (Inter 700, 0.75rem, 0.06em, büyük harf, `ink-soft`): Kart içindeki veri etiketi. "Kök" ve "Ek" parça adları, "Resim" ve "TİD video" alan adları, tablo başlıkları, istatistik altyazıları.
 
 ### Named Rules
-**The Tabular Sayı Rule.** Öğretmenin gördüğü her oran, sayaç ve yüzde tabular rakamla yazılır ve Türkçe biçimde gösterilir (%9,5). Sütunlar arasında sayılar hizalı karşılaştırılabilmelidir.
+**The Kök Kalın Rule.** Okuma metninde kök 600, ek 400 ağırlık ve hafif solgunluktadır ve arada yarım opaklıkta bir orta nokta (·) durur. Ağırlık farkı rengi görmeyen göz için de kökü işaretler.
 
-**The Büyük Harf Yok Rule.** Etiketler büyük harfe çevrilmez ve harf aralığı açılmaz. Başlık üstüne küçük üst etiket konmaz.
+**The Etiket Veriye Aittir Rule.** Küçük büyük harf etiket bir veriyi ya da alanı adlandırır, kart içinde durur. Sayfa başlığının üstüne süs başlık olarak konmaz.
 
 ## Layout
 
-Boşluk 4px tabanlı sekiz adımlı bir ölçekle kurulur (4, 8, 12, 16, 24, 32, 48, 64). Kabuk şeritleri 64px yüksekliğindedir ve yapışkandır.
+Öğrenci tarafı telefon önce tasarlanır: tek sütun, en fazla 720px, yan boşluk 16px, sabit beyaz üst çubuk (64px). Öğretmen tarafı masaüstü önce: içerik en fazla 1280px, üst çubuk 68px, kenar boşluğu 24px. 720px altında öğretmen çubuğu yalnız ikonlara iner.
 
-Öğretmen tarafı 1280px'e kadar ortalanmış bir kolon içinde çalışır, yan dolgu 24px. Ekranlar oranlı ızgaralarla bölünür (7/5, 8/4, eşit üç sütun) ve hizalar tek kolon sisteminden gelir. Uyarlama önizlemesinde öğrenci sayısı kadar eşit sütun vardır ve "Ödev olarak gönder" alt kenarda sabit durur. 1000px altında sütunlar tek kolona iner, 720px altında kabuktaki gezinme yalnızca simgeye düşer.
+Boşluk 4px tabanlı bir merdivendir (4, 8, 12, 16, 24, 32, 48, 64). Kart içi dolgu çoğunlukla 16px dikey 24px yataydır. Öğretmen uyarlama önizlemesinde her öğrenci eşit genişlikte bir sütundur ve 1000px altında alt alta iner. Liste ızgaraları `minmax(320px, 1fr)` ile kendini doldurur. Detay ekranları 8 ile 4 oranlı iki sütundur.
 
-Öğrenci tarafı 720px'e kadar tek kolondur, yan dolgu 16px. Okuma metni kelime birimlerinden oluşan esnek bir akışla dizilir, pictogram kelimenin üstünde durur. Bir sonraki adım butonu ekranın alt kenarına yapışır ve zemin rengine eriyen bir geçişle metinden ayrılır.
+Dokunma hedefi en az 48px, çocuk ekranındaki büyük butonlar 56px'tir.
 
-Dokunma alanı öğretmende en az 48px, çocuk eylemlerinde 64px'tir.
+### Named Rules
+**The Eşit Sütun Rule.** Öğrenci karşılaştırması her zaman eşit genişlikte sütunlardır. Hiçbir öğrenci görsel olarak öne çıkarılmaz.
 
 ## Elevation & Depth
 
-Derinlik kâğıt katmanlarından gelir. Zemin masa, beyaz yapraklar masaya konmuş kâğıt, şeritler ise yaprağa yapıştırılmış parçalardır. Gölgeler yumuşak, kısa ve mürekkep renginden türetilmiştir. Sert, kaydırılmış gölge kullanılmaz.
+Sistem düzdür. Ayrım kenarlıkla yapılır, gölge yalnız varlığı fısıldar. Kartlar `line` kenarlıkla ve neredeyse görünmeyen düz gölgeyle durur. Gerçek kalkış yalnız üstte açılan katmanlara verilir: kelime kartı ve sabit eylem çubuğu. Üst çubuk yarı saydam beyaz ve 8px bulanıklıkla içeriğin üstünde kalır.
 
 ### Shadow Vocabulary
-- **Yapışık** (shadow-flat, `0 1px 1px rgb(27 35 51 / 0.1), 0 2px 6px rgb(27 35 51 / 0.08)`): Masaya yatmış kâğıt. Birincil buton.
-- **Kalkmış** (shadow-lift, `0 4px 8px rgb(27 35 51 / 0.12), 0 14px 28px rgb(27 35 51 / 0.14)`): Kalkan ya da öne gelen kırpılmamış kâğıt. Kelime kartı ve seçilmiş kart.
-- **Yaprak gölgesi** (`drop-shadow(0 1px 1px rgb(27 35 51 / 0.1)) drop-shadow(0 3px 6px rgb(27 35 51 / 0.07))`): Kesik kenarlı yaprakta filter ile verilir, böylece kırpılan kenar gölgeyi kesmez.
-- **Kesik parça kalkışı** (`drop-shadow(0 4px 6px rgb(27 35 51 / 0.14)) drop-shadow(0 12px 18px rgb(27 35 51 / 0.12))`): Kesik kenarlı küçük parça kalktığında (doğru cevap kutusu) kalkmış gölgenin filter karşılığı.
+- **Düz** (`box-shadow: 0 1px 3px rgb(15 23 42 / 0.05)`): Kart dinlenme hâli.
+- **Kalkış** (`box-shadow: 0 10px 25px -5px rgb(15 23 42 / 0.12)`): Kelime kartı (alt sayfa), sabit gönder çubuğu.
+- **Halka** (`box-shadow: 0 0 0 3px`): Gölge değil durum. Seçili çipte kehribar, odaktaki girdide `blue-tint`.
 
 ### Named Rules
-**The Kâğıt Kalkar Rule.** Gölge durum değişikliğine cevap verir. Bir kâğıt dokunulduğunda, seçildiğinde ya da doğru olduğunda düzleşir (eğim 0°), hafifçe yükselir ve kalkmış gölgeyi alır. Durgun hâlde kâğıtlar yapışıktır.
+**The Kenarlık Önce Rule.** Bir yüzeyi ayırmak için önce 1px kenarlık kullan. Gölge yalnız yüzeyin gerçekten diğerlerinin üstünde açıldığı yerde artar.
 
 ## Shapes
 
-Köşeler yuvarlak değil, makasla kesilmiştir. Büyük yapraklar dört köşesi birkaç piksel kaydırılmış bir çokgenle kırpılır, şeritler daha belirgin biçimde (yüzde 14'e varan) eğri kesilir. Kırpılmayan öğelerde yarıçap en çok 4px, durum işaretinde 2px'tir.
-
-Seçenek kutusu ve öğrenci karosu gibi kenarlı küçük kesik parçalar öğenin kendisini kırpmaz. Kesim iki katmanlı bir kâğıttır. Alttaki katman kenar rengini (cut-line, varsayılan çizgi rengi) taşır, üstteki katman 3px içeride durur ve dolguyu (cut-fill, varsayılan beyaz kâğıt) taşır. İkisi aynı çokgenle kırpıldığı için kesik kenar her yerde eşit 3px görünür. Öğe kırpılmadığı için odak halkası da kesilmez. Durumlar yalnızca bu iki rengi değiştirir.
-
-Şeritler kelimeye göre sabit bir açıyla yapışır. Açı kelimenin kendisinden türetilir ve -1.5° ile 1.5° arasında 0.75°'lik adımlarla seçilir, böylece aynı kelime her ekranda aynı eğimle görünür.
-
-### Named Rules
-**The 4 Piksel Rule.** Hiçbir köşe 4px'ten yuvarlak olamaz. Hap biçimli buton, yuvarlak kart ve daire avatar bu dünyada yoktur. Öğrenci baş harfi bile kesik bir kâğıt karedir.
-
-**The 1.5 Derece Rule.** Eğim en çok 1.5°'dir ve kelimeden türetilir. Rastgele ya da daha büyük eğim kâğıdı dağınık gösterir.
-
-**The Görünür Odak Rule.** Odak halkası hiçbir zaman kırpılmaz. Kesik biçim öğenin kendisine değil, arkasındaki katmanlara uygulanır, böylece 3px odak halkası kesik parçanın çevresinde tam görünür.
-
-**The Şekille Kodlama Rule.** Kelime durumu asla yalnızca renkle anlatılmaz. Bilinmiyor kesik çizgili boş çerçeve, öğreniliyor yarım dolu, öğrenildi tam dolu biçimdir. Durum işareti, şerit ve lejant aynı üç şekli kullanır.
+Yumuşak, sakin köşeler ve dört kademeli bir köşe merdiveni. Kelime çipi 8px, buton, girdi ve pictogram kutusu 12px, kart ve kelime kartı 16px, hap, avatar ve ilerleme çubuğu tam yuvarlaktır. Kelime kartı telefonda yalnız üst köşeleri yuvarlak bir alt sayfadır, 600px üstünde ortada tam yuvarlak bir kart olur. Kenarlık kalınlığı 1px (kart) ve 1.5px (seçilebilir kutu, girdi, çip, buton) olarak iki değerlidir. Durum işaretleri 14px, 4px köşeli küçük karelerdir.
 
 ## Components
 
 ### Buttons
-Dokunsal ve kararlı. Basıldığında kâğıt gibi bir piksel çöker.
-- **Shape:** Hafif yuvarlatılmış köşe (4px), 2px kenar, kalın yazı (700).
-- **Primary:** Elişi mavisi zemin, beyaz yazı, yapışık gölge. 48px yükseklik, 24px yan dolgu.
-- **Hover / Focus:** Üzerine gelince koyu maviye geçer. Odakta 3px mavi halka, 2px açıklık. Mavi kabuk üzerinde halka sarı, öğrenci kabuğunda beyazdır.
-- **Active:** 1px aşağı ve 0.99 ölçek, ortak hareket eğrisiyle.
-- **Secondary:** Beyaz kâğıt zemin, koyu çizgi kenar, üzerine gelince kenar mürekkebe döner.
-- **Quiet:** Saydam zemin, koyu mavi yazı, üzerine gelince mavi tül.
-- **Large:** Çocuk eylemleri için 64px yükseklik, 32px dolgu, 1.25rem yazı.
-- **Disabled:** Yüzde 55 opaklık.
+Güvenli ve net. Düz renk, gölgesiz, basınca hafifçe çöker.
+- **Shape:** Yumuşak köşe (12px), en az 48px yükseklik, 24px yatay dolgu, Inter 600.
+- **Primary:** Kobalt zemin, beyaz yazı. Hover `blue-hover`.
+- **TİD:** Turkuaz zemin, beyaz yazı, hover `teal-ink`. Yalnız işaret dili eylemleri için (kamerayı aç, işaretle cevapla).
+- **Secondary:** `blue-wash` zemin, `blue-deep` yazı, hover `blue-tint`.
+- **Quiet:** Saydam, kobalt yazı, 12px dolgu, hover `blue-wash`.
+- **Large:** 56px yükseklik, 32px dolgu, 1.125rem yazı. Çocuk ekranının ana eylemi.
+- **Hover / Focus / Active:** Renk geçişi 0.15s, basınca `scale(0.98)`, odakta 3px `blue-hover` dış çizgi 2px aralıkla. Devre dışı yarı opak.
 
-### Inputs / Fields
-- **Style:** Beyaz kâğıt zemin, 2px açık çizgi kenar, 4px köşe, 12px dolgu.
-- **Focus:** Kenar elişi mavisine döner. Üzerine gelince kenar koyu çizgiye geçer.
-- **Label:** Alanın üstünde kalın (700) etiket.
+### Kök-Ek Kelime Çipi (imza öğe)
+Okuma metninin yapı taşı. `splitWord` yüzey biçimini kök, ek ve noktalama olarak böler ve çip her parçayı ayrı gösterir.
+- **Shape:** 8px köşe, Lexend, 1.5px kenarlık, satır içi akış.
+- **New:** `yellow-tint` zemin, `yellow-ink` yazı, alt kenarda 2px kehribar çizgi, ek parçası `orange-ink`.
+- **Learning:** Soldan yarısı `orange-tint`, sağ yarısı beyaz dolgu, mercan kenarlık. Yarım dolu şekil durumu söyler.
+- **Learned:** `green-tint` zemin, yeşil yazı, tam dolu.
+- **Plain:** Bilinen kelime, zeminsiz. Kök `blue-deep`, ek `ink-soft`.
+- **Interactive:** Dokunulabilen çip bir butondur. Hover ve seçili hâlde 3px kehribar halka, basınca `scale(0.97)`.
+- **Custom:** Öğrenci adı gibi renkli hap, beyaz yazı, tam yuvarlak.
 
-### Navigation
-- **Öğretmen kabuğu:** Yapışkan, 64px, elişi mavisi şerit. Solda logo ve kalın marka adı, ortada simge ile yazıdan oluşan gezinme bağlantıları. Aktif sayfa beyaz bir kâğıt parçası olarak ters çevrilir (beyaz zemin, koyu mavi yazı), üzerine gelme koyu mavi zemindir.
-- **Öğrenci kabuğu:** Yapışkan, 64px, öğrencinin kendi kâğıt renginde. Solda 48px'lik ev butonu, sağda öğrencinin adı ve kesik kâğıttan bir baş harf karesi.
+### Chips (Pill)
+- **Style:** Tam yuvarlak hap, `2px 12px` dolgu, 0.875rem Inter 600, sayılar tablo hizalı. Her ton kendi `-tint` zemini ve koyu yazısıyla.
+- **Tonlar:** `blue` gezinme ve süreç (Okuyor, Soru 1/4), `teal` TİD ve bilinen pay, `amber` yeni kelime sayısı, `coral` devam eden soru, `green` bitti ve kazanım, `red` hata, `neutral` sayım. İkon gerekiyorsa 14px Lucide ikonu yazının solunda.
 
 ### Cards / Containers
-- **Corner Style:** Kesik kenar (çokgen kırpma), yuvarlak köşe yok.
-- **Background:** Beyaz kâğıt. Kâğıdın rengi değişebilir (yaprak dolgusu değişkeni).
-- **Shadow Strategy:** Yaprak gölgesi filter ile. Bkz. Elevation & Depth.
-- **Border:** Yok. Kenar kesik formdan okunur.
-- **Internal Padding:** Genellikle 24px. Şeritler yaprağın kenarından taşabilir, öğrenci isim şeridi sütunun üst kenarından 14px dışarı çıkar.
+- **Corner Style:** 16px.
+- **Background:** `sheet`, iç alanlar `tray`.
+- **Shadow Strategy:** Düz gölge (Elevation & Depth).
+- **Border:** 1px `line`.
+- **Internal Padding:** 16px ile 24px.
+- **Seçilebilir kutu:** Aynı kart, 1.5px kenarlıkla. Kenarlık ve zemin 0.15s'de değişir.
 
-### Answer Options
-Gölgesiz, iki katmanlı kesik kâğıt kutular. Beyaz dolgu, 3px açık çizgi rengi kesik kenar, büyük ve kalın yazı (1.5rem, 800), pictogram üstte. Üzerine gelince kenar mürekkebe döner. Doğru cevapta kenar yeşil, dolgu yeşil tül olur, kutu 1° eğilir ve kesik parça kalkışı gölgesini alır. Yanlışta kenar kırmızı, dolgu kırmızı tüldür.
+### Inputs / Fields
+- **Style:** Beyaz zemin, 1.5px `line` kenarlık, 12px köşe, `12px 16px` dolgu. Etiket üstte, Inter 600, 0.875rem.
+- **Focus:** Kenarlık kobalta döner, dışında 3px `blue-tint` halka.
+- **Hover:** Kenarlık `line-strong`.
 
-### Student Tile
-Giriş ekranındaki öğrenci seçimi. Aynı iki katmanlı kesik parça, kenar rengi beyaz kâğıtla aynı olduğu için durgun hâlde kenarsız görünür. Üzerine gelince kenar öğrencinin kâğıt rengine döner ve karo 1° eğilip 2px kalkar. İçinde öğrencinin kâğıt renginde 64px'lik baş harf karesi ve kalın isim (1.25rem, 800) durur.
+### Navigation
+- **Üst çubuk:** Sabit, yüzde 92 opak beyaz, 8px bulanıklık, alt kenarda 1px `line`. Solda logo ve "Köprü" (Lexend 700, kobalt).
+- **Öğretmen gezinmesi:** 40px yüksek haplar, `ink-soft` yazı. Hover `tray`, etkin sayfa `blue-tint` zemin ve `blue-deep` yazı. Dar ekranda yalnız ikon.
+- **Öğrenci çubuğu:** Logo, sağda öğrencinin baş harf dairesi ve adı.
 
-### Status Mark
-14px'lik küçük kare, 2px köşe. Bilinmiyor soluk mürekkep renginde kesik çizgili boş çerçeve, öğreniliyor turuncu çerçeve içinde çapraz yarım dolgu, öğrenildi tam yeşil. Her zaman yanında yazılı etiketle (Bilinmiyor, Öğreniliyor, Öğrenildi) kullanılır.
+### Logo
+Kobalt kare (boyutun yüzde 28'i köşe) içinde beyaz Lucide el ikonu. Markanın tek görsel işareti.
 
-### Pictogram Tile
-Beyaz kâğıt zeminli kare karo, 4px köşe, görsel karonun yüzde 86'sı. Görsel yoksa karo saydam boş yer tutucu olur. Pictogramlar ARASAAC kaynaklıdır (CC BY-NC-SA) ve kaynak notu gösterilir.
+### Avatar
+Öğrencinin baş harfi, kendi öğrenci renginde tam daire, beyaz Lexend 700. Fotoğraf kullanılmaz.
 
-### Loading
-Üç küçük kesik kâğıt parçası (sarı, turuncu, yeşil) sırayla zıplar. Reduced-motion'da durur.
+### Durum İşareti
+14px kare, 4px köşe. Bilinmiyor: 2px kesik `ink-soft` çerçeve. Öğreniliyor: mercan çerçeve, yarısı dolu. Öğrenildi: tam yeşil. Durum adının yanında durur, onun yerine geçmez.
 
-### Paper Strip (imza öğe)
-Metne yapıştırılmış kesik elişi kâğıdı şeridi. Kelimenin arkasında, harflerden biraz geniş, dört kenarı tam dik olmayan bir kâğıt parçasıdır ve kelimeye özgü eğimle durur.
-- **Yeni:** Sarı şerit, mürekkep yazı.
-- **Öğreniliyor:** Yarısı turuncu, yarısı turuncu tül, mürekkep yazı.
-- **Öğrenildi:** Tam yeşil şerit, beyaz yazı.
-- **Öğrenci:** Öğrencinin kâğıt rengi, beyaz yazı. Öğretmen önizlemesinde isim şeridi olarak kullanılır.
-- **Dokunma:** Dokunulabilir şerit üzerine gelince, odakta ya da açıkken düzleşir (0°), biraz yükselir, yüzde 4 büyür ve gölge alır. Basıldığında 0.98'e çöker ve gölgesi kaybolur. Dokunmak kelime kartını açar (pictogram ve TİD videosu alanı), kart alttan hafif eğimle yükselir.
-- **Yerine oturma:** Sonuç ekranında öğrenilen kelimeler yukarıdan, eğik ve büyümüş hâlde gelip yerine yapışır. Bu animasyon 0.9s sürer. Tek hareket dilindeki 0.4s'den uzun tutulması bilinçlidir, çünkü kutlamanın tek anı budur.
+### Pictogram
+Kare kutu, beyaz zemin, 1px `line-soft` kenarlık, 12px köşe, resim kutunun yüzde 82'si. ARASAAC pictogramları.
 
-### Motion
-Tek hareket dili. Süre 0.4s (dur), eğri hafif taşmalı (ease-pop, `cubic-bezier(0.34, 1.25, 0.64, 1)`). Bu taşma bilerek seçildi, kâğıdın yapışırken hafifçe esnemesini taklit eder. Gölge ve filtre geçişleri taşmasız eğriyle (ease-out) yapılır. Reduced-motion'da süre değişkeni sıfıra iner ve sonsuz animasyonlar kapanır.
+### Kelime Kartı (alt sayfa)
+Bir kelimeye dokununca açılan `dialog`. Telefonda alttan 24px yükselip belirir (`--dur` 0.25s, `ease-out`), arka plan yüzde 45 gece mürekkebi. Kök ve ek parçaları etiketli kutularda, altında resim ve TİD video alanı. Video yoksa dürüst bir boş durum gösterilir.
+
+### Yükleniyor ve Boş Durum
+Ortalanmış not. Yükleniyor üç 12px nokta sırayla zıplar. Hata notu kırmızı. Azaltılmış hareket tercihinde tüm animasyonlar durur ve `--dur` sıfırlanır.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** yeni kelimeyi her zaman sarı kâğıt şeritle işaretle ve dokunulabilir yap.
-- **Do** kelime durumunu üç şekille göster: kesik çizgili boş, yarım dolu, tam dolu. Rengi şeklin yanında kullan.
-- **Do** öğrenciye ait her şeyi o öğrencinin kâğıt renginden ver (paper-ali, paper-ece, paper-mert).
-- **Do** kâğıt kırpılacaksa gölgeyi box-shadow yerine drop-shadow filter ile ver.
-- **Do** kenarlı küçük kesik parçada öğeyi kırpma, kenar ve dolguyu cut-line ve cut-fill katmanlarıyla ver ki odak halkası görünür kalsın.
-- **Do** eğimi kelimeden türet ve 1.5° ile sınırla.
-- **Do** öğretmen ekranındaki her sayıyı tabular ve Türkçe biçimle yaz.
-- **Do** öğrencinin okuma metnini 24px altına indirme, çocuk eylemlerinde 64px dokunma alanı kullan.
-- **Do** simgeleri Lucide'den tek çizgi kalınlığıyla al.
-- **Do** her animasyonu süre değişkenine bağla ki reduced-motion'da kapansın.
+- **Do** okuma metnindeki her kelimeyi kök-ek çipi olarak göster, kökü 600 ve eki 400 ağırlıkla.
+- **Do** yeni kelimeyi kehribar (`yellow-tint` zemin ve 2px `yellow` alt çizgi) ile işaretle.
+- **Do** kelime durumunu renkle birlikte şekille kodla: kesik çizgi, yarım dolu, dolu.
+- **Do** her işaret dili eylemini turkuaz yap ve yanına dokunmatik bir alternatif koy.
+- **Do** yüzeyleri 1px `line` kenarlık ve 16px köşeli beyaz kartla ayır.
+- **Do** rozet, filtre ve gezinmeyi hap biçiminde kur.
+- **Do** dokunma hedeflerini en az 48px, çocuğun ana eylemini 56px yap.
+- **Do** öğrenciyi baş harf dairesiyle göster.
 
 ### Don't:
-- **Don't** saf beyaz sayfa zemini, yuvarlak kart, maskot ya da rozet kullan. Bu dünya kategorinin bu düzenini reddeder.
-- **Don't** 4px'ten büyük köşe yarıçapı, hap buton ya da daire avatar kullan.
-- **Don't** sarı, turuncu ve yeşili kelime durumu dışında bir anlam için kullan.
-- **Don't** kelime durumunu yalnızca renkle anlat.
-- **Don't** sert, kaydırılmış gölge kullan. Gölgeler yumuşak ve mürekkep renginden türetilir.
-- **Don't** ikinci bir yazı ailesi ekle ya da etiketleri büyük harfe çevir.
-- **Don't** başlıkların üstüne küçük üst etiket koy.
-- **Don't** 0.4s ve ease-pop dışında yeni bir hareket dili icat et.
+- **Don't** turkuazı işaret dili dışında bir şey için kullan. Tek istisna kehribar "yeni" ile çift duran "bilinen" payıdır.
+- **Don't** kehribarı uyarı ya da genel vurgu rengi yap. O kök ve yeni kelimenin rengidir.
+- **Don't** kelime durumunu yalnız renkle anlat.
+- **Don't** ekranda teknik terim (DTW, BEP, Zeyrek, bimodal), hız düğmesi ya da doğrulanmamış iddia (müfredat uyumu, sahte yüzde) göster.
+- **Don't** fotoğraflı avatar, maskot ya da kalabalık rozet duvarı ekle.
+- **Don't** sayfa başlığının üstüne küçük büyük harf süs başlık koy. Büyük harf etiket yalnız kart içindeki veriyi adlandırır.
+- **Don't** kartlara ağır gölge ver. Kalkış gölgesi yalnız açılan katmanlara aittir.
+- **Don't** ses ya da sese dayalı geri bildirim kullan.

@@ -87,7 +87,7 @@ export default function UploadText() {
       </div>
 
       <div className={styles.layout}>
-        <section className={styles.panel} aria-labelledby="text-heading">
+        <section className={`paper-sheet ${styles.panel}`} aria-labelledby="text-heading">
           <h2 id="text-heading">Metin</h2>
           <div className={styles.field}>
             <label htmlFor="title">Başlık</label>
@@ -118,7 +118,7 @@ export default function UploadText() {
           )}
         </section>
 
-        <section className={styles.panel} aria-labelledby="who-heading">
+        <section className={`paper-sheet ${styles.panel}`} aria-labelledby="who-heading">
           <h2 id="who-heading">Kimler için?</h2>
           {adapt.isPending ? (
             <AdaptProgress />

@@ -72,7 +72,7 @@ export default function QuestionScreen() {
         {question.options.map((o) => {
           const state = optionState(o.sign);
           return (
-            <button key={o.sign} type="button" className={styles.option} data-state={state}
+            <button key={o.sign} type="button" className={`paper-cut ${styles.option}`} data-state={state}
               disabled={!!result || submit.isPending}
               onClick={() => submit.mutate({ questionId: question.id, selected: o.sign }, { onSuccess: onAnswered })}>
               {(state === "correct" || state === "wrong") && (

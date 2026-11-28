@@ -26,7 +26,7 @@ export default function Reading() {
   }
 
   return (
-    <>
+    <div className={styles.page}>
       <h1 className={styles.title}>{assignment.title}</h1>
       <div className={styles.tools}>
         <span className={styles.hint}>
@@ -38,7 +38,7 @@ export default function Reading() {
         </label>
       </div>
 
-      <p className={styles.text}>
+      <p className={`paper-sheet ${styles.text}`}>
         {assignment.text.words.map((w, i) => (
           <span key={i} className={styles.unit}>
             {showPictos && w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" size="1.9em" />}
@@ -61,6 +61,6 @@ export default function Reading() {
       </div>
 
       <WordSheet word={openWord} onClose={() => setOpenWord(null)} />
-    </>
+    </div>
   );
 }

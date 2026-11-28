@@ -26,9 +26,6 @@
 
 .words {
   padding: var(--space-5);
-  background: var(--sheet);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-flat);
   margin-bottom: var(--space-6);
 }
 

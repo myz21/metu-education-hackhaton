@@ -69,7 +69,7 @@ export default function TeacherDashboard() {
 
       {data && (
         <>
-          <div className={styles.tableWrap}>
+          <div className={`paper-sheet ${styles.tableWrap}`}>
             <table className={styles.table}>
               <thead>
                 <tr>

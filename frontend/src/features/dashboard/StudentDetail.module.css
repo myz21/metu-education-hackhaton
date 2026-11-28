@@ -8,9 +8,21 @@
 }
 
 .head {
+  position: relative;
   margin-bottom: var(--space-6);
-  padding-bottom: var(--space-4);
-  border-bottom: 8px solid var(--paper);
+  padding-bottom: var(--space-5);
+}
+
+/* Öğrencinin kâğıt renginde kesik bant */
+.head::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0;
+  height: 12px;
+  background: var(--paper);
+  clip-path: polygon(0 20%, 100% 0, 99.5% 80%, 0.5% 100%);
 }
 
 .head h1 {
@@ -33,9 +45,6 @@
 }
 
 .panel {
-  background: var(--sheet);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-flat);
   padding: var(--space-5);
 }
 
@@ -83,6 +92,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.unknownWord {
+  padding: 0 0.22em;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 2px;
 }
 
 .words li {

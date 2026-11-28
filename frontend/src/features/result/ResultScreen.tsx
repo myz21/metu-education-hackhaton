@@ -30,7 +30,7 @@ export default function ResultScreen() {
       <h1 className={styles.title}>{correct === total ? "Hepsini bildin!" : "İyi çalıştın!"}</h1>
 
       {unique.length > 0 && (
-        <section className={styles.words} aria-labelledby="words-heading">
+        <section className={`paper-sheet ${styles.words}`} aria-labelledby="words-heading">
           <h2 id="words-heading">Bu kelimeleri öğreniyorsun</h2>
           <ul className={styles.list}>
             {unique.map((w, i) => (

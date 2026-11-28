@@ -29,6 +29,7 @@ export default function TeacherLayout() {
       <main className={styles.main}>
         <Outlet />
       </main>
+      <footer className={styles.footer}>Pictogramlar: Sergio Palao, ARASAAC (Aragon Hükümeti), CC BY-NC-SA</footer>
     </div>
   );
 }

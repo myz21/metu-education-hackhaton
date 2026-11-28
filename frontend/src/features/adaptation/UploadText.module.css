@@ -22,9 +22,6 @@
 }
 
 .panel {
-  background: var(--sheet);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-flat);
   padding: var(--space-5);
 }
 

@@ -35,7 +35,7 @@ export default function StudentDetail() {
           </header>
 
           <div className={styles.layout}>
-            <section className={styles.panel} aria-labelledby="map-heading">
+            <section className={`paper-sheet ${styles.panel}`} aria-labelledby="map-heading">
               <h2 id="map-heading">Kelime haritası</h2>
               <p className={styles.lead}>Son metinlerde geçen kelimeler. Sorularda iki kez doğru cevaplanan kelime öğrenilmiş sayılır.</p>
               <div className={styles.groups}>
@@ -48,7 +48,11 @@ export default function StudentDetail() {
                         {words.map((w) => (
                           <li key={w.root}>
                             <Pictogram src={w.pictogramUrl} alt="" size={40} />
-                            {w.root}
+                            {w.status === "unknown" ? (
+                              <span className={styles.unknownWord}>{w.root}</span>
+                            ) : (
+                              <PaperStrip tone={w.status} seed={w.root}>{w.root}</PaperStrip>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -59,7 +63,7 @@ export default function StudentDetail() {
             </section>
 
             <div>
-              <section className={styles.panel} aria-labelledby="goals-heading">
+              <section className={`paper-sheet ${styles.panel}`} aria-labelledby="goals-heading">
                 <h2 id="goals-heading">Önerilen hedef kelimeler</h2>
                 <p className={styles.lead}>Sonraki metinlerde bu kelimeler daha sık geçecek.</p>
                 <div className={styles.goals}>
@@ -67,7 +71,7 @@ export default function StudentDetail() {
                 </div>
               </section>
 
-              <section className={styles.panel} aria-labelledby="history-heading">
+              <section className={`paper-sheet ${styles.panel}`} aria-labelledby="history-heading">
                 <h2 id="history-heading">Okuma ödevleri</h2>
                 <table className={styles.history}>
                   <thead>

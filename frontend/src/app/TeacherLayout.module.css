@@ -83,6 +83,15 @@
   padding: var(--space-6) var(--space-5) var(--space-8);
 }
 
+.footer {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
 @media (max-width: 720px) {
   .barInner {
     gap: var(--space-3);

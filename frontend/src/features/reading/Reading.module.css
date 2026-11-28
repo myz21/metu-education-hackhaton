@@ -1,3 +1,10 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  /* üst şerit 64px, ana alan dolgusu */
+  min-height: calc(100dvh - 64px - var(--space-5) - var(--space-7));
+}
+
 .title {
   font-size: var(--text-2xl);
   margin-bottom: var(--space-3);
@@ -40,9 +47,6 @@
   align-items: flex-end;
   gap: var(--space-2) 0.3em;
   padding: var(--space-5) var(--space-4);
-  background: var(--sheet);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-flat);
   font-size: var(--text-read);
   line-height: 1.3;
 }
@@ -57,7 +61,7 @@
 .next {
   position: sticky;
   bottom: 0;
-  margin: var(--space-6) calc(-1 * var(--space-4)) calc(-1 * var(--space-7));
-  padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  margin: auto calc(-1 * var(--space-4)) calc(-1 * var(--space-7));
+  padding: var(--space-6) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
   background: linear-gradient(to bottom, transparent, var(--ground) 30%);
 }

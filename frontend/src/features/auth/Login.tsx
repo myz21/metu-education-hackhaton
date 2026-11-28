@@ -18,7 +18,10 @@ export default function Login() {
         <h1 className={styles.claim}>
           Her öğrenciye kendi <span className={styles.strip}><PaperStrip seed="okuma">okuma</PaperStrip></span> metni.
         </h1>
-        <p className={styles.foot}>İşitme engelli öğrenciler için okuma: bildiği kelimelere göre uyarlanmış metin, Türk İşaret Dili ile cevap.</p>
+        <div className={styles.foot}>
+          <p>İşitme engelli öğrenciler için okuma: bildiği kelimelere göre uyarlanmış metin, Türk İşaret Dili ile cevap.</p>
+          <p className={styles.credit}>Pictogramlar: Sergio Palao, ARASAAC (Aragon Hükümeti), CC BY-NC-SA</p>
+        </div>
       </section>
 
       <section className={styles.choose}>
@@ -35,7 +38,7 @@ export default function Login() {
           <ul className={styles.students}>
             {students.map((s) => (
               <li key={s.id}>
-                <Link to={`/student/${s.id}`} className={styles.student}
+                <Link to={`/student/${s.id}`} className={`paper-cut ${styles.student}`}
                   style={{ "--paper": studentPaper(s.id) } as CSSProperties}>
                   <span className={styles.initial} aria-hidden="true">{s.name[0]}</span>
                   {s.name}

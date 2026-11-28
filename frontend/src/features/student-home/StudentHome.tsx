@@ -28,7 +28,7 @@ export default function StudentHome() {
       {assignments?.map((a) => {
         const pictos = [...new Map(a.text.words.filter((w) => w.pictogramUrl).map((w) => [w.root, w])).values()].slice(0, 3);
         return (
-          <article key={a.id} className={styles.assignment}>
+          <article key={a.id} className={`paper-sheet ${styles.assignment}`}>
             <div className={styles.pictos} aria-hidden="true">
               {pictos.map((w) => <Pictogram key={w.root} src={w.pictogramUrl} alt="" size={72} />)}
             </div>

@@ -6,7 +6,7 @@ import { useAdaptation, usePublishAdaptation } from "../../api/queries";
 import { Button, ButtonLink } from "../../design/components/Button";
 import { PaperStrip } from "../../design/components/PaperStrip";
 import { Loading } from "../../design/components/StateNote";
-import { percent, studentPaper } from "../../design/paper";
+import { percent, percentPrecise, studentPaper } from "../../design/paper";
 import styles from "./AdaptationPreview.module.css";
 
 interface ColumnProps {
@@ -21,22 +21,26 @@ function StudentColumn({ adaptation, limit, activeRoot, onFocusRoot }: ColumnPro
   const newWords = words.filter((w) => w.isNew);
   const over = newWordRatio > limit;
   const scale = Math.max(limit * 1.6, newWordRatio * 1.1);
+  // Yuvarlanınca sınıra eşit görünüyorsa ondalığı göster (%9,5 gibi)
+  const shown = percent(newWordRatio) === percent(limit) ? percentPrecise(newWordRatio) : percent(newWordRatio);
   const style = { "--paper": studentPaper(student.id) } as CSSProperties;
 
   return (
-    <article className={`${styles.column} ${over ? styles.over : ""}`} style={style} aria-labelledby={`col-${student.id}`}>
+    <article className={`paper-sheet ${styles.column} ${over ? styles.over : ""}`} style={style} aria-labelledby={`col-${student.id}`}>
       <header className={styles.colHead}>
-        <h2 id={`col-${student.id}`} className={styles.name}>{student.name}</h2>
+        <h2 id={`col-${student.id}`} className={styles.name}>
+          <PaperStrip color="var(--paper)" seed={student.id}>{student.name}</PaperStrip>
+        </h2>
         <p className={styles.known}>{student.knownWordCount} kelime biliyor</p>
       </header>
 
       <div className={styles.measure}>
         <div className={styles.measureTop}>
-          <span className={styles.ratio}>{percent(newWordRatio)}</span>
+          <span className={styles.ratio}>{shown}</span>
           <span className={styles.ratioLabel}>yeni kelime · {newWords.length} / {words.length}</span>
         </div>
         <div className={styles.track} role="img"
-          aria-label={`Yeni kelime oranı ${percent(newWordRatio)}, sınır ${percent(limit)}`}>
+          aria-label={`Yeni kelime oranı ${shown}, sınır ${percent(limit)}`}>
           <span className={styles.fill} style={{ width: `${(newWordRatio / scale) * 100}%` }} />
           <span className={styles.limitLine} style={{ left: `${(limit / scale) * 100}%` }} />
         </div>
@@ -93,7 +97,11 @@ function OriginalText({ text, activeRoot }: { text: string; activeRoot: string |
   const count = text.trim().split(/\s+/).length;
   return (
     <details className={styles.original}>
-      <summary>Orijinal metin <span>· {count} kelime</span></summary>
+      <summary>
+        <strong>Orijinal</strong>
+        <span className={styles.excerpt}>{text}</span>
+        <span className={styles.wordCount}>{count} kelime</span>
+      </summary>
       <p>
         {text.split(/(\s+)/).map((token, i) =>
           activeRoot && token.toLocaleLowerCase("tr").startsWith(activeRoot) ? (

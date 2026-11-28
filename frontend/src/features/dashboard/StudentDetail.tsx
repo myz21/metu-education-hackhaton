@@ -42,7 +42,7 @@ export default function StudentDetail() {
                 <span>Son anlama</span>
                 <strong>{latest ? percent(latest.comprehension) : "yok"}</strong>
               </div>
-              <div className={`${styles.stat} ${styles.teal}`}>
+              <div className={`${styles.stat} ${styles.learned}`}>
                 <span>Haritada öğrenilen</span>
                 <strong>{learned} / {data.words.length}</strong>
               </div>

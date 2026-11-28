@@ -40,7 +40,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.stat.teal {
+.stat.learned {
   background: var(--green-tint);
 }
 
@@ -59,7 +59,7 @@
   color: var(--blue);
 }
 
-.stat.teal strong {
+.stat.learned strong {
   color: var(--green);
 }
 

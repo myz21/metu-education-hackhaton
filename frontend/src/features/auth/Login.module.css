@@ -75,34 +75,97 @@
   font-size: var(--text-xl);
 }
 
-.hint {
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--sheet);
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-tint);
+}
+
+.passwordRow {
+  position: relative;
+  display: block;
+}
+
+.passwordRow .input {
+  padding-right: 56px;
+}
+
+.reveal {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.reveal:hover {
+  background: var(--tray);
+}
+
+.error {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--red-tint);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.demo {
+  padding: var(--space-4);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
   color: var(--ink-soft);
 }
 
-.students {
+.demo ul {
   list-style: none;
-  margin: 0;
+  margin: var(--space-2) 0 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.student {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-2);
-  color: var(--ink);
-  font-family: var(--font-read);
-  font-weight: 600;
-  font-size: var(--text-lg);
-  text-decoration: none;
+  gap: var(--space-1);
 }
 
-.student:hover {
-  border-color: var(--blue);
+.demo button {
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--blue);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.demo button:hover {
   background: var(--blue-wash);
 }
 

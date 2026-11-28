@@ -1,14 +1,16 @@
-import { FilePlus2, LayoutGrid } from "lucide-react";
+import { FilePlus2, LayoutGrid, LogOut } from "lucide-react";
 import { Link, NavLink, Outlet, useMatch } from "react-router-dom";
 import { A11yMenu } from "../design/components/A11yMenu";
 import { Logo } from "../design/components/Logo";
 import { Pill } from "../design/components/Pill";
+import { useAuth } from "./auth-context";
 import styles from "./TeacherLayout.module.css";
 
 // Öğretmen ekranları: masaüstü, geniş alan, veri ağırlıklı.
 export default function TeacherLayout() {
   // Önizleme, "Yeni metin" akışının ikinci adımı
   const inPreview = useMatch("/teacher/preview/*");
+  const { logout } = useAuth();
   return (
     <div className={styles.shell}>
       <header className={styles.bar}>
@@ -31,7 +33,9 @@ export default function TeacherLayout() {
           <div className={styles.meta}>
             <span className={styles.className}><Pill tone="blue">4-A sınıfı</Pill></span>
             <A11yMenu />
-            <Link to="/">Çıkış</Link>
+            <button type="button" className={styles.logout} onClick={logout}>
+              <LogOut size={18} aria-hidden="true" /> Çıkış
+            </button>
           </div>
         </div>
       </header>

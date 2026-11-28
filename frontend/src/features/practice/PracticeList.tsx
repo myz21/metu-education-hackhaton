@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { useWords } from "../../api/queries";
 import { Pictogram } from "../../design/components/Pictogram";
 import { ErrorNote, Loading } from "../../design/components/StateNote";
+import { practiceDeck } from "./deck";
 import styles from "./Practice.module.css";
 
 /** TİD Pratik: öğrenilmekte olan kelimelerden birini seç. */
@@ -13,7 +14,7 @@ export default function PracticeList() {
   if (isError || !words) return <ErrorNote>Kelimeler açılamadı.</ErrorNote>;
 
   // Önce öğrenilmekte olanlar, sonra bilinmeyenler
-  const toPractice = [...words.filter((w) => w.status === "learning"), ...words.filter((w) => w.status === "unknown")];
+  const toPractice = practiceDeck(words);
 
   return (
     <>

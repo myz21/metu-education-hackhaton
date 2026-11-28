@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<StudentQueries>();
         services.AddScoped<TextService>();
         services.AddScoped<AssignmentService>();
+        services.AddScoped<PracticeService>();
 
         services.AddScoped<IDomainEventHandler<TextPublished>, IntroduceNewWords>();
         services.AddScoped<IDomainEventHandler<AnswerSubmitted>, UpdateMasteryOnAnswer>();

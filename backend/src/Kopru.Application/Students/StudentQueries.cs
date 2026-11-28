@@ -43,6 +43,12 @@ public class StudentQueries(IAppDbContext db)
                 .OrderByDescending(w => w.TapCount).Take(3).Select(w => w.Root).ToList());
     }
 
+    public async Task<List<WordMasteryDto>> GetWordsAsync(string studentId, CancellationToken ct)
+    {
+        var s = await LoadAsync(studentId, ct);
+        return s.Words.OrderBy(w => w.Status).ThenBy(w => w.Root).Select(w => w.ToDto()).ToList();
+    }
+
     public async Task<StudentProgressDto> GetProgressAsync(string studentId, CancellationToken ct)
     {
         var s = await LoadAsync(studentId, ct);

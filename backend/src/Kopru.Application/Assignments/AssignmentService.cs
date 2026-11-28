@@ -54,7 +54,8 @@ public class AssignmentService(IAppDbContext db, IMlService ml)
         if (recognition.Confidence < MinSignConfidence || !candidates.Contains(recognition.Prediction))
             throw new UnprocessableException("İşaret tanınamadı. Tekrar dene ya da resme dokun.");
 
-        return await SubmitAnswerAsync(assignmentId, new SubmitAnswerRequest(question.Id, recognition.Prediction), ct);
+        var result = await SubmitAnswerAsync(assignmentId, new SubmitAnswerRequest(question.Id, recognition.Prediction), ct);
+        return result with { Confidence = recognition.Confidence };
     }
 
     private async Task<Assignment> LoadAsync(string assignmentId, CancellationToken ct) =>

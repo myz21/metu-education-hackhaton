@@ -13,7 +13,9 @@ public record AdaptationResultDto(string TextId, string Title, string Original, 
 
 public record AssignmentDto(string Id, string Title, AdaptedTextDto Text);
 
-public record AnswerResultDto(bool Correct, string Selected);
+public record AnswerResultDto(bool Correct, string Selected, double? Confidence = null);
+
+public record PracticeResultDto(string Recognized, bool Correct, double Confidence);
 
 /// <param name="Kind">idle, reading, answering, done</param>
 public record StudentActivityDto(string Kind, string? Title = null, int? Question = null, int? Total = null);
@@ -41,6 +43,8 @@ public record SubmitAnswerRequest(string QuestionId, string Selected);
 public record SubmitSignAnswerRequest(string QuestionId, float[][][] Frames);
 
 public record WordTapRequest(string Root);
+
+public record PracticeRequest(string Root, float[][][] Frames);
 
 internal static class Mapping
 {

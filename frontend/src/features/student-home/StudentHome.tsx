@@ -25,8 +25,7 @@ export default function StudentHome() {
       {progress && (
         <section className={`card ${styles.goal}`} aria-label="Haftalık hedef">
           <div>
-            <span className={styles.goalLabel}>Bu haftanın hedefi</span>
-            <p className={styles.goalText}>{WEEKLY_GOAL} yeni kelime</p>
+            <h2 className={styles.goalText}>Bu hafta {WEEKLY_GOAL} yeni kelime</h2>
             <p className={styles.goalSub}>{Math.min(progress.learnedThisWeek.length, WEEKLY_GOAL)} / {WEEKLY_GOAL} tamamlandı</p>
           </div>
           <span className={styles.ring} aria-hidden="true"

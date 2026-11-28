@@ -14,17 +14,14 @@ interface Props {
   selected?: boolean;
   onClick?: () => void;
   ariaLabel?: string;
-  /** Eski API ile uyum için, kullanılmıyor */
-  seed?: string;
-  lifted?: boolean;
 }
 
-export function WordChip({ children, parts, tone = "new", color, selected, lifted, onClick, ariaLabel }: Props) {
+export function WordChip({ children, parts, tone = "new", color, selected, onClick, ariaLabel }: Props) {
   const className = [
     styles.chip,
     color ? styles.custom : styles[tone],
     onClick ? styles.interactive : "",
-    selected || lifted ? styles.selected : "",
+    selected ? styles.selected : "",
   ].join(" ");
   const style = color ? ({ "--chip": color } as CSSProperties) : undefined;
 

@@ -64,7 +64,7 @@
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #64748b;
+  color: var(--ink-soft);
 }
 
 .textarea {
@@ -112,8 +112,8 @@
   align-items: center;
   margin-top: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  background: var(--teal-tint);
-  color: var(--teal-ink);
+  background: var(--blue-wash);
+  color: var(--blue-deep);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
 }

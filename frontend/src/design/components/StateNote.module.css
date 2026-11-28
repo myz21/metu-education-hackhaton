@@ -22,7 +22,7 @@
 }
 
 .loading .dots span:nth-child(2) {
-  background: var(--teal);
+  background: var(--yellow);
   animation-delay: 0.15s;
 }
 

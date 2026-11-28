@@ -2,50 +2,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  min-height: calc(100dvh - 64px - var(--space-5) - var(--space-7));
-}
-
-.fit {
-  padding: var(--space-4) var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.fitLabel {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--teal-ink);
-}
-
-.fitRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
-.fitBar {
-  flex: 1;
-  min-width: 80px;
-  height: 8px;
-  border-radius: var(--radius-full);
-  background: var(--yellow);
-  overflow: hidden;
-}
-
-.fitBar span {
-  display: block;
-  height: 100%;
-  background: var(--teal);
-}
-
-.qCount {
-  font-size: var(--text-sm);
-  color: var(--ink-soft);
-  font-weight: 600;
 }
 
 .top {
@@ -65,6 +21,11 @@
   align-items: center;
   gap: var(--space-3);
   flex-wrap: wrap;
+}
+
+.switches {
+  display: flex;
+  gap: var(--space-2);
 }
 
 .switch {
@@ -116,7 +77,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-3) 0.3em;
+  gap: var(--space-3) 0.25em;
   font-size: var(--text-read);
   line-height: 1.35;
 }
@@ -146,11 +107,7 @@
 }
 
 .next {
-  position: sticky;
-  bottom: 0;
-  margin: auto calc(-1 * var(--space-4)) calc(-1 * var(--space-7));
-  padding: var(--space-5) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
-  background: linear-gradient(to bottom, transparent, var(--ground) 30%);
+  margin-top: var(--space-2);
 }
 
 .cta {

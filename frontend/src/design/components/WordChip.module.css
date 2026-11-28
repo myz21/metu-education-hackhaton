@@ -56,15 +56,16 @@
   color: var(--green);
 }
 
-/* Bilinen kelime: sade */
+/* Bilinen kelime: açık mavi kutucuk */
 .plain {
-  background: transparent;
+  background: var(--blue-wash);
+  border-color: var(--blue-wash);
   color: var(--ink);
-  padding-inline: 0.12em;
 }
 
 .plain .root {
   color: var(--blue-deep);
+  font-weight: 500;
 }
 
 .plain .suffix {

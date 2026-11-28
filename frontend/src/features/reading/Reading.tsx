@@ -1,4 +1,4 @@
-import { ArrowRight, Hand, Image } from "lucide-react";
+import { ArrowRight, Hand, Image, SplitSquareHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { Word } from "../../api";
@@ -16,6 +16,7 @@ export default function Reading() {
   const { data: assignment, isPending, isError } = useAssignment(assignmentId);
   const reportTap = useReportWordTap(assignmentId);
   const [showPictos, setShowPictos] = useState(true);
+  const [showMorph, setShowMorph] = useState(true);
   const [openWord, setOpenWord] = useState<Word | null>(null);
 
   if (isPending) return <Loading />;
@@ -23,8 +24,9 @@ export default function Reading() {
 
   const words = assignment.text.words;
   const newCount = new Set(words.filter((w) => w.isNew).map((w) => w.root)).size;
-  const ratio = assignment.text.newWordRatio;
-  const knownPct = Math.round((1 - ratio) * 100);
+
+  // Kök·Ek kapalıyken kelime bölünmeden gösterilir
+  const part = (w: Word) => (showMorph ? splitWord(w) : { root: w.surface, punctuation: "" });
 
   function open(word: Word) {
     setOpenWord(word);
@@ -33,25 +35,21 @@ export default function Reading() {
 
   return (
     <div className={styles.page}>
-      <section className={`card ${styles.fit}`} aria-label="Kelime uyumu">
-        <span className={styles.fitLabel}>Sana göre hazırlandı</span>
-        <div className={styles.fitRow}>
-          <Pill tone="teal">%{knownPct} biliyorsun</Pill>
-          <Pill tone="amber">{newCount} yeni kelime</Pill>
-          <span className={styles.fitBar} aria-hidden="true">
-            <span style={{ width: `${knownPct}%` }} />
-          </span>
-        </div>
-      </section>
 
       <section className={`card ${styles.top}`}>
         <h1 className={styles.title}>{assignment.title}</h1>
         <div className={styles.tools}>
-          <span className={styles.qCount}>{assignment.text.questions.length} soru seni bekliyor</span>
-          <label className={styles.switch}>
-            <input type="checkbox" checked={showPictos} onChange={(e) => setShowPictos(e.target.checked)} />
-            <Image size={16} aria-hidden="true" /> Resimler {showPictos ? "açık" : "kapalı"}
-          </label>
+          <Pill tone="amber">{newCount} yeni kelime</Pill>
+          <span className={styles.switches}>
+            <label className={styles.switch}>
+              <input type="checkbox" checked={showPictos} onChange={(e) => setShowPictos(e.target.checked)} />
+              <Image size={16} aria-hidden="true" /> Resimler
+            </label>
+            <label className={styles.switch}>
+              <input type="checkbox" checked={showMorph} onChange={(e) => setShowMorph(e.target.checked)} />
+              <SplitSquareHorizontal size={16} aria-hidden="true" /> Kök·Ek
+            </label>
+          </span>
         </div>
       </section>
 
@@ -64,10 +62,10 @@ export default function Reading() {
             <span key={i} className={styles.unit}>
               {showPictos && w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" size="1.9em" />}
               {w.isNew ? (
-                <WordChip parts={splitWord(w)} selected={openWord?.root === w.root} onClick={() => open(w)}
+                <WordChip parts={part(w)} selected={openWord?.root === w.root} onClick={() => open(w)}
                   ariaLabel={`${w.surface}: yeni kelime, kartı aç`} />
               ) : (
-                <WordChip tone="plain" parts={splitWord(w)} />
+                <WordChip tone="plain" parts={part(w)} />
               )}
             </span>
           ))}

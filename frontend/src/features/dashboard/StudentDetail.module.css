@@ -41,7 +41,7 @@
 }
 
 .stat.teal {
-  background: var(--teal-tint);
+  background: var(--green-tint);
 }
 
 .stat span {
@@ -60,7 +60,7 @@
 }
 
 .stat.teal strong {
-  color: var(--teal-ink);
+  color: var(--green);
 }
 
 .layout {

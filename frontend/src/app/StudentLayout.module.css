@@ -13,25 +13,24 @@
   gap: var(--space-3);
   min-height: 64px;
   padding: 0 var(--space-4);
-  background: var(--paper);
-  color: #fff;
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
 }
 
 .home {
-  display: grid;
-  place-items: center;
-  width: var(--touch);
-  height: var(--touch);
-  border-radius: var(--radius);
-  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  text-decoration: none;
 }
 
-.home:hover {
-  background: rgb(0 0 0 / 0.12);
-}
-
-.bar :focus-visible {
-  outline-color: #fff;
+.brandName {
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--blue);
 }
 
 .who {
@@ -39,19 +38,8 @@
   align-items: center;
   gap: var(--space-2);
   margin-left: auto;
-  font-weight: 800;
-  font-size: var(--text-lg);
-}
-
-.initial {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  background: #fff;
-  color: var(--paper);
-  font-weight: 800;
-  clip-path: polygon(4% 6%, 96% 0, 100% 94%, 0 100%);
+  font-family: var(--font-read);
+  font-weight: 600;
 }
 
 .main {

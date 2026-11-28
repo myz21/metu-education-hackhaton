@@ -1,60 +1,93 @@
-/* Köprü tasarım token'ları: elişi kâğıdı dünyası.
-   Bileşenler renk, yazı, boşluk ve hareketi sadece buradaki değişkenlerden alır. */
+/* Köprü tasarım token'ları. Görsel dil: Stitch "Bimodal Educational Literacy",
+   işaret dilini yeni öğrenen işitme engelli çocuklar için sadeleştirildi. */
 
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
+  font-family: "Lexend";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("./fonts/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2");
+  src: url("./fonts/lexend-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
+  font-family: "Lexend";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("./fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  src: url("./fonts/lexend-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/inter-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  /* Zemin ve mürekkep */
-  --ground: #f1f4f7; /* açık soğuk karton */
-  --sheet: #ffffff; /* beyaz kâğıt */
-  --ink: #1b2333;
-  --ink-soft: #46516a;
-  --line: #cbd3de;
-  --line-strong: #9aa6b8;
+  /* Yüzeyler ve mürekkep */
+  --ground: #f8fafc; /* parlamayan kayrak zemin */
+  --sheet: #ffffff; /* kart */
+  --tray: #f1f5f9; /* kart içi gömme alan */
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --line: #cbd5e1;
+  --line-soft: #e2e8f0;
+  --line-strong: #94a3b8;
 
-  /* Elişi paketi */
-  --blue: #2457e6;
-  --blue-deep: #1a3fb0;
-  --blue-tint: #e3eafd;
-  --yellow: #ffc629;
-  --yellow-tint: #fff3cc;
-  --orange: #ff7a2f;
-  --orange-tint: #ffe6d6;
-  --green: #1a8a4c;
-  --green-tint: #d7f0e1;
-  --red: #d33a2c;
-  --red-tint: #fbe1de;
+  /* Kobalt: ana eylem ve gezinme */
+  --blue: #1e40af;
+  --blue-deep: #1e3a8a;
+  --blue-hover: #2563eb;
+  --blue-tint: #dbeafe;
+  --blue-wash: #eef2ff;
 
-  /* Öğrenci kâğıtları */
-  --paper-ali: #e5566f;
-  --paper-ece: #7a4de0;
-  --paper-mert: #0a8287;
+  /* TİD turkuazı: sadece işaret dili (video, kamera, işaret butonları) */
+  --teal: #0d9488;
+  --teal-bright: #14b8a6;
+  --teal-ink: #115e59;
+  --teal-tint: #ccfbf1;
+
+  /* Kehribar kök, mercan ek */
+  --yellow: #f59e0b; /* kök vurgusu, yeni kelime */
+  --yellow-ink: #78350f;
+  --yellow-tint: #fef3c7;
+  --orange: #f97316; /* ek, öğreniliyor */
+  --orange-ink: #9a3412;
+  --orange-tint: #ffedd5;
+
+  /* Geri bildirim */
+  --green: #15803d;
+  --green-tint: #dcfce7;
+  --red: #b91c1c;
+  --red-tint: #fee2e2;
+
+  /* Öğrenci renkleri (baş harf daireleri) */
+  --paper-ali: #db2777;
+  --paper-ece: #7c3aed;
+  --paper-mert: #0e7490;
 
   /* Yazı */
-  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-  --text-xs: 0.8125rem;
+  --font: "Inter", system-ui, sans-serif;
+  --font-read: "Lexend", "Inter", system-ui, sans-serif;
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-  --text-3xl: 2.75rem;
-  --text-read: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); /* öğrencinin okuma metni */
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.5rem;
+  --text-read: clamp(1.375rem, 1.15rem + 1vw, 1.75rem); /* öğrencinin okuma metni */
 
   /* Boşluk */
   --space-1: 4px;
@@ -66,19 +99,24 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Kâğıt */
-  --radius: 4px;
-  --shadow-flat: 0 1px 1px rgb(27 35 51 / 0.1), 0 2px 6px rgb(27 35 51 / 0.08);
-  --shadow-lift: 0 4px 8px rgb(27 35 51 / 0.12), 0 14px 28px rgb(27 35 51 / 0.14);
+  /* Şekil */
+  --radius-sm: 8px; /* kelime çipi */
+  --radius-md: 12px; /* buton, kutucuk */
+  --radius: 16px; /* kart */
+  --radius-full: 9999px; /* hap */
 
-  /* Hareket: tek dil, hafif taşma */
-  --dur: 0.4s;
-  --ease-pop: cubic-bezier(0.34, 1.25, 0.64, 1);
+  /* Derinlik: kenarlık önde, gölge çok hafif */
+  --shadow-flat: 0 1px 3px rgb(15 23 42 / 0.05);
+  --shadow-lift: 0 10px 25px -5px rgb(15 23 42 / 0.12);
+
+  /* Hareket */
+  --dur: 0.25s;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pop: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Dokunma */
   --touch: 48px;
-  --touch-child: 64px;
+  --touch-child: 56px;
 }
 
 @media (prefers-reduced-motion: reduce) {

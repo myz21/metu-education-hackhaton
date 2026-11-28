@@ -81,17 +81,16 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-4) var(--space-2);
-  background: var(--sheet);
-  border: 3px solid transparent;
+  --cut-line: var(--sheet);
   color: var(--ink);
   font-size: var(--text-lg);
   font-weight: 800;
   text-decoration: none;
-  transition: transform var(--dur) var(--ease-pop), border-color 0.15s;
+  transition: transform var(--dur) var(--ease-pop);
 }
 
 .student:hover {
-  border-color: var(--paper);
+  --cut-line: var(--paper);
   transform: rotate(-1deg) translateY(-2px);
 }
 

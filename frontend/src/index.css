@@ -90,8 +90,33 @@ a {
   clip-path: polygon(0 3px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 2px));
 }
 
-/* Yapışık, gölgesiz kesik parça (seçenek kutuları gibi küçük öğeler) */
+/* Yapışık, gölgesiz kesik parça (seçenek kutuları gibi küçük öğeler).
+   Kesim iç katmanlarda: ::before kenar rengi, ::after dolgu. Öğenin kendisi
+   kesilmediği için odak halkası görünür kalır. */
 .paper-cut {
+  position: relative;
+  isolation: isolate;
+  border: 0;
   border-radius: 0;
+  background: transparent;
+}
+
+.paper-cut::before,
+.paper-cut::after {
+  content: "";
+  position: absolute;
   clip-path: polygon(0 3px, 100% 0, calc(100% - 2px) 100%, 2px calc(100% - 3px));
+  transition: background-color 0.15s;
+}
+
+.paper-cut::before {
+  inset: 0;
+  z-index: -2;
+  background: var(--cut-line, var(--line));
+}
+
+.paper-cut::after {
+  inset: 3px;
+  z-index: -1;
+  background: var(--cut-fill, var(--sheet));
 }

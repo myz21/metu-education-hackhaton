@@ -1,0 +1,49 @@
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent, var(--blue));
+}
+
+.bits {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.bit {
+  width: 28px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--line);
+}
+
+.bit[data-state="done"] {
+  background: var(--green);
+}
+
+.bit[data-state="current"] {
+  background: var(--accent, var(--blue));
+}

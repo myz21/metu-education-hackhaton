@@ -1,4 +1,4 @@
-import { BookOpen, Hand, Inbox, MessageCircleQuestion } from "lucide-react";
+import { BookOpen, Hand, Inbox, MessageCircleQuestion, Trophy } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useParams } from "react-router-dom";
 import { useAssignments, useProgress, useRewards } from "../../api/queries";
@@ -59,6 +59,11 @@ export default function StudentHome() {
               {pictos.map((w) => <Pictogram key={w.root} src={w.pictogramUrl} alt="" size={72} />)}
             </div>
             <h2>{a.title}</h2>
+            <ol className={styles.flow} aria-label="Ödev adımları">
+              <li data-state="current"><BookOpen size={18} aria-hidden="true" /> Oku</li>
+              <li><Hand size={18} aria-hidden="true" /> Soruları işaretle</li>
+              <li><Trophy size={18} aria-hidden="true" /> Puan kazan</li>
+            </ol>
             <p><Pill tone="neutral"><MessageCircleQuestion size={14} aria-hidden="true" /> {a.text.questions.length} soru</Pill></p>
             <ButtonLink to={`/student/${studentId}/read/${a.id}`} size="large" block>
               <BookOpen size={24} aria-hidden="true" /> Oku

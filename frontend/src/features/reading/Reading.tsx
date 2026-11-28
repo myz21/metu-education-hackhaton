@@ -1,61 +1,91 @@
-import { ArrowRight, Hand, Image, SplitSquareHorizontal } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Hand, Image, MessageCircleQuestion, SplitSquareHorizontal } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { Word } from "../../api";
 import { useAssignment, useReportWordTap } from "../../api/queries";
 import { Pictogram } from "../../design/components/Pictogram";
 import { Pill } from "../../design/components/Pill";
 import { ErrorNote, Loading } from "../../design/components/StateNote";
+import { StepProgress } from "../../design/components/StepProgress";
 import { WordChip } from "../../design/components/WordChip";
 import { splitWord } from "../../design/morph";
 import styles from "./Reading.module.css";
-import { WordSheet } from "./WordSheet";
+import { WordPanel } from "./WordPanel";
 
 export default function Reading() {
-  const { studentId, assignmentId = "" } = useParams();
+  const { studentId = "", assignmentId = "" } = useParams();
   const { data: assignment, isPending, isError } = useAssignment(assignmentId);
   const reportTap = useReportWordTap(assignmentId);
   const [showPictos, setShowPictos] = useState(true);
   const [showMorph, setShowMorph] = useState(true);
   const [openWord, setOpenWord] = useState<Word | null>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
+  // Kelime açılınca analiz kartı görünür olsun (metnin altında kalmasın)
+  useEffect(() => {
+    if (openWord) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [openWord]);
 
   if (isPending) return <Loading />;
   if (isError || !assignment) return <ErrorNote>Ödev açılamadı.</ErrorNote>;
 
   const words = assignment.text.words;
-  const newCount = new Set(words.filter((w) => w.isNew).map((w) => w.root)).size;
+  const newWords = [...new Map(words.filter((w) => w.isNew).map((w) => [w.root, w])).values()];
+  const pictureWords = [...new Map(words.filter((w) => w.pictogramUrl).map((w) => [w.root, w])).values()];
+  const withVideo = pictureWords.filter((w) => w.signVideoUrl).length;
+  const questionCount = assignment.text.questions.length;
 
   // Kök·Ek kapalıyken kelime bölünmeden gösterilir
   const part = (w: Word) => (showMorph ? splitWord(w) : { root: w.surface, punctuation: "" });
 
   function open(word: Word) {
     setOpenWord(word);
-    reportTap.mutate(word.root);
+    if (word.isNew) reportTap.mutate(word.root);
   }
 
   return (
     <div className={styles.page}>
+      <StepProgress current={1} total={3} label="Okuma" />
 
       <section className={`card ${styles.top}`}>
+        <div className={styles.badges}>
+          <Pill tone="amber">{newWords.length} yeni kelime</Pill>
+          <Pill tone="neutral"><MessageCircleQuestion size={14} aria-hidden="true" /> {questionCount} soru</Pill>
+          {withVideo > 0 && <Pill tone="teal"><Hand size={14} aria-hidden="true" /> {withVideo} TİD video</Pill>}
+        </div>
         <h1 className={styles.title}>{assignment.title}</h1>
-        <div className={styles.tools}>
-          <Pill tone="amber">{newCount} yeni kelime</Pill>
-          <span className={styles.switches}>
-            <label className={styles.switch}>
-              <input type="checkbox" checked={showPictos} onChange={(e) => setShowPictos(e.target.checked)} />
-              <Image size={16} aria-hidden="true" /> Resimler
-            </label>
-            <label className={styles.switch}>
-              <input type="checkbox" checked={showMorph} onChange={(e) => setShowMorph(e.target.checked)} />
-              <SplitSquareHorizontal size={16} aria-hidden="true" /> Kök·Ek
-            </label>
-          </span>
+        <div className={styles.switches}>
+          <label className={styles.switch}>
+            <input type="checkbox" checked={showPictos} onChange={(e) => setShowPictos(e.target.checked)} />
+            <Image size={16} aria-hidden="true" /> Resimler
+          </label>
+          <label className={styles.switch}>
+            <input type="checkbox" checked={showMorph} onChange={(e) => setShowMorph(e.target.checked)} />
+            <SplitSquareHorizontal size={16} aria-hidden="true" /> Kök·Ek
+          </label>
         </div>
       </section>
 
+      {pictureWords.length > 0 && (
+        <section className={`card ${styles.story}`} aria-labelledby="story-heading">
+          <h2 id="story-heading" className={styles.sectionTitle}>Hikâyedeki kelimeler</h2>
+          <ul className={styles.storyGrid}>
+            {pictureWords.map((w) => (
+              <li key={w.root}>
+                <button type="button" className={`tile ${styles.storyItem}`} data-new={w.isNew} onClick={() => open(w)}
+                  aria-label={`${w.root}${w.isNew ? ", yeni kelime" : ""}: kartı aç`}>
+                  <Pictogram src={w.pictogramUrl} alt="" size={64} />
+                  <WordChip tone={w.isNew ? "new" : "plain"}>{w.root}</WordChip>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className={`card ${styles.textCard}`} aria-label="Metin">
         <p className={styles.hint}>
-          <Hand size={18} aria-hidden="true" /> Sarı kelimeye dokun, işaretini gör
+          <Hand size={18} aria-hidden="true" /> Sarı kelimeye dokun, kökünü ve işaretini gör
         </p>
         <p className={styles.text}>
           {words.map((w, i) => (
@@ -63,7 +93,7 @@ export default function Reading() {
               {showPictos && w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" size="1.9em" />}
               {w.isNew ? (
                 <WordChip parts={part(w)} selected={openWord?.root === w.root} onClick={() => open(w)}
-                  ariaLabel={`${w.surface}: yeni kelime, kartı aç`} />
+                  ariaLabel={`${w.surface}: yeni kelime, analizi aç`} />
               ) : (
                 <WordChip tone="plain" parts={part(w)} />
               )}
@@ -76,18 +106,20 @@ export default function Reading() {
         </div>
       </section>
 
-      <div className={styles.next}>
-        <Link to={`/student/${studentId}/questions/${assignmentId}`} className={styles.cta}>
-          <span className={styles.ctaIcon} aria-hidden="true"><Hand size={26} /></span>
-          <span className={styles.ctaText}>
-            <strong>Sorulara geç</strong>
-            <span>{assignment.text.questions.length} soru · işaretle ya da dokunarak cevapla</span>
-          </span>
-          <span className={styles.ctaArrow} aria-hidden="true"><ArrowRight size={24} /></span>
-        </Link>
-      </div>
+      {openWord && (
+        <section ref={panelRef} className={`card ${styles.analysis}`} aria-labelledby="reading-word-title">
+          <WordPanel word={openWord} studentId={studentId} onClose={() => setOpenWord(null)} headingId="reading-word-title" />
+        </section>
+      )}
 
-      <WordSheet word={openWord} onClose={() => setOpenWord(null)} />
+      <Link to={`/student/${studentId}/questions/${assignmentId}`} className={styles.cta}>
+        <span className={styles.ctaIcon} aria-hidden="true"><Hand size={26} /></span>
+        <span className={styles.ctaText}>
+          <strong>Okuma soruları</strong>
+          <span>{questionCount} soru hazır · kamerayla işaret yaparak ya da dokunarak cevapla</span>
+        </span>
+        <span className={styles.ctaArrow} aria-hidden="true"><ArrowRight size={24} /></span>
+      </Link>
     </div>
   );
 }

@@ -65,7 +65,7 @@ def test_recognize_adaylar_olasiliklar_toplami_bir(client):
 def test_backend_http_ml_service_formati(client):
     """Backend'deki HttpMlService snake_case gönderir/okur: frames, candidates -> prediction, confidence, scores."""
     r = client.post("/ml/recognize", json={"frames": sahte_kareler(), "candidates": ["okul", "ev"]})
-    assert set(r.json()) == {"prediction", "confidence", "scores"}
+    assert {"prediction", "confidence", "scores"} <= set(r.json())
 
 
 @pytest.mark.parametrize("istek, parca", [
@@ -113,6 +113,30 @@ def test_min_kare_sinirda_kabul(client):
 
 
 VIDEOLAR = sorted(VIDEO_DIR.rglob("*__*.mp4")) if VIDEO_DIR.exists() else []
+
+
+def _video_kareleri(kelime):
+    from tid.core import video_keypoints
+    return video_keypoints(next(v for v in VIDEOLAR if v.name.startswith(f"{kelime}__"))).tolist()
+
+
+@pytest.mark.skipif(not VIDEOLAR, reason="_local/ornek_videolar/ yok")
+def test_acik_kume_siklarda_olmayan_isaret_dusuk_guven(client):
+    """'kitap' işareti, şıkları arkadaş/aile/öğretmen/doktor olan soruya: eskiden 'aile' %100 dönüyordu."""
+    r = client.post("/ml/recognize", json={"frames": _video_kareleri("kitap"),
+                                           "candidates": ["arkadas", "aile", "ogretmen", "doktor"]})
+    body = r.json()
+    assert r.status_code == 200
+    assert body["confidence"] < 0.5 and body["in_global_top"] is False and body["global_prediction"] == "kitap"
+
+
+@pytest.mark.skipif(not VIDEOLAR, reason="_local/ornek_videolar/ yok")
+def test_acik_kume_kararsiz_ama_dogru_korunur(client):
+    """'kalem' videosu 226 kelimede 2. sırada (%32); şıklarda kalem varsa yine yüksek güvenle kalem."""
+    r = client.post("/ml/recognize", json={"frames": _video_kareleri("kalem"),
+                                           "candidates": ["kalem", "kitap", "ev", "okul"]})
+    body = r.json()
+    assert body["prediction"] == "kalem" and body["confidence"] > 0.5 and body["in_global_top"] is True
 
 
 @pytest.mark.skipif(not VIDEOLAR, reason="_local/ornek_videolar/ yok")

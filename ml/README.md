@@ -141,6 +141,14 @@ python -m ml.backend_ile_test                        # A'nın backend'i üzerind
 | 4 aday arasından | "kalem" de dahil doğru |
 | Hız | İstek başına ~60 ms (model ~50 ms). Bir klip ~100–230 KB JSON |
 
-## Bilinen sınırlama (B3'te ele alınacak)
+## Şıklarda olmayan işaretler (B3, açık küme)
 
-Güven değeri tek başına güvenilir değil: rastgele noktalarla bile model bazen %99 güvenle bir kelime seçiyor. B3'te el görünürlüğü, hareket başlangıç/bitiş tespiti ve eşik kontrolü eklenecek. O zamana kadar demoda `candidates` ile 4 şık arasından seçtirmek daha güvenli.
+Sadece 4 şık arasından seçtirince model hiçbirine benzemeyen bir işarete bile şıklardan birini %100 güvenle veriyordu (ör. "kitap" işareti, şıkları arkadaş/aile/öğretmen/doktor olan soruda "aile, doğru" sayılıyordu).
+
+Şimdiki davranış:
+- `candidates` verildiğinde model ayrıca 226 kelimenin hepsi arasında da tahmin yapar.
+- Seçilen şık bu genel sıralamanın ilk 5'inde değilse `confidence`, o şıkkın genel olasılığına düşürülür (genelde ~0). Backend %50 altını "İşaret tanınamadı. Tekrar dene ya da resme dokun." diye reddeder.
+- Model kararsızken doğru cevap korunur: "kalem" 226 kelimede 2. sırada ama şıklarda varsa yine kalem seçilir.
+- Cevapta ek bilgi olarak `global_prediction` (226 kelimedeki ilk tahmin) ve `in_global_top` döner; backend okumaz.
+
+Hâlâ eksik (B3): hareketin başlangıç/bitiş tespiti. Kayıt sabit 3 saniye.

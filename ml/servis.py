@@ -75,6 +75,17 @@ class RecognizeResponse(BaseModel):
     prediction: str
     confidence: float
     scores: dict[str, float]
+    # Ek bilgi (backend okumaz): adaylar verildiyse modelin 226 kelime arasındaki ilk tahmini ve
+    # seçilen şıkkın bu genel sıralamada ilk GENEL_ILK_K içinde olup olmadığı.
+    global_prediction: str | None = None
+    in_global_top: bool | None = None
+
+
+# B3 (açık küme): sadece 4 şık arasından seçtirince model hiçbirine benzemeyen bir işarete bile
+# şıklardan birini %100 güvenle verir (ör. 'kitap' işareti -> "aile"). Seçilen şık modelin 226 kelime
+# arasındaki ilk K tahmininde değilse güven, o şıkkın genel olasılığına düşürülür; backend %50 altını
+# "İşaret tanınamadı" diye reddeder. K=5: model kararsızken (kalem 2. sırada) doğru cevap korunur.
+GENEL_ILK_K = 5
 
 
 _log = logging.getLogger("uvicorn.error")
@@ -158,16 +169,29 @@ def recognize(req: RecognizeRequest):
     # olay döngüsünü bloklamaz.
     kps = _kareleri_dogrula(req.frames)
     eslesen = _adaylari_dogrula(req.candidates)
-    if eslesen:
-        geri = {ad: gelen for gelen, ad in eslesen.items()}  # cevap, backend'in gönderdiği adla döner
-        sonuc = [(geri[w], p) for w, p in
-                 predict(_durum["model"], _durum["etiketler"], kps, list(eslesen.values()), len(eslesen))]
-    else:
-        sonuc = predict(_durum["model"], _durum["etiketler"], kps, None, req.top)
+    model, etiketler = _durum["model"], _durum["etiketler"]
+    if not eslesen:
+        sonuc = predict(model, etiketler, kps, None, req.top)
+        return RecognizeResponse(prediction=sonuc[0][0], confidence=round(sonuc[0][1], 4),
+                                 scores={w: round(p, 4) for w, p in sonuc})
+
+    geri = {ad: gelen for gelen, ad in eslesen.items()}  # cevap, backend'in gönderdiği adla döner
+    aday_sonuc = predict(model, etiketler, kps, list(eslesen.values()), len(eslesen))
+    genel = predict(model, etiketler, kps, None, len(etiketler))
+    genel_sira = [w for w, _ in genel]
+    genel_p = dict(genel)
+    secilen, guven = aday_sonuc[0]
+    ilk_k_icinde = secilen in genel_sira[:GENEL_ILK_K]
+    if not ilk_k_icinde:
+        _log.info("Açık küme: seçilen '%s' genel ilk %d'de değil (genel ilk: %s %%%.0f), güven %.2f -> %.4f",
+                  secilen, GENEL_ILK_K, genel[0][0], genel[0][1] * 100, guven, genel_p[secilen])
+        guven = genel_p[secilen]
     return RecognizeResponse(
-        prediction=sonuc[0][0],
-        confidence=round(sonuc[0][1], 4),
-        scores={w: round(p, 4) for w, p in sonuc},
+        prediction=geri[secilen],
+        confidence=round(guven, 4),
+        scores={geri[w]: round(p, 4) for w, p in aday_sonuc},
+        global_prediction=genel[0][0],
+        in_global_top=ilk_k_icinde,
     )
 
 

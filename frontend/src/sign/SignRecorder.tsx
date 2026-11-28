@@ -31,6 +31,18 @@ function Guide() {
 }
 
 /**
+ * Kayıt gönderilemezse öğrenciye gösterilecek mesaj. api/http.ts hatayı "409 /assignments/..." biçiminde
+ * veriyor (backend'in Türkçe detail'i taşınmıyor), bu yüzden durum koduna göre seçiyoruz.
+ */
+function errorMessage(err: unknown): string {
+  const status = Number(/^(\d{3})\b/.exec(err instanceof Error ? err.message : String(err))?.[1]);
+  if (status === 409) return "Bu soruyu zaten cevapladın.";
+  if (status === 422) return "İşaretin tanınamadı. Tekrar dene ya da resme dokun.";
+  if (status === 404) return "Soru bulunamadı.";
+  return "Bir sorun oldu, işaretin gönderilemedi. Tekrar dene ya da resme dokun.";
+}
+
+/**
  * Kamerayı açar, 3'ten geri sayar, 3 saniye kaydeder.
  * B2: kayıt sırasında MediaPipe ile her karede 75 nokta çıkarılır (useSignRecorder), iskelet
  * videonun üstüne çizilir ve kayıt 30 fps'e denkleştirilerek onRecorded'a verilir.
@@ -39,6 +51,7 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
   const { videoRef, state, start, stop } = useCamera();
   const [phase, setPhase] = useState<Phase>("ready");
   const [count, setCount] = useState(3);
+  const [error, setError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { status: signStatus, startRecording, stopRecording } = useSignRecorder(videoRef, canvasRef, state === "on");
 
@@ -64,7 +77,7 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
         setPhase("recognizing");
         onRecordedRef.current(stopRecording())
           .then(() => stop())
-          .catch(() => undefined)
+          .catch((err: unknown) => setError(errorMessage(err)))  // önceden sessizce yutuluyordu
           .finally(() => setPhase("ready"));
       }, RECORD_MS);
       return () => clearTimeout(id);
@@ -120,10 +133,13 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
           </div>
         )}
       </div>
+      {error && phase === "ready" && (
+        <p className={styles.message} role="alert">{error}</p>
+      )}
       {phase === "ready" && state === "on" && (
         <div className={styles.controls}>
           <Button variant="tid" size="large" block disabled={signStatus === "loading"}
-            onClick={() => { setCount(3); setPhase("countdown"); }}>
+            onClick={() => { setError(null); setCount(3); setPhase("countdown"); }}>
             {signStatus === "loading" ? "Hazırlanıyor…" : "Hazırım"}
           </Button>
           <Button size="large" variant="secondary" onClick={stop} aria-label="Kamerayı kapat">

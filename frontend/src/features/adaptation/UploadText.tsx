@@ -4,8 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { SAMPLE_TEXT, SAMPLE_TITLE } from "../../api/mock";
 import { useAdaptText, useStudents } from "../../api/queries";
 import { Button } from "../../design/components/Button";
-import { PaperStrip } from "../../design/components/PaperStrip";
-import { studentPaper } from "../../design/paper";
+import { Avatar } from "../../design/components/Avatar";
 import styles from "./UploadText.module.css";
 
 const LIMITS = [0.05, 0.1, 0.15];
@@ -87,7 +86,7 @@ export default function UploadText() {
       </div>
 
       <div className={styles.layout}>
-        <section className={`paper-sheet ${styles.panel}`} aria-labelledby="text-heading">
+        <section className={`card ${styles.panel}`} aria-labelledby="text-heading">
           <h2 id="text-heading">Metin</h2>
           <div className={styles.field}>
             <label htmlFor="title">Başlık</label>
@@ -118,7 +117,7 @@ export default function UploadText() {
           )}
         </section>
 
-        <section className={`paper-sheet ${styles.panel}`} aria-labelledby="who-heading">
+        <section className={`card ${styles.panel}`} aria-labelledby="who-heading">
           <h2 id="who-heading">Kimler için?</h2>
           {adapt.isPending ? (
             <AdaptProgress />
@@ -129,7 +128,8 @@ export default function UploadText() {
                 {students.map((s) => (
                   <label key={s.id} className={styles.check}>
                     <input type="checkbox" checked={chosen.includes(s.id)} onChange={() => toggle(s.id)} />
-                    <PaperStrip color={studentPaper(s.id)} seed={s.id}>{s.name}</PaperStrip>
+                    <Avatar studentId={s.id} name={s.name} size={32} />
+                    <span className={styles.name}>{s.name}</span>
                     <span className={styles.known}>{s.knownWordCount} kelime</span>
                   </label>
                 ))}

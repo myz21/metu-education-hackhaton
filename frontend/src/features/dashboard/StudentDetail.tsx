@@ -1,13 +1,13 @@
 import { ArrowLeft } from "lucide-react";
-import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { WordStatus } from "../../api";
 import { useStudentDetail } from "../../api/queries";
-import { PaperStrip } from "../../design/components/PaperStrip";
+import { Avatar } from "../../design/components/Avatar";
 import { Pictogram } from "../../design/components/Pictogram";
 import { ErrorNote, Loading } from "../../design/components/StateNote";
 import { StatusMark } from "../../design/components/StatusMark";
-import { STATUS_LABEL, percent, studentPaper } from "../../design/paper";
+import { WordChip } from "../../design/components/WordChip";
+import { STATUS_LABEL, percent } from "../../design/paper";
 import styles from "./StudentDetail.module.css";
 
 const ORDER: WordStatus[] = ["unknown", "learning", "learned"];
@@ -16,10 +16,12 @@ const dateFormat = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "lo
 export default function StudentDetail() {
   const { studentId = "" } = useParams();
   const { data, isPending, isError } = useStudentDetail(studentId);
-  const style = { "--paper": studentPaper(studentId) } as CSSProperties;
+
+  const latest = data?.history[data.history.length - 1];
+  const learned = data?.words.filter((w) => w.status === "learned").length ?? 0;
 
   return (
-    <div style={style}>
+    <>
       <Link to="/teacher" className={styles.back}>
         <ArrowLeft size={18} aria-hidden="true" /> Sınıfım
       </Link>
@@ -29,13 +31,26 @@ export default function StudentDetail() {
 
       {data && (
         <>
-          <header className={styles.head}>
-            <h1>{data.student.name}</h1>
-            <p>{data.student.knownWordCount} kelime biliyor · {data.history.length} okuma ödevi</p>
+          <header className={`card ${styles.profile}`}>
+            <Avatar studentId={data.student.id} name={data.student.name} size={64} />
+            <div>
+              <h1>{data.student.name}</h1>
+              <p>{data.student.knownWordCount} kelime biliyor · {data.history.length} okuma ödevi</p>
+            </div>
+            <div className={styles.profileStats}>
+              <div className={styles.stat}>
+                <span>Son anlama</span>
+                <strong>{latest ? percent(latest.comprehension) : "yok"}</strong>
+              </div>
+              <div className={`${styles.stat} ${styles.teal}`}>
+                <span>Haritada öğrenilen</span>
+                <strong>{learned} / {data.words.length}</strong>
+              </div>
+            </div>
           </header>
 
           <div className={styles.layout}>
-            <section className={`paper-sheet ${styles.panel}`} aria-labelledby="map-heading">
+            <section className={`card ${styles.panel}`} aria-labelledby="map-heading">
               <h2 id="map-heading">Kelime haritası</h2>
               <p className={styles.lead}>Son metinlerde geçen kelimeler. Sorularda iki kez doğru cevaplanan kelime öğrenilmiş sayılır.</p>
               <div className={styles.groups}>
@@ -47,11 +62,11 @@ export default function StudentDetail() {
                       <ul className={styles.words}>
                         {words.map((w) => (
                           <li key={w.root}>
-                            <Pictogram src={w.pictogramUrl} alt="" size={40} />
-                            {w.status === "unknown" ? (
+                            <Pictogram src={w.pictogramUrl} alt="" size={36} />
+                            {status === "unknown" ? (
                               <span className={styles.unknownWord}>{w.root}</span>
                             ) : (
-                              <PaperStrip tone={w.status} seed={w.root}>{w.root}</PaperStrip>
+                              <WordChip tone={status}>{w.root}</WordChip>
                             )}
                           </li>
                         ))}
@@ -62,16 +77,16 @@ export default function StudentDetail() {
               </div>
             </section>
 
-            <div>
-              <section className={`paper-sheet ${styles.panel}`} aria-labelledby="goals-heading">
-                <h2 id="goals-heading">Önerilen hedef kelimeler</h2>
+            <div className={styles.side}>
+              <section className={`card ${styles.panel}`} aria-labelledby="goals-heading">
+                <h2 id="goals-heading">Hedef kelimeler</h2>
                 <p className={styles.lead}>Sonraki metinlerde bu kelimeler daha sık geçecek.</p>
                 <div className={styles.goals}>
-                  {data.suggestedWords.map((w) => <PaperStrip key={w} seed={w}>{w}</PaperStrip>)}
+                  {data.suggestedWords.map((w) => <WordChip key={w} tone="new">{w}</WordChip>)}
                 </div>
               </section>
 
-              <section className={`paper-sheet ${styles.panel}`} aria-labelledby="history-heading">
+              <section className={`card ${styles.panel}`} aria-labelledby="history-heading">
                 <h2 id="history-heading">Okuma ödevleri</h2>
                 <table className={styles.history}>
                   <thead>
@@ -79,7 +94,7 @@ export default function StudentDetail() {
                   </thead>
                   <tbody>
                     {[...data.history].reverse().map((h) => (
-                      <tr key={h.title}>
+                      <tr key={h.title + h.date}>
                         <td>
                           {h.title}
                           <span className={styles.date}>{dateFormat.format(new Date(h.date))} · {h.newWords} yeni kelime</span>
@@ -94,6 +109,6 @@ export default function StudentDetail() {
           </div>
         </>
       )}
-    </div>
+    </>
   );
 }

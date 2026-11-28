@@ -1,16 +1,14 @@
 .head {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 }
 
 .head h1 {
-  font-size: var(--text-3xl);
-  letter-spacing: -0.02em;
+  font-size: var(--text-2xl);
 }
 
 .head p {
   margin-top: var(--space-2);
   color: var(--ink-soft);
-  font-size: var(--text-lg);
   max-width: 60ch;
 }
 
@@ -26,7 +24,7 @@
 }
 
 .panel h2 {
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   margin-bottom: var(--space-4);
 }
 
@@ -38,17 +36,18 @@
 }
 
 .field label {
-  font-weight: 700;
+  font-weight: 600;
+  font-size: var(--text-sm);
 }
 
 .input,
 .textarea {
   width: 100%;
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--sheet);
-  padding: var(--space-3);
-  transition: border-color 0.15s;
+  padding: var(--space-3) var(--space-4);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .input:hover,
@@ -59,19 +58,21 @@
 .input:focus,
 .textarea:focus {
   border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-tint);
   outline: none;
 }
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #6b7488;
+  color: #64748b;
 }
 
 .textarea {
   min-height: 240px;
   resize: vertical;
+  font-family: var(--font-read);
   font-size: var(--text-lg);
-  line-height: 1.6;
+  line-height: 1.75;
 }
 
 .textTools {
@@ -100,9 +101,9 @@
 }
 
 .photo:focus-within {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--blue-hover);
   outline-offset: 2px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
 }
 
 .ocrNote {
@@ -110,9 +111,10 @@
   gap: var(--space-2);
   align-items: center;
   margin-top: var(--space-3);
-  padding: var(--space-3);
-  background: var(--yellow-tint);
-  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  background: var(--teal-tint);
+  color: var(--teal-ink);
+  border-radius: var(--radius-md);
   font-size: var(--text-sm);
 }
 
@@ -125,9 +127,9 @@
   border: 0;
 }
 
-.students legend,
 .limit legend {
-  font-weight: 700;
+  font-weight: 600;
+  font-size: var(--text-sm);
   margin-bottom: var(--space-3);
 }
 
@@ -135,21 +137,28 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: var(--touch);
-  padding: 0 var(--space-3);
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
+  min-height: 56px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
   cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
 }
 
 .check:has(input:checked) {
-  border-color: var(--ink);
+  border-color: var(--blue);
+  background: var(--blue-wash);
 }
 
 .check input {
   width: 20px;
   height: 20px;
   accent-color: var(--blue);
+}
+
+.name {
+  font-family: var(--font-read);
+  font-weight: 600;
 }
 
 .check .known {
@@ -168,22 +177,21 @@
 .segments {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-  overflow: hidden;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--tray);
+  border-radius: var(--radius-full);
 }
 
 .segments label {
   display: grid;
   place-items: center;
-  min-height: var(--touch);
-  font-weight: 700;
+  min-height: 40px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  color: var(--ink-soft);
   cursor: pointer;
   font-variant-numeric: tabular-nums;
-}
-
-.segments label + label {
-  border-left: 2px solid var(--ink);
 }
 
 .segments input {
@@ -192,13 +200,12 @@
 }
 
 .segments label:has(input:checked) {
-  background: var(--ink);
-  color: #fff;
+  background: var(--blue-tint);
+  color: var(--blue-deep);
 }
 
 .segments label:has(input:focus-visible) {
-  outline: 3px solid var(--blue);
-  outline-offset: -5px;
+  outline: 3px solid var(--blue-hover);
 }
 
 .hint {
@@ -225,7 +232,7 @@
 
 .step[data-state="active"] {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .step[data-state="done"] {
@@ -255,7 +262,7 @@
 .error {
   margin-top: var(--space-3);
   color: var(--red);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 900px) {

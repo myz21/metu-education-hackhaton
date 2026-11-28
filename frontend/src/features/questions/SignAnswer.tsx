@@ -1,9 +1,10 @@
 import { CameraOff, Hand, LoaderCircle, Video, X } from "lucide-react";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { AnswerResult } from "../../api";
 import { useSubmitSignAnswer } from "../../api/queries";
 import { Button } from "../../design/components/Button";
 import { useCamera } from "../../sign/useCamera";
+import { SKELETON_CANVAS_STYLE, useSignRecorder } from "../../sign/useSignRecorder"; // B2 (B'nin kodu)
 import styles from "./SignAnswer.module.css";
 
 const RECORD_MS = 3000;
@@ -35,10 +36,14 @@ export function SignAnswer({ assignmentId, questionId, onAnswered }: Props) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [count, setCount] = useState(3);
   const submit = useSubmitSignAnswer(assignmentId);
+  // B2: kameradan canlı iskelet çıkarır, canvas'a çizer, kaydeder
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { status: signStatus, startRecording, stopRecording } = useSignRecorder(videoRef, canvasRef, state === "on");
 
   useEffect(() => {
     if (phase === "countdown") {
       if (count === 0) {
+        startRecording();
         setPhase("recording");
         return;
       }
@@ -48,8 +53,7 @@ export function SignAnswer({ assignmentId, questionId, onAnswered }: Props) {
     if (phase === "recording") {
       const id = setTimeout(() => {
         setPhase("recognizing");
-        // Noktalar B2'de MediaPipe JS ile doldurulacak.
-        submit.mutate({ questionId, frames: [] }, {
+        submit.mutate({ questionId, frames: stopRecording() }, {
           onSuccess: (result) => {
             stop();
             onAnswered(result);
@@ -59,7 +63,7 @@ export function SignAnswer({ assignmentId, questionId, onAnswered }: Props) {
       }, RECORD_MS);
       return () => clearTimeout(id);
     }
-  }, [phase, count, questionId, submit, onAnswered, stop]);
+  }, [phase, count, questionId, submit, onAnswered, stop, startRecording, stopRecording]);
 
   if (state === "off") {
     return (
@@ -88,6 +92,7 @@ export function SignAnswer({ assignmentId, questionId, onAnswered }: Props) {
     <div className={styles.panel}>
       <div className={styles.frame}>
         <video ref={videoRef} autoPlay playsInline muted />
+        <canvas ref={canvasRef} style={SKELETON_CANVAS_STYLE} aria-hidden="true" />
         {phase === "ready" && <Guide />}
         {phase === "countdown" && count > 0 && (
           <div className={styles.overlay}><span key={count} className={styles.count}>{count}</span></div>
@@ -109,8 +114,9 @@ export function SignAnswer({ assignmentId, questionId, onAnswered }: Props) {
       </div>
       {phase === "ready" && state === "on" && (
         <div className={styles.controls}>
-          <Button size="large" block onClick={() => { setCount(3); setPhase("countdown"); }}>
-            Hazırım
+          <Button size="large" block disabled={signStatus === "loading"}
+            onClick={() => { setCount(3); setPhase("countdown"); }}>
+            {signStatus === "loading" ? "Hazırlanıyor…" : "Hazırım"}
           </Button>
           <Button size="large" variant="secondary" onClick={stop} aria-label="Kamerayı kapat">
             <X size={24} aria-hidden="true" />

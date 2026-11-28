@@ -18,6 +18,7 @@ frames: (kare sayısı, 75, 2). 75 nokta sırası: 33 vücut + 21 sol el + 21 sa
 
 from __future__ import annotations
 
+import logging
 import os
 import time
 from contextlib import asynccontextmanager
@@ -73,7 +74,11 @@ class RecognizeResponse(BaseModel):
     scores: dict[str, float]
 
 
+_log = logging.getLogger("uvicorn.error")
+
+
 def _hata(mesaj: str):
+    _log.warning("422: %s", mesaj)
     raise HTTPException(status_code=422, detail=mesaj)
 
 

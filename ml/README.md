@@ -12,6 +12,7 @@
 - B kök dosyalara dokunmaz. B'nin ignore kuralları `ml/.gitignore` içinde.
 - B'nin yerel dosyaları: `ml/.venv`, `ml/.env`, `ml/sonuclar/` ve `_local/ornek_videolar/`. `_local/` kök `.gitignore`'da zaten var.
 - Kök dosyada bir değişiklik gerekirse (ör. `docker-compose.yml`'a `ml` servisi eklemek) A'ya söylenir, A ekler.
+- **Tek istisna:** B2'nin soru ekranına bağlanması için A'nın `frontend/src/features/questions/SignAnswer.tsx` dosyasına birkaç satır eklendi. A'ya haber verilerek, A'nın onayıyla yapıldı. Hangi satırların değiştiği ve sonrası için kural: [frontend/src/sign/README.md](../frontend/src/sign/README.md).
 
 ## Kurulum ve çalıştırma
 
@@ -84,6 +85,7 @@ python -m ml.video_ile_test _local/ornek_videolar/okul__x.mp4 --istek-kaydet ml/
 python -m pytest ml/tests -q                         # birim testleri (videolar varsa uçtan uca test de çalışır)
 python -m ml.video_ile_test _local/ornek_videolar    # çalışan servise videoları HTTP ile gönderir
 python -m tid.predict_video _local/ornek_videolar --json ml/sonuclar/sonuc.json   # servissiz, doğrudan model
+python -m ml.backend_ile_test                        # A'nın backend'i üzerinden uçtan uca (ön koşullar dosyanın başında)
 ```
 
 `_local/ornek_videolar/` içindeki 11 AUTSL videosuyla HTTP üzerinden sonuçlar:

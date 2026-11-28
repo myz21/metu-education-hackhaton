@@ -75,7 +75,8 @@
   color: var(--ink);
 }
 
-.nav a[aria-current="page"] {
+.nav a[aria-current="page"],
+.nav a.current {
   background: var(--blue-tint);
   color: var(--blue-deep);
 }

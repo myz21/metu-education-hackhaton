@@ -99,11 +99,17 @@ a {
     box-shadow var(--dur) var(--ease-out);
 }
 
-/* Etiket: küçük büyük harf başlık */
-.eyebrow-label {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
+
+/* Erişilebilirlik tercihleri (A11yMenu) */
+html[data-text="large"] {
+  font-size: 118.75%;
+}
+
+html[data-contrast="high"] {
+  --ground: #ffffff;
+  --ink-soft: #1e293b;
+  --line: #475569;
+  --line-soft: #94a3b8;
+  --tray: #e2e8f0;
+  --blue-wash: #dbeafe;
 }

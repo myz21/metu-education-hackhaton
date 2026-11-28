@@ -1,0 +1,17 @@
+.tile {
+  display: grid;
+  place-items: center;
+  background: var(--sheet);
+  border-radius: var(--radius);
+  aspect-ratio: 1;
+}
+
+.tile img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+}
+
+.empty {
+  background: transparent;
+}

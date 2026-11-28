@@ -1,0 +1,63 @@
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: 0 var(--space-4);
+  background: var(--paper);
+  color: #fff;
+}
+
+.home {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: var(--radius);
+  color: #fff;
+}
+
+.home:hover {
+  background: rgb(0 0 0 / 0.12);
+}
+
+.bar :focus-visible {
+  outline-color: #fff;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  font-weight: 800;
+  font-size: var(--text-lg);
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  color: var(--paper);
+  font-weight: 800;
+  clip-path: polygon(4% 6%, 96% 0, 100% 94%, 0 100%);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}

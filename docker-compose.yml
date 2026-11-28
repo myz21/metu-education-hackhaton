@@ -1,0 +1,26 @@
+# Köprü servisleri. ML servisi (ml/) hazır olunca buraya eklenir.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: kopru
+      POSTGRES_USER: kopru
+      POSTGRES_PASSWORD: kopru
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  api:
+    build: ./backend
+    environment:
+      ConnectionStrings__Kopru: "Host=db;Database=kopru;Username=kopru;Password=kopru"
+      Ml__UseMock: "true"
+      Ml__BaseUrl: "http://ml:8000/ml/"
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+volumes:
+  db-data:

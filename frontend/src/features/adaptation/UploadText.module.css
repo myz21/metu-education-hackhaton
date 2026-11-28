@@ -1,0 +1,265 @@
+.head {
+  margin-bottom: var(--space-6);
+}
+
+.head h1 {
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
+}
+
+.head p {
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--text-lg);
+  max-width: 60ch;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.panel {
+  padding: var(--space-5);
+}
+
+.panel h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  padding: var(--space-3);
+  transition: border-color 0.15s;
+}
+
+.input:hover,
+.textarea:hover {
+  border-color: var(--line-strong);
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--blue);
+  outline: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #6b7488;
+}
+
+.textarea {
+  min-height: 240px;
+  resize: vertical;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.textTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.wordCount {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.photo {
+  position: relative;
+}
+
+.photo input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.photo:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.ocrNote {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--yellow-tint);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+}
+
+.students {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  border: 0;
+}
+
+.students legend,
+.limit legend {
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.check:has(input:checked) {
+  border-color: var(--ink);
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+}
+
+.check .known {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.limit {
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  border: 0;
+}
+
+.segments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.segments label {
+  display: grid;
+  place-items: center;
+  min-height: var(--touch);
+  font-weight: 700;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.segments label + label {
+  border-left: 2px solid var(--ink);
+}
+
+.segments input {
+  position: absolute;
+  opacity: 0;
+}
+
+.segments label:has(input:checked) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.segments label:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: -5px;
+}
+
+.hint {
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.steps {
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink-soft);
+}
+
+.step[data-state="active"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.step[data-state="done"] {
+  color: var(--green);
+}
+
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+}
+
+.error {
+  margin-top: var(--space-3);
+  color: var(--red);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

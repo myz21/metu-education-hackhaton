@@ -1,24 +1,12 @@
-# Model ağırlıkları sadece models/ altında ve Git LFS ile tutulur (.gitattributes).
-# Kökte kalan indirme artıkları repoya girmesin:
+# Repoya girmeyecek yerel dosyalar (indirme artıkları, kişisel notlar, örnek videolar)
+_local/
+
+# Model ağırlıkları sadece models/ altında ve Git LFS ile tutulur (.gitattributes)
 /*.ckpt
 *.zip
-/config.yaml
 
-# AUTSL örnek videoları (lisans: akademik kullanım, repoya koymuyoruz)
-ornek_videolar/
+# Claude Code yerel ayarları
+.claude/settings.local.json
 
 __pycache__/
 *.pyc
-
-# Python sanal ortamı ve test çıktıları
-.venv/
-.pytest_cache/
-sonuclar/
-
-# Gizli anahtarlar (GEMINI_API_KEY vb.) asla repoya girmesin
-.env
-.env.*
-!.env.example
-
-# AUTSL videosundan üretilen örnek istek (lisans: akademik kullanım). Üretmek için: python -m ml.video_ile_test ... --istek-kaydet ml/ornek_istek.json
-ml/ornek_istek.json

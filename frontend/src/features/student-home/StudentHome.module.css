@@ -1,0 +1,95 @@
+.hello {
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-5);
+}
+
+.assignment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  position: relative;
+}
+
+/* Üst kenara yapıştırılmış kesik kâğıt bant */
+.assignment::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  right: -4px;
+  height: 14px;
+  background: var(--yellow);
+  clip-path: polygon(0 35%, 100% 0, 99% 70%, 1% 100%);
+}
+
+.pictos {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.assignment h2 {
+  font-size: var(--text-2xl);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--text-lg);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-4);
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+.progress {
+  margin-top: var(--space-7);
+}
+
+.progressHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.progressHead strong {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressHead span {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.learned {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.learned li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

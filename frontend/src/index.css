@@ -1,0 +1,122 @@
+@import "./design/tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line-strong) var(--ground);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  caret-color: var(--blue);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--blue-deep);
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Makasla kesilmiş kâğıt yaprak. Arka plan sözde öğede kesilir, böylece
+   üstüne yapıştırılan şeritler kenardan taşabilir. Gölge kesilmesin diye filter ile. */
+.paper-sheet {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 1px 1px rgb(27 35 51 / 0.1)) drop-shadow(0 3px 6px rgb(27 35 51 / 0.07));
+}
+
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sheet-fill, var(--sheet));
+  clip-path: polygon(0 3px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 2px));
+}
+
+/* Yapışık, gölgesiz kesik parça (seçenek kutuları gibi küçük öğeler).
+   Kesim iç katmanlarda: ::before kenar rengi, ::after dolgu. Öğenin kendisi
+   kesilmediği için odak halkası görünür kalır. */
+.paper-cut {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.paper-cut::before,
+.paper-cut::after {
+  content: "";
+  position: absolute;
+  clip-path: polygon(0 3px, 100% 0, calc(100% - 2px) 100%, 2px calc(100% - 3px));
+  transition: background-color 0.15s;
+}
+
+.paper-cut::before {
+  inset: 0;
+  z-index: -2;
+  background: var(--cut-line, var(--line));
+}
+
+.paper-cut::after {
+  inset: 3px;
+  z-index: -1;
+  background: var(--cut-fill, var(--sheet));
+}

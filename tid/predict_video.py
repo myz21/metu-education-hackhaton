@@ -2,9 +2,9 @@
 
 Kullanım:
     python -m tid.predict_video video1.mp4 video2.mp4 ...
-    python -m tid.predict_video ornek_videolar/            (klasördeki tüm .mp4'ler)
+    python -m tid.predict_video _local/ornek_videolar      (klasördeki tüm .mp4'ler)
     python -m tid.predict_video video.mp4 --adaylar okul kitap anne evet
-    python -m tid.predict_video ornek_videolar/ --json sonuclar.json
+    python -m tid.predict_video _local/ornek_videolar --json ml/sonuclar/sonuc.json
 
 Dosya adı "kelime__....mp4" biçimindeyse (ör. okul__signer27_sample162_color.mp4)
 doğru cevap olarak kabul edilir ve sonuçta doğru/yanlış gösterilir.

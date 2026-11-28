@@ -1,0 +1,22 @@
+/* Kelime durumu renkle birlikte şekille de kodlanır. */
+.mark {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 2px;
+}
+
+.unknown {
+  border: 2px dashed var(--ink-soft);
+}
+
+.learning {
+  border: 2px solid var(--orange);
+  background: linear-gradient(135deg, var(--orange) 0 50%, transparent 50% 100%);
+}
+
+.learned {
+  border: 2px solid var(--green);
+  background: var(--green);
+}

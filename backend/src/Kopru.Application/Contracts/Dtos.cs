@@ -1,0 +1,50 @@
+using Kopru.Domain.Students;
+using Kopru.Domain.Texts;
+
+namespace Kopru.Application.Contracts;
+
+// Frontend'deki src/api/types.ts ile birebir aynı alanlar. JSON camelCase.
+
+public record StudentDto(string Id, string Name, int KnownWordCount);
+
+public record AdaptedTextDto(StudentDto Student, List<Word> Words, List<Question> Questions, double NewWordRatio);
+
+public record AdaptationResultDto(string TextId, string Title, string Original, double NewWordLimit, List<AdaptedTextDto> Adaptations);
+
+public record AssignmentDto(string Id, string Title, AdaptedTextDto Text);
+
+public record AnswerResultDto(bool Correct, string Selected);
+
+/// <param name="Kind">idle, reading, answering, done</param>
+public record StudentActivityDto(string Kind, string? Title = null, int? Question = null, int? Total = null);
+
+public record StudentSummaryDto(
+    StudentDto Student,
+    StudentActivityDto Activity,
+    double? LastComprehension,
+    string? StruggleWord,
+    int LearnedThisWeek);
+
+public record WordMasteryDto(string Root, WordStatus Status, string? PictogramUrl);
+
+public record AssignmentHistoryDto(string Title, string Date, double Comprehension, int NewWords);
+
+public record StudentDetailDto(StudentDto Student, List<WordMasteryDto> Words, List<AssignmentHistoryDto> History, List<string> SuggestedWords);
+
+public record StudentProgressDto(List<WordMasteryDto> LearnedThisWeek);
+
+// İstekler
+public record AdaptTextRequest(string Title, string Text, List<string> StudentIds, double NewWordLimit);
+
+public record SubmitAnswerRequest(string QuestionId, string Selected);
+
+public record SubmitSignAnswerRequest(string QuestionId, float[][][] Frames);
+
+public record WordTapRequest(string Root);
+
+internal static class Mapping
+{
+    public static StudentDto ToDto(this Student s) => new(s.Id, s.Name, s.KnownWordCount);
+
+    public static WordMasteryDto ToDto(this WordMastery w) => new(w.Root, w.Status, w.PictogramUrl);
+}

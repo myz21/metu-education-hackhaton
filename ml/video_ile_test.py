@@ -1,11 +1,11 @@
 """Çalışan servise videolardan çıkarılmış noktaları gönderip uçtan uca test eder.
 
-Tarayıcının yapacağı işi taklit eder: video -> MediaPipe -> 75 nokta -> POST /tani.
+Tarayıcının yapacağı işi taklit eder: video -> MediaPipe -> 75 nokta -> POST /ml/recognize.
 
 Kullanım (önce servisi başlatın: python -m uvicorn ml.servis:app --port 8000):
-    python -m ml.video_ile_test ornek_videolar
-    python -m ml.video_ile_test ornek_videolar --adaylar okul kitap kalem ev
-    python -m ml.video_ile_test ornek_videolar/okul__x.mp4 --istek-kaydet ornek_istek.json
+    python -m ml.video_ile_test _local/ornek_videolar
+    python -m ml.video_ile_test _local/ornek_videolar --adaylar okul kitap kalem ev
+    python -m ml.video_ile_test _local/ornek_videolar/okul__x.mp4 --istek-kaydet ml/ornek_istek.json
 
 --istek-kaydet: ilk videonun isteğini JSON olarak kaydeder. Frontend tarafı bunu
 mock / örnek istek olarak kullanabilir.
@@ -47,15 +47,15 @@ def main():
     try:
         for i, v in enumerate(videos):
             kps = video_keypoints(v, holistic)
-            body = {"kareler": kps.round(5).tolist()}
+            body = {"frames": kps.round(5).tolist()}
             if args.adaylar:
-                body["adaylar"] = args.adaylar
+                body["candidates"] = args.adaylar
             if i == 0 and args.istek_kaydet:
                 args.istek_kaydet.write_text(json.dumps(body), encoding="utf-8")
                 print(f"Örnek istek kaydedildi: {args.istek_kaydet.resolve()}")
 
             t0 = time.time()
-            status, cevap = post(args.url.rstrip("/") + "/tani", body)
+            status, cevap = post(args.url.rstrip("/") + "/ml/recognize", body)
             ms = (time.time() - t0) * 1000
             truth = v.name.split("__")[0] if "__" in v.name else None
             if status != 200:
@@ -64,10 +64,10 @@ def main():
             mark = ""
             if truth:
                 toplam += 1
-                ok = cevap["tahmin"] == truth
+                ok = cevap["prediction"] == truth
                 dogru += ok
                 mark = "DOĞRU" if ok else f"YANLIŞ (doğrusu: {truth})"
-            print(f"{v.name}: {cevap['tahmin']} %{cevap['guven'] * 100:.0f}  {mark}  "
+            print(f"{v.name}: {cevap['prediction']} %{cevap['confidence'] * 100:.0f}  {mark}  "
                   f"({len(kps)} kare, {len(json.dumps(body)) // 1024} KB, {ms:.0f} ms)")
     finally:
         holistic.close()

@@ -16,11 +16,8 @@ export default function TeacherLayout() {
       <header className={styles.bar}>
         <div className={styles.barInner}>
           <Link to="/teacher" className={styles.brand}>
-            <Logo />
-            <span className={styles.brandText}>
-              <span className={styles.brandName}>Köprü</span>
-              <span className={styles.brandRole}>Öğretmen</span>
-            </span>
+            <Logo size={24} />
+            <span className={styles.brandRole}>Öğretmen</span>
           </Link>
           <nav className={styles.nav} aria-label="Öğretmen menüsü">
             <NavLink to="/teacher" end aria-label="Sınıfım">

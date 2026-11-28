@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -24 240 228">
+  <g transform="rotate(-4 120 90)">
+    <path fill="#ff5f6d" stroke="#0e0b14" stroke-width="6" stroke-linejoin="round" d="M94 100 Q120 88 146 100 Q152 118 140 128 Q132 146 126 164 Q120 174 114 164 Q109 146 101 129 Q88 118 94 100 Z"/>
+    <path fill="#3fb9b1" stroke="#0e0b14" stroke-width="7" stroke-linejoin="round" d="M14 22 Q14 8 28 8 H212 Q226 8 226 22 V148 Q226 158 216 158 H192 Q182 158 182 148 V128 Q120 62 58 128 V148 Q58 158 48 158 H24 Q14 158 14 148 Z"/>
+    <text x="120" y="82" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="78" letter-spacing="-3" fill="#0e0b14">PR</text>
+  </g>
+</svg>

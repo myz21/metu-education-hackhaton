@@ -7,6 +7,7 @@ import StudentDetail from "../features/dashboard/StudentDetail";
 import TeacherDashboard from "../features/dashboard/TeacherDashboard";
 import QuestionScreen from "../features/questions/QuestionScreen";
 import Reading from "../features/reading/Reading";
+import ResultScreen from "../features/result/ResultScreen";
 import StudentHome from "../features/student-home/StudentHome";
 import StudentLayout from "./StudentLayout";
 import TeacherLayout from "./TeacherLayout";
@@ -31,6 +32,7 @@ export default function App() {
             <Route index element={<StudentHome />} />
             <Route path="read/:assignmentId" element={<Reading />} />
             <Route path="questions/:assignmentId" element={<QuestionScreen />} />
+            <Route path="result/:assignmentId" element={<ResultScreen />} />
           </Route>
         </Routes>
       </BrowserRouter>

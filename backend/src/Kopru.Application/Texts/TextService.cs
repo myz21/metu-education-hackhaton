@@ -21,7 +21,7 @@ public class TextService(IAppDbContext db, IMlService ml)
         foreach (var student in students)
         {
             var result = await ml.AdaptAsync(
-                new MlAdaptRequest(request.Text, student.KnownRoots.ToList(), request.NewWordLimit, student.KnownWordCount), ct);
+                new MlAdaptRequest(request.Text, student.KnownRoots.ToList(), request.NewWordLimit, student.KnownWordCount, request.TargetWords), ct);
             adaptations.Add(new Adaptation(student.Id, result.Words, result.Questions));
         }
 

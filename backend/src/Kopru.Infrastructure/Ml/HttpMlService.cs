@@ -18,7 +18,13 @@ public class HttpMlService(HttpClient http) : IMlService
 
     public async Task<MlAdaptation> AdaptAsync(MlAdaptRequest request, CancellationToken ct = default)
     {
-        var body = new { text = request.Text, known_roots = request.KnownRoots, new_word_limit = request.NewWordLimit };
+        var body = new
+        {
+            text = request.Text,
+            known_roots = request.KnownRoots,
+            new_word_limit = request.NewWordLimit,
+            target_words = request.TargetWords ?? [],
+        };
         var response = await http.PostAsJsonAsync("adapt", body, Json, ct);
         response.EnsureSuccessStatusCode();
         var result = await response.Content.ReadFromJsonAsync<AdaptResponse>(Json, ct)

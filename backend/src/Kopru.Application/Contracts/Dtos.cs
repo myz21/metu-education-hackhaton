@@ -36,7 +36,8 @@ public record StudentDetailDto(StudentDto Student, List<WordMasteryDto> Words, L
 public record StudentProgressDto(List<WordMasteryDto> LearnedThisWeek);
 
 // İstekler
-public record AdaptTextRequest(string Title, string Text, List<string> StudentIds, double NewWordLimit);
+/// <param name="TargetWords">Öğretmenin metinde geçmesini istediği kelimeler (zorlanılan kelimeler)</param>
+public record AdaptTextRequest(string Title, string Text, List<string> StudentIds, double NewWordLimit, List<string>? TargetWords = null);
 
 public record SubmitAnswerRequest(string QuestionId, string Selected);
 

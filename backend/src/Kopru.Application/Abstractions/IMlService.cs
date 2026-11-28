@@ -12,7 +12,12 @@ public interface IMlService
     Task<MlRecognition> RecognizeAsync(MlRecognizeRequest request, CancellationToken ct = default);
 }
 
-public record MlAdaptRequest(string Text, IReadOnlyCollection<string> KnownRoots, double NewWordLimit, int KnownWordCount);
+public record MlAdaptRequest(
+    string Text,
+    IReadOnlyCollection<string> KnownRoots,
+    double NewWordLimit,
+    int KnownWordCount,
+    IReadOnlyCollection<string>? TargetWords = null);
 
 public record MlAdaptation(List<Word> Words, List<Question> Questions);
 

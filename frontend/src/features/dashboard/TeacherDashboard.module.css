@@ -202,17 +202,6 @@
   border-radius: var(--radius-md);
 }
 
-.rank {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: var(--sheet);
-  font-weight: 700;
-  font-size: var(--text-sm);
-}
-
 .whoList {
   display: flex;
   align-items: center;

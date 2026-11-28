@@ -1,10 +1,11 @@
 import { Camera, Check, Circle, LoaderCircle, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { SAMPLE_TEXT, SAMPLE_TITLE } from "../../api/mock";
 import { useAdaptText, useStudents } from "../../api/queries";
 import { Button } from "../../design/components/Button";
 import { Avatar } from "../../design/components/Avatar";
+import { WordChip } from "../../design/components/WordChip";
 import styles from "./UploadText.module.css";
 
 const LIMITS = [0.05, 0.1, 0.15];
@@ -51,6 +52,8 @@ export default function UploadText() {
   const [ocrState, setOcrState] = useState<"idle" | "reading" | "done">("idle");
   const adapt = useAdaptText();
   const navigate = useNavigate();
+  // Öğretmen panelinden "Bu kelimelerle metin hazırla" ile gelindiyse
+  const targetWords = (useLocation().state as { targetWords?: string[] } | null)?.targetWords ?? [];
 
   const chosen = selected ?? students.map((s) => s.id);
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
@@ -71,7 +74,7 @@ export default function UploadText() {
 
   function submit() {
     adapt.mutate(
-      { title, text, studentIds: chosen, newWordLimit: limit },
+      { title, text, studentIds: chosen, newWordLimit: limit, targetWords },
       { onSuccess: (result) => navigate(`/teacher/preview/${result.textId}`) },
     );
   }
@@ -109,6 +112,12 @@ export default function UploadText() {
             </span>
             <span className={styles.wordCount}>{wordCount} kelime</span>
           </div>
+          {targetWords.length > 0 && (
+            <div className={styles.targets}>
+              <span>Bu kelimeler metinde geçsin:</span>
+              {targetWords.map((w) => <WordChip key={w} tone="new">{w}</WordChip>)}
+            </div>
+          )}
           {ocrState === "done" && (
             <p className={styles.ocrNote} role="status">
               <Sparkles size={18} aria-hidden="true" />

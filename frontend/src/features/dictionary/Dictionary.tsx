@@ -1,4 +1,4 @@
-import { Hand, PlayCircle, Search } from "lucide-react";
+import { BookOpen, Hand, PlayCircle, Search } from "lucide-react";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import type { Word, WordMastery, WordStatus } from "../../api";
@@ -21,7 +21,9 @@ const FILTERS: { id: Filter; label: string }[] = [
 ];
 const TONE: Record<WordStatus, PillTone> = { learned: "green", learning: "coral", unknown: "neutral" };
 
-const asWord = (w: WordMastery): Word => ({ surface: w.root, root: w.root, isNew: true, pictogramUrl: w.pictogramUrl });
+const asWord = (w: WordMastery): Word => ({
+  surface: w.root, root: w.root, isNew: true, pictogramUrl: w.pictogramUrl, signVideoUrl: w.signVideoUrl,
+});
 
 /** Öğrencinin kişisel sözlüğü: metinlerde karşılaştığı kelimeler. */
 export default function Dictionary() {
@@ -70,7 +72,8 @@ export default function Dictionary() {
               </div>
               <div className={styles.actions}>
                 <Button variant="secondary" onClick={() => setOpen(asWord(w))}>
-                  <PlayCircle size={20} aria-hidden="true" /> İzle
+                  {w.signVideoUrl ? <PlayCircle size={20} aria-hidden="true" /> : <BookOpen size={20} aria-hidden="true" />}
+                  {w.signVideoUrl ? "İzle" : "Kartı aç"}
                 </Button>
                 {w.status !== "learned" && (
                   <ButtonLink variant="tid" to={`/student/${studentId}/practice/${encodeURIComponent(w.root)}`}>

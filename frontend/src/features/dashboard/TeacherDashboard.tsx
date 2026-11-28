@@ -75,15 +75,14 @@ function StruggleWords({ data }: { data: StudentSummary[] }) {
   return (
     <section className={`card ${styles.struggle}`} aria-labelledby="struggle-heading">
       <div className={styles.struggleHead}>
-        <h2 id="struggle-heading">Sınıfın zorlandığı kelimeler</h2>
-        <ButtonLink to="/teacher/upload" variant="secondary">
+        <h2 id="struggle-heading">Öğrencilerin zorlandığı kelimeler</h2>
+        <ButtonLink to="/teacher/upload" state={{ targetWords: [...byWord.keys()] }} variant="secondary">
           <FilePlus2 size={18} aria-hidden="true" /> Bu kelimelerle metin hazırla
         </ButtonLink>
       </div>
       <ul className={styles.struggleList}>
-        {[...byWord.entries()].map(([word, students], i) => (
+        {[...byWord.entries()].map(([word, students]) => (
           <li key={word}>
-            <span className={styles.rank}>{i + 1}</span>
             <WordChip tone="new">{word}</WordChip>
             <span className={styles.whoList}>
               {students.map((s) => <Avatar key={s.student.id} studentId={s.student.id} name={s.student.name} size={28} />)}

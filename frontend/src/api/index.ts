@@ -21,6 +21,8 @@ export interface AdaptRequest {
   text: string;
   studentIds: string[];
   newWordLimit: number;
+  /** Öğretmenin metinde geçmesini istediği hedef kelimeler (zorlanılan kelimeler) */
+  targetWords?: string[];
 }
 
 export interface Api {

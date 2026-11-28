@@ -7,7 +7,6 @@ import { Button } from "../../design/components/Button";
 import { Pictogram } from "../../design/components/Pictogram";
 import { Pill } from "../../design/components/Pill";
 import { ErrorNote, Loading } from "../../design/components/StateNote";
-import { percent } from "../../design/paper";
 import styles from "./QuestionScreen.module.css";
 import { SignAnswer } from "./SignAnswer";
 
@@ -95,7 +94,6 @@ export default function QuestionScreen() {
           <Hand size={22} aria-hidden="true" />
           <span>
             Kamera <strong>{question.options.find((o) => o.sign === result.selected)?.label ?? result.selected}</strong> işaretini gördü
-            <small> · {percent(result.confidence)} emin</small>
           </span>
         </p>
       )}

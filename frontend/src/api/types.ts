@@ -87,6 +87,7 @@ export interface WordMastery {
   root: string;
   status: WordStatus;
   pictogramUrl?: string;
+  signVideoUrl?: string; // TİD videosu, kaynak bulununca
 }
 
 export interface AssignmentHistory {

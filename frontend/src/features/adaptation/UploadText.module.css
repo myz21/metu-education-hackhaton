@@ -106,6 +106,20 @@
   border-radius: var(--radius-md);
 }
 
+.targets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--yellow-tint);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--yellow-ink);
+}
+
 .ocrNote {
   display: flex;
   gap: var(--space-2);

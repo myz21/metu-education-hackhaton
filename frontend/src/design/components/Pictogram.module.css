@@ -15,6 +15,7 @@
 }
 
 .empty {
-  background: transparent;
-  border-color: transparent;
+  background: var(--tray);
+  border: 1.5px dashed var(--line);
+  color: var(--line-strong);
 }

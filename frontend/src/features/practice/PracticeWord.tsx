@@ -5,8 +5,6 @@ import type { PracticeResult } from "../../api";
 import { usePracticeSign, useWords } from "../../api/queries";
 import { Button, ButtonLink } from "../../design/components/Button";
 import { Pictogram } from "../../design/components/Pictogram";
-import { WordChip } from "../../design/components/WordChip";
-import { percent } from "../../design/paper";
 import { SignRecorder } from "../../sign/SignRecorder";
 import type { SignRecording } from "../../sign/types";
 import styles from "./Practice.module.css";
@@ -37,8 +35,8 @@ export default function PracticeWord() {
         <div className={styles.targetHead}>
           <Pictogram src={word?.pictogramUrl} alt={root} size={96} />
           <div>
-            <WordChip tone="new">İşaretini yap</WordChip>
             <h1>{root}</h1>
+            <p className={styles.instruction}>Bu kelimenin işaretini kameraya yap.</p>
           </div>
         </div>
         <p className={styles.video}>
@@ -56,7 +54,7 @@ export default function PracticeWord() {
               <strong>{result.correct ? "Harika!" : "Bir daha dene"}</strong>
               <p>
                 {result.correct
-                  ? `"${root}" işaretini tanıdım. ${percent(result.confidence)} eminim.`
+                  ? `"${root}" işaretini tanıdım.`
                   : "İşaretin başka bir kelimeye benzedi. Ellerin kadrajda olsun."}
               </p>
             </div>

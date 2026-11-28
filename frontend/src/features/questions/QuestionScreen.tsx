@@ -1,21 +1,105 @@
-import { useParams } from "react-router-dom";
+import { ArrowRight, Check, CircleCheck, CircleX, X } from "lucide-react";
+import { useCallback, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import type { AnswerResult } from "../../api";
 import { useAssignment, useSubmitAnswer } from "../../api/queries";
-import { DraftPage } from "../../design/components/DraftPage";
+import { Button } from "../../design/components/Button";
+import { Pictogram } from "../../design/components/Pictogram";
+import { ErrorNote, Loading } from "../../design/components/StateNote";
+import styles from "./QuestionScreen.module.css";
+import { SignAnswer } from "./SignAnswer";
 
 export default function QuestionScreen() {
-  const { assignmentId = "" } = useParams();
-  const { data: assignment } = useAssignment(assignmentId);
-  const answer = useSubmitAnswer(assignmentId);
+  const { studentId, assignmentId = "" } = useParams();
+  const { data: assignment, isPending, isError } = useAssignment(assignmentId);
+  const submit = useSubmitAnswer(assignmentId);
+  const navigate = useNavigate();
+  const [index, setIndex] = useState(0);
+  const [results, setResults] = useState<AnswerResult[]>([]);
+  const result = results[index];
 
-  const question = assignment?.text.questions[0];
-  if (!question) return <DraftPage title="Soru" task="A8" />;
+  const onAnswered = useCallback(
+    (r: AnswerResult) => setResults((prev) => { const next = [...prev]; next[index] = r; return next; }),
+    [index],
+  );
+
+  if (isPending) return <Loading />;
+  if (isError || !assignment) return <ErrorNote>Sorular açılamadı.</ErrorNote>;
+
+  const questions = assignment.text.questions;
+  const question = questions[index];
+  const isLast = index === questions.length - 1;
+
+  function optionState(sign: string) {
+    if (!result) return undefined;
+    if (sign === question.answer) return "correct";
+    if (sign === result.selected) return "wrong";
+    return "dim";
+  }
+
+  function next() {
+    if (!isLast) {
+      setIndex(index + 1);
+      return;
+    }
+    const correct = results.filter((r) => r?.correct).length;
+    navigate(`/student/${studentId}/result/${assignmentId}`, {
+      state: { correct, total: questions.length, newWords: assignment!.text.words.filter((w) => w.isNew) },
+    });
+  }
 
   return (
-    <DraftPage title={question.text} task="A8 + kamera (B2)">
-      {question.options.map((o) => (
-        <button key={o} onClick={() => answer.mutate({ questionId: question.id, selected: o })}>{o}</button>
-      ))}
-      {answer.data && <p>{answer.data.correct ? "Doğru" : "Yanlış"}: {answer.data.selected}</p>}
-    </DraftPage>
+    <>
+      <div className={styles.progress}>
+        <span className={styles.bits} aria-hidden="true">
+          {questions.map((q, i) => (
+            <span key={q.id} className={styles.bit} data-state={i < index ? "done" : i === index ? "current" : "todo"} />
+          ))}
+        </span>
+        Soru {index + 1} / {questions.length}
+      </div>
+
+      <h1 className={styles.question}>{question.text}</h1>
+
+      {!result && (
+        <>
+          <SignAnswer key={question.id} assignmentId={assignmentId} questionId={question.id} onAnswered={onAnswered} />
+          <p className={styles.or}>ya da resme dokun</p>
+        </>
+      )}
+
+      <div className={styles.options} role="group" aria-label="Seçenekler">
+        {question.options.map((o) => {
+          const state = optionState(o.sign);
+          return (
+            <button key={o.sign} type="button" className={styles.option} data-state={state}
+              disabled={!!result || submit.isPending}
+              onClick={() => submit.mutate({ questionId: question.id, selected: o.sign }, { onSuccess: onAnswered })}>
+              {(state === "correct" || state === "wrong") && (
+                <span className={styles.badge} aria-hidden="true">
+                  {state === "correct" ? <Check size={22} /> : <X size={22} />}
+                </span>
+              )}
+              <Pictogram src={o.pictogramUrl} alt="" size={96} />
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {result && (
+        <>
+          <p className={styles.feedback} data-correct={result.correct} role="status">
+            {result.correct ? <CircleCheck size={32} aria-hidden="true" /> : <CircleX size={32} aria-hidden="true" />}
+            {result.correct ? "Doğru!" : `Doğrusu: ${question.options.find((o) => o.sign === question.answer)?.label}`}
+          </p>
+          <div className={styles.next}>
+            <Button size="large" block onClick={next}>
+              {isLast ? "Bitir" : "Sonraki soru"} <ArrowRight size={24} aria-hidden="true" />
+            </Button>
+          </div>
+        </>
+      )}
+    </>
   );
 }

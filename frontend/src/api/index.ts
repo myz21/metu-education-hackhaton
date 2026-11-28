@@ -12,6 +12,8 @@ import type {
   StudentDetail,
   StudentProgress,
   StudentSummary,
+  PracticeResult,
+  WordMastery,
 } from "./types";
 
 export interface AdaptRequest {
@@ -32,6 +34,10 @@ export interface Api {
   getAssignments(studentId: string): Promise<Assignment[]>;
   getAssignment(assignmentId: string): Promise<Assignment>;
   getProgress(studentId: string): Promise<StudentProgress>;
+  /** Öğrencinin sözlüğü: metinlerde karşılaştığı bütün kelimeler ve durumları */
+  getWords(studentId: string): Promise<WordMastery[]>;
+  /** TİD pratik: tek bir kelimenin işaretini kamerayla dene */
+  practiceSign(studentId: string, root: string, frames: SignRecording): Promise<PracticeResult>;
   /** Öğrenci bir kelimeye dokundu: "bu kelimeyi bilmiyorum" sinyali */
   reportWordTap(assignmentId: string, root: string): Promise<void>;
   /** Dokunarak verilen cevap */

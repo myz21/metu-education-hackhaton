@@ -136,6 +136,10 @@ const details: Record<string, StudentDetail> = Object.fromEntries(
   }]),
 );
 
+/** Kökü AUTSL işaret adına çevirir: öğretmen → ogretmen */
+const toSign = (root: string) =>
+  root.replace(/ö/g, "o").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i");
+
 const delay = <T,>(value: T, ms = 250) => new Promise<T>((r) => setTimeout(() => r(value), ms));
 
 const lastAdaptation = (): Awaited<ReturnType<Api["adaptText"]>> => ({
@@ -166,6 +170,9 @@ export const mockApi: Api = {
     if (!a) throw new Error(`Assignment not found: ${assignmentId}`);
     return delay(a);
   },
+  getWords: (studentId) => delay(wordMaps[studentId] ?? []),
+  // Sahte tanıma: hedef kelimeyi her zaman tanır
+  practiceSign: (_s, root) => delay({ recognized: toSign(root), correct: true, confidence: 0.91 }, 1200),
   getProgress: (studentId) =>
     delay({ learnedThisWeek: wordMaps[studentId].filter((w) => w.status === "learned").slice(0, 5) }),
   reportWordTap: () => delay(undefined, 50),
@@ -174,6 +181,6 @@ export const mockApi: Api = {
   // Sahte tanıma: ML servisi bağlanana kadar her zaman doğru cevabı "tanır".
   submitSignAnswer: (_a, questionId) => {
     const answer = questions.find((q) => q.id === questionId)!.answer;
-    return delay({ selected: answer, correct: true }, 1200);
+    return delay({ selected: answer, correct: true, confidence: 0.94 }, 1200);
   },
 };

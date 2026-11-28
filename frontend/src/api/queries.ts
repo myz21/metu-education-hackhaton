@@ -23,6 +23,14 @@ export const useAssignment = (assignmentId: string) =>
 export const useProgress = (studentId: string) =>
   useQuery({ queryKey: ["progress", studentId], queryFn: () => api.getProgress(studentId) });
 
+export const useWords = (studentId: string) =>
+  useQuery({ queryKey: ["words", studentId], queryFn: () => api.getWords(studentId) });
+
+export const usePracticeSign = (studentId: string) =>
+  useMutation({
+    mutationFn: ({ root, frames }: { root: string; frames: SignRecording }) => api.practiceSign(studentId, root, frames),
+  });
+
 export const useAdaptText = () => {
   const client = useQueryClient();
   return useMutation({

@@ -17,7 +17,9 @@ import type {
   WordStatus,
 } from "./types";
 
-const picto = (name: string) => `/pictograms/${name}.png`;
+// Somut nesneler Google Noto Emoji (SVG), fiiller ve özel kavramlar ARASAAC (PNG).
+const NOTO = new Set(["kitap", "ev", "okul", "kalem", "anne", "ogretmen", "doktor", "arkadas", "sehir", "hafta", "mutlu", "pazar", "eczane"]);
+const picto = (name: string) => `/pictograms/${name}.${NOTO.has(name) ? "svg" : "png"}`;
 
 export const SAMPLE_TITLE = "Ayşe kütüphanede";
 export const SAMPLE_TEXT =
@@ -32,7 +34,7 @@ const students: Student[] = [
 // Kök analizi sonucu (gerçekte ML servisindeki Zeyrek'ten gelir).
 const lexicon: Record<string, Omit<Word, "surface" | "isNew">> = {
   ailesiyle: { root: "aile", suffix: "-siyle", suffixMeaning: "onunla birlikte", pictogramUrl: picto("aile") },
-  annesiyle: { root: "anne", suffix: "-siyle", suffixMeaning: "onunla birlikte" },
+  annesiyle: { root: "anne", suffix: "-siyle", suffixMeaning: "onunla birlikte", pictogramUrl: picto("anne") },
   kütüphaneye: { root: "kütüphane", suffix: "-ye", suffixMeaning: "bir yere doğru", pictogramUrl: picto("kutuphane") },
   görevliden: { root: "görevli", suffix: "-den", suffixMeaning: "birinden, bir yerden", pictogramUrl: picto("gorevli") },
   raflardaki: { root: "raf", suffix: "-lardaki", suffixMeaning: "birçok rafın üstündeki", pictogramUrl: picto("raf") },
@@ -42,6 +44,13 @@ const lexicon: Record<string, Omit<Word, "surface" | "isNew">> = {
   gitti: { root: "git", suffix: "-ti", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("git") },
   aldı: { root: "al", suffix: "-dı", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("al") },
   eve: { root: "ev", suffix: "-e", suffixMeaning: "bir yere doğru", pictogramUrl: picto("ev") },
+  şehirdeki: { root: "şehir", suffix: "-deki", suffixMeaning: "onun içindeki", pictogramUrl: picto("sehir") },
+  baktı: { root: "bak", suffix: "-tı", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("bak") },
+  ödünç: { root: "ödünç", pictogramUrl: picto("odunc") },
+  hafta: { root: "hafta", pictogramUrl: picto("hafta") },
+  getirecek: { root: "getir", suffix: "-ecek", suffixMeaning: "gelecekte olacak", pictogramUrl: picto("getir") },
+  götürdü: { root: "götür", suffix: "-dü", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("gotur") },
+  mutluydu: { root: "mutlu", suffix: "-ydu", suffixMeaning: "geçmişte öyleydi", pictogramUrl: picto("mutlu") },
 };
 
 /** "*kelime" yeni kelimeyi işaretler. Noktalama kelimeye yapışık kalır. */
@@ -112,17 +121,17 @@ const m = (root: string, status: WordStatus, pictogram?: string): WordMastery =>
 
 const wordMaps: Record<string, WordMastery[]> = {
   ali: [m("kitap", "learned", "kitap"), m("ev", "learned", "ev"), m("okul", "learned", "okul"),
-    m("anne", "learned"), m("git", "learned", "git"), m("al", "learning", "al"),
-    m("kalem", "learned", "kalem"), m("aile", "learning", "aile"), m("pazar", "unknown"),
+    m("anne", "learned", "anne"), m("git", "learned", "git"), m("al", "learning", "al"),
+    m("kalem", "learned", "kalem"), m("aile", "learning", "aile"), m("pazar", "unknown", "pazar"),
     m("kütüphane", "unknown", "kutuphane"), m("öğretmen", "learned", "ogretmen"), m("arkadaş", "learning", "arkadas")],
   ece: [m("kitap", "learned", "kitap"), m("aile", "learned", "aile"), m("raf", "learned", "raf"),
-    m("kütüphane", "learning", "kutuphane"), m("görevli", "learning", "gorevli"), m("ödünç", "learned"),
-    m("şehir", "learned"), m("hafta", "learned"), m("doktor", "learned", "doktor"),
-    m("arkadaş", "learned", "arkadas"), m("pazar", "learned"), m("eczane", "unknown")],
+    m("kütüphane", "learning", "kutuphane"), m("görevli", "learning", "gorevli"), m("ödünç", "learned", "odunc"),
+    m("şehir", "learned", "sehir"), m("hafta", "learned", "hafta"), m("doktor", "learned", "doktor"),
+    m("arkadaş", "learned", "arkadas"), m("pazar", "learned", "pazar"), m("eczane", "unknown", "eczane")],
   mert: [m("kitap", "learned", "kitap"), m("ev", "learned", "ev"), m("aile", "learned", "aile"),
     m("git", "learned", "git"), m("al", "learned", "al"), m("kütüphane", "unknown", "kutuphane"),
     m("görevli", "unknown", "gorevli"), m("raf", "learning", "raf"), m("okul", "learned", "okul"),
-    m("öğretmen", "learning", "ogretmen"), m("mutlu", "learned"), m("hafta", "learning")],
+    m("öğretmen", "learning", "ogretmen"), m("mutlu", "learned", "mutlu"), m("hafta", "learning", "hafta")],
 };
 
 const details: Record<string, StudentDetail> = Object.fromEntries(

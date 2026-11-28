@@ -13,12 +13,16 @@ public static class DemoContent
     public const string Original =
         "Ayşe hafta sonu ailesiyle birlikte şehir kütüphanesine gitti. Raflardaki kitaplara tek tek baktı ve görevliden iki kitap ödünç aldı. Kitapları iki hafta sonra geri getirecek.";
 
-    public static string Picto(string name) => $"/pictograms/{name}.png";
+    // Somut nesneler Google Noto Emoji (SVG), fiiller ve özel kavramlar ARASAAC (PNG).
+    private static readonly HashSet<string> Noto =
+        ["kitap", "ev", "okul", "kalem", "anne", "ogretmen", "doktor", "arkadas", "sehir", "hafta", "mutlu", "pazar", "eczane"];
+
+    public static string Picto(string name) => $"/pictograms/{name}.{(Noto.Contains(name) ? "svg" : "png")}";
 
     private static readonly Dictionary<string, (string Root, string? Suffix, string? Meaning, string? Picto)> Lexicon = new()
     {
         ["ailesiyle"] = ("aile", "-siyle", "onunla birlikte", "aile"),
-        ["annesiyle"] = ("anne", "-siyle", "onunla birlikte", null),
+        ["annesiyle"] = ("anne", "-siyle", "onunla birlikte", "anne"),
         ["kütüphaneye"] = ("kütüphane", "-ye", "bir yere doğru", "kutuphane"),
         ["görevliden"] = ("görevli", "-den", "birinden, bir yerden", "gorevli"),
         ["raflardaki"] = ("raf", "-lardaki", "birçok rafın üstündeki", "raf"),
@@ -28,6 +32,13 @@ public static class DemoContent
         ["gitti"] = ("git", "-ti", "geçmişte oldu", "git"),
         ["aldı"] = ("al", "-dı", "geçmişte oldu", "al"),
         ["eve"] = ("ev", "-e", "bir yere doğru", "ev"),
+        ["şehirdeki"] = ("şehir", "-deki", "onun içindeki", "sehir"),
+        ["baktı"] = ("bak", "-tı", "geçmişte oldu", "bak"),
+        ["ödünç"] = ("ödünç", null, null, "odunc"),
+        ["hafta"] = ("hafta", null, null, "hafta"),
+        ["getirecek"] = ("getir", "-ecek", "gelecekte olacak", "getir"),
+        ["götürdü"] = ("götür", "-dü", "geçmişte oldu", "gotur"),
+        ["mutluydu"] = ("mutlu", "-ydu", "geçmişte öyleydi", "mutlu"),
     };
 
     /// <summary>"*kelime" yeni kelimeyi işaretler.</summary>

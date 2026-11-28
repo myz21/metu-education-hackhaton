@@ -53,15 +53,15 @@ public static class DemoSeed
         }
 
         const WordStatus U = WordStatus.Unknown, L = WordStatus.Learning, D = WordStatus.Learned;
-        Words(ali, ("kitap", D, "kitap"), ("ev", D, "ev"), ("okul", D, "okul"), ("anne", D, null), ("git", D, "git"),
-            ("al", L, "al"), ("kalem", D, "kalem"), ("aile", L, "aile"), ("pazar", U, null),
+        Words(ali, ("kitap", D, "kitap"), ("ev", D, "ev"), ("okul", D, "okul"), ("anne", D, "anne"), ("git", D, "git"),
+            ("al", L, "al"), ("kalem", D, "kalem"), ("aile", L, "aile"), ("pazar", U, "pazar"),
             ("kütüphane", L, "kutuphane"), ("öğretmen", D, "ogretmen"), ("arkadaş", L, "arkadas"));
         Words(ece, ("kitap", D, "kitap"), ("aile", D, "aile"), ("raf", D, "raf"), ("kütüphane", L, "kutuphane"),
-            ("görevli", L, "gorevli"), ("ödünç", D, null), ("şehir", D, null), ("hafta", D, null),
-            ("doktor", D, "doktor"), ("arkadaş", D, "arkadas"), ("pazar", D, null), ("eczane", U, null));
+            ("görevli", L, "gorevli"), ("ödünç", D, "odunc"), ("şehir", D, "sehir"), ("hafta", D, "hafta"),
+            ("doktor", D, "doktor"), ("arkadaş", D, "arkadas"), ("pazar", D, "pazar"), ("eczane", U, "eczane"));
         Words(mert, ("kitap", D, "kitap"), ("ev", D, "ev"), ("aile", D, "aile"), ("git", D, "git"), ("al", D, "al"),
             ("kütüphane", L, "kutuphane"), ("görevli", L, "gorevli"), ("raf", L, "raf"), ("okul", D, "okul"),
-            ("öğretmen", L, "ogretmen"), ("mutlu", D, null), ("hafta", L, null));
+            ("öğretmen", L, "ogretmen"), ("mutlu", D, "mutlu"), ("hafta", L, "hafta"));
 
         var today = Clock.Today;
         (double, int)[][] past = [[(0.5, 2), (0.5, 1)], [(1, 3), (1, 2)], [(0.5, 2), (0.75, 2)]];

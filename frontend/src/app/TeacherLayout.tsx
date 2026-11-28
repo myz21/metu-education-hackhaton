@@ -39,7 +39,7 @@ export default function TeacherLayout() {
       <main className={styles.main}>
         <Outlet />
       </main>
-      <footer className={styles.footer}>Pictogramlar: Sergio Palao, ARASAAC (Aragon Hükümeti), CC BY-NC-SA</footer>
+      <footer className={styles.footer}>Resimler: Google Noto Emoji (Apache 2.0) ve Sergio Palao, ARASAAC (Aragon Hükümeti), CC BY-NC-SA</footer>
     </div>
   );
 }

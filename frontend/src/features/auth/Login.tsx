@@ -113,7 +113,7 @@ export default function Login() {
           </aside>
         )}
 
-        <p className={styles.credit}>Pictogramlar: Sergio Palao, ARASAAC (Aragon Hükümeti), CC BY-NC-SA</p>
+        <p className={styles.credit}>Resimler: Google Noto Emoji (Apache 2.0) ve Sergio Palao, ARASAAC (Aragon Hükümeti), CC BY-NC-SA</p>
       </div>
     </div>
   );

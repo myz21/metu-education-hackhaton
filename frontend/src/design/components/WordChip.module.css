@@ -1,0 +1,99 @@
+/* İmza: kök-ek kelime çipi. Kök kalın, ek ayrı bir parça. */
+.chip {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0.08em 0.32em;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  font-family: var(--font-read);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.root {
+  font-weight: 600;
+}
+
+.suffix {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.suffix::before {
+  content: "·";
+  margin: 0 0.06em;
+  opacity: 0.5;
+}
+
+.punct {
+  font-weight: 400;
+}
+
+/* Yeni kelime: kehribar */
+.new {
+  background: var(--yellow-tint);
+  border-color: var(--yellow-tint);
+  border-bottom: 2px solid var(--yellow);
+  color: var(--yellow-ink);
+}
+
+.new .suffix {
+  color: var(--orange-ink);
+}
+
+/* Öğreniliyor: yarı dolu (şekille kodlama) */
+.learning {
+  background: linear-gradient(90deg, var(--orange-tint) 0 50%, var(--sheet) 50% 100%);
+  border-color: var(--orange);
+  color: var(--orange-ink);
+}
+
+/* Öğrenildi: tam dolu */
+.learned {
+  background: var(--green-tint);
+  border-color: var(--green-tint);
+  color: var(--green);
+}
+
+/* Bilinen kelime: sade */
+.plain {
+  background: transparent;
+  color: var(--ink);
+  padding-inline: 0.12em;
+}
+
+.plain .root {
+  color: var(--blue-deep);
+}
+
+.plain .suffix {
+  color: var(--ink-soft);
+}
+
+/* Öğrenci adı gibi renkli hap */
+.custom {
+  background: var(--chip);
+  color: #fff;
+  border-radius: var(--radius-full);
+  padding-inline: 0.7em;
+}
+
+.interactive {
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--font-read);
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.interactive:hover,
+.selected {
+  box-shadow: 0 0 0 3px var(--yellow);
+}
+
+.interactive:active {
+  transform: scale(0.97);
+}

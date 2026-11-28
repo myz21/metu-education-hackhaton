@@ -1,9 +1,22 @@
-// Köprü işareti: üst üste yapıştırılmış iki elişi kâğıdı şeridi.
-export function Logo({ size = 28 }: { size?: number }) {
+import { Hand } from "lucide-react";
+
+/** Köprü işareti: kobalt kare içinde el. */
+export function Logo({ size = 36 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <polygon points="2,9 28,6 29,15 3,17" fill="var(--yellow)" />
-      <polygon points="5,16 30,18 29,27 4,25" fill="#fff" />
-    </svg>
+    <span
+      aria-hidden="true"
+      style={{
+        display: "inline-grid",
+        placeItems: "center",
+        width: size,
+        height: size,
+        borderRadius: size * 0.28,
+        background: "var(--blue)",
+        color: "#fff",
+        flex: "none",
+      }}
+    >
+      <Hand size={size * 0.58} strokeWidth={2.2} />
+    </span>
   );
 }

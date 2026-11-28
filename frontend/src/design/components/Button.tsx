@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import styles from "./Button.module.css";
 
 interface Common {
-  variant?: "primary" | "secondary" | "quiet";
+  variant?: "primary" | "tid" | "secondary" | "quiet";
   size?: "md" | "large";
   block?: boolean;
   children: ReactNode;

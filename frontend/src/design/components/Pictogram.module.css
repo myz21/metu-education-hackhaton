@@ -2,16 +2,19 @@
   display: grid;
   place-items: center;
   background: var(--sheet);
-  border-radius: var(--radius);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
   aspect-ratio: 1;
+  flex: none;
 }
 
 .tile img {
-  width: 86%;
-  height: 86%;
+  width: 82%;
+  height: 82%;
   object-fit: contain;
 }
 
 .empty {
   background: transparent;
+  border-color: transparent;
 }

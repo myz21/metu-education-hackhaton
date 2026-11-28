@@ -9,3 +9,16 @@ ornek_videolar/
 
 __pycache__/
 *.pyc
+
+# Python sanal ortamı ve test çıktıları
+.venv/
+.pytest_cache/
+sonuclar/
+
+# Gizli anahtarlar (GEMINI_API_KEY vb.) asla repoya girmesin
+.env
+.env.*
+!.env.example
+
+# AUTSL videosundan üretilen örnek istek (lisans: akademik kullanım). Üretmek için: python -m ml.video_ile_test ... --istek-kaydet ml/ornek_istek.json
+ml/ornek_istek.json

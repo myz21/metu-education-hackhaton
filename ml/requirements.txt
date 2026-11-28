@@ -1,0 +1,13 @@
+# Servis (B1)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+numpy>=1.26
+torch>=2.2          # Windows'ta PyPI sürümü zaten CPU'lu
+
+# Video ile test / kamera demosu için (servisin kendisi kullanmaz)
+mediapipe>=0.10.14
+opencv-python>=4.9
+
+# Testler
+pytest>=8
+httpx>=0.27

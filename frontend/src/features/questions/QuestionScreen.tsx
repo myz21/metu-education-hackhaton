@@ -1,4 +1,4 @@
-import { ArrowRight, Check, CircleCheck, CircleX, X } from "lucide-react";
+import { ArrowRight, Check, CircleCheck, CircleX, Hand, X } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { AnswerResult } from "../../api";
@@ -7,6 +7,7 @@ import { Button } from "../../design/components/Button";
 import { Pictogram } from "../../design/components/Pictogram";
 import { Pill } from "../../design/components/Pill";
 import { ErrorNote, Loading } from "../../design/components/StateNote";
+import { percent } from "../../design/paper";
 import styles from "./QuestionScreen.module.css";
 import { SignAnswer } from "./SignAnswer";
 
@@ -88,6 +89,16 @@ export default function QuestionScreen() {
           );
         })}
       </div>
+
+      {result?.confidence !== undefined && (
+        <p className={`card ${styles.recognized}`} role="status">
+          <Hand size={22} aria-hidden="true" />
+          <span>
+            Kamera <strong>{question.options.find((o) => o.sign === result.selected)?.label ?? result.selected}</strong> işaretini gördü
+            <small> · {percent(result.confidence)} emin</small>
+          </span>
+        </p>
+      )}
 
       {result && (
         <>

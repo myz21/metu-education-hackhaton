@@ -22,7 +22,7 @@
   background: var(--line);
 }
 
-.bit[data-state="done"] { background: var(--teal); }
+.bit[data-state="done"] { background: var(--green); }
 .bit[data-state="current"] { background: var(--blue); }
 
 .questionCard {
@@ -137,6 +137,21 @@
 .feedback[data-correct="false"] {
   background: var(--red-tint);
   color: var(--red);
+}
+
+.recognized {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-color: var(--teal);
+  background: var(--teal-tint);
+  color: var(--teal-ink);
+}
+
+.recognized small {
+  font-size: var(--text-sm);
 }
 
 .next {

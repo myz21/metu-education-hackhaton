@@ -66,6 +66,36 @@ function StudentCard({ s }: { s: StudentSummary }) {
   );
 }
 
+/** Sınıfın zorlandığı kelimeler: öğrencilerin en çok dokunduğu yeni kelimeler. */
+function StruggleWords({ data }: { data: StudentSummary[] }) {
+  const byWord = new Map<string, StudentSummary[]>();
+  for (const s of data) if (s.struggleWord) byWord.set(s.struggleWord, [...(byWord.get(s.struggleWord) ?? []), s]);
+  if (byWord.size === 0) return null;
+
+  return (
+    <section className={`card ${styles.struggle}`} aria-labelledby="struggle-heading">
+      <div className={styles.struggleHead}>
+        <h2 id="struggle-heading">Sınıfın zorlandığı kelimeler</h2>
+        <ButtonLink to="/teacher/upload" variant="secondary">
+          <FilePlus2 size={18} aria-hidden="true" /> Bu kelimelerle metin hazırla
+        </ButtonLink>
+      </div>
+      <ul className={styles.struggleList}>
+        {[...byWord.entries()].map(([word, students], i) => (
+          <li key={word}>
+            <span className={styles.rank}>{i + 1}</span>
+            <WordChip tone="new">{word}</WordChip>
+            <span className={styles.whoList}>
+              {students.map((s) => <Avatar key={s.student.id} studentId={s.student.id} name={s.student.name} size={28} />)}
+              <span className={styles.muted}>{students.map((s) => s.student.name).join(", ")} en çok bu kelimeye dokundu</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function TeacherDashboard() {
   const { data, isPending, isError, refetch } = useClassOverview();
   const learnedTotal = data?.reduce((sum, s) => sum + s.learnedThisWeek, 0) ?? 0;
@@ -97,7 +127,7 @@ export default function TeacherDashboard() {
             </div>
             <div className={styles.stat}>
               <div className={styles.statTop}><span>Ödevi açan</span><span>{active} / {data.length}</span></div>
-              <div className={`${styles.bar} ${styles.teal}`} aria-hidden="true">
+              <div className={`${styles.bar} ${styles.alt}`} aria-hidden="true">
                 <span style={{ width: `${(active / Math.max(data.length, 1)) * 100}%` }} />
               </div>
             </div>
@@ -126,6 +156,7 @@ export default function TeacherDashboard() {
           <div className={styles.grid}>
             {visible.map((s) => <StudentCard key={s.student.id} s={s} />)}
           </div>
+          <StruggleWords data={data} />
         </>
       )}
     </>

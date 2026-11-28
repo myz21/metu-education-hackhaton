@@ -1,7 +1,9 @@
 import { BookOpen, Hand, Inbox, MessageCircleQuestion } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useParams } from "react-router-dom";
-import { useAssignments, useProgress, useStudents } from "../../api/queries";
+import { useAssignments, useProgress, useRewards } from "../../api/queries";
+import { useAuth } from "../../app/auth-context";
+import { RewardsCard } from "../rewards/RewardsCard";
 import { ButtonLink } from "../../design/components/Button";
 import { Pictogram } from "../../design/components/Pictogram";
 import { Pill } from "../../design/components/Pill";
@@ -13,14 +15,16 @@ const WEEKLY_GOAL = 5;
 
 export default function StudentHome() {
   const { studentId = "" } = useParams();
-  const { data: students } = useStudents();
+  const { session } = useAuth();
+  const { data: rewards } = useRewards(studentId);
   const { data: assignments, isPending } = useAssignments(studentId);
   const { data: progress } = useProgress(studentId);
-  const student = students?.find((s) => s.id === studentId);
 
   return (
     <>
-      <h1 className={styles.hello}>Merhaba {student?.name}</h1>
+      <h1 className={styles.hello}>Merhaba {session?.name}</h1>
+
+      {rewards && <RewardsCard rewards={rewards} />}
 
       {progress && (
         <section className={`card ${styles.goal}`} aria-label="Haftalık hedef">

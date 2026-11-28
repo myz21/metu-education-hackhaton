@@ -4,6 +4,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { SignRecording } from "../sign/types";
 import { api, type AdaptRequest } from "./index";
+import type { GameResult } from "./types";
 
 export const useStudents = () =>
   useQuery({ queryKey: ["students"], queryFn: api.getStudents });
@@ -30,6 +31,17 @@ export const usePracticeSign = (studentId: string) =>
   useMutation({
     mutationFn: ({ root, frames }: { root: string; frames: SignRecording }) => api.practiceSign(studentId, root, frames),
   });
+
+export const useRewards = (studentId: string) =>
+  useQuery({ queryKey: ["rewards", studentId], queryFn: () => api.getRewards(studentId) });
+
+export const useRecordGame = (studentId: string) => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (result: GameResult) => api.recordGame(studentId, result),
+    onSuccess: (r) => client.setQueryData(["rewards", studentId], r.rewards),
+  });
+};
 
 export const useAdaptText = () => {
   const client = useQueryClient();

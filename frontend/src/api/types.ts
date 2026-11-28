@@ -81,6 +81,47 @@ export interface StudentSummary {
   lastComprehension?: number; // son ödevdeki doğru oranı, 0–1
   struggleWord?: string; // en çok dokunulan yeni kelime
   learnedThisWeek: number;
+  level: number;
+  streakDays: number;
+}
+
+/** Giriş sonrası oturum */
+export interface Session {
+  token: string;
+  role: "teacher" | "student";
+  name: string;
+  studentId?: string;
+}
+
+/** Oyunlaştırma */
+export interface Badge {
+  id: string;
+  title: string;
+  description: string;
+  earned: boolean;
+  earnedOn?: string; // ISO tarih
+}
+
+export interface Rewards {
+  xp: number;
+  level: number;
+  levelXp: number; // bu seviyedeki puan
+  levelGoal: number; // bir sonraki seviye için gereken
+  streakDays: number;
+  bestGameScore: number;
+  badges: Badge[];
+}
+
+export interface GameResult {
+  score: number;
+  hits: number;
+  misses: number;
+}
+
+export interface GameResultResponse {
+  xpGained: number;
+  newBadges: Badge[];
+  rewards: Rewards;
 }
 
 export interface WordMastery {

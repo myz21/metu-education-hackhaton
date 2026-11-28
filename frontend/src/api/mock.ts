@@ -5,6 +5,8 @@ import type { Api } from "./index";
 import type {
   AdaptedText,
   AnswerOption,
+  Badge,
+  Rewards,
   Assignment,
   Question,
   Student,
@@ -97,11 +99,11 @@ const assignments: Assignment[] = adaptations.map((a) => ({
 
 const overview: StudentSummary[] = [
   { student: students[0], activity: { kind: "reading", title: SAMPLE_TITLE },
-    lastComprehension: 0.5, struggleWord: "pazar", learnedThisWeek: 3 },
+    lastComprehension: 0.5, struggleWord: "pazar", learnedThisWeek: 3, level: 3, streakDays: 2 },
   { student: students[1], activity: { kind: "done", title: SAMPLE_TITLE },
-    lastComprehension: 1, struggleWord: "görevli", learnedThisWeek: 6 },
+    lastComprehension: 1, struggleWord: "görevli", learnedThisWeek: 6, level: 6, streakDays: 4 },
   { student: students[2], activity: { kind: "answering", title: SAMPLE_TITLE, question: 1, total: 2 },
-    lastComprehension: 0.75, struggleWord: "kütüphane", learnedThisWeek: 4 },
+    lastComprehension: 0.75, struggleWord: "kütüphane", learnedThisWeek: 4, level: 4, streakDays: 1 },
 ];
 
 const m = (root: string, status: WordStatus, pictogram?: string): WordMastery => ({
@@ -150,7 +152,70 @@ const lastAdaptation = (): Awaited<ReturnType<Api["adaptText"]>> => ({
   adaptations,
 });
 
+// ---- Giriş: demo hesapları (backend'deki DemoSeed ile aynı) ----
+
+export const DEMO_ACCOUNTS = [
+  { username: "ogretmen", password: "kopru123", name: "Öğretmen", role: "teacher" as const },
+  { username: "ali", password: "ali123", name: "Ali", role: "student" as const, studentId: "ali" },
+  { username: "ece", password: "ece123", name: "Ece", role: "student" as const, studentId: "ece" },
+  { username: "mert", password: "mert123", name: "Mert", role: "student" as const, studentId: "mert" },
+];
+
+// ---- Oyunlaştırma (backend'deki BadgeCatalog ve XpRules ile aynı) ----
+
+const BADGES: Omit<Badge, "earned" | "earnedOn">[] = [
+  { id: "ilk-adim", title: "İlk adım", description: "İlk puanını kazandın" },
+  { id: "kelime-5", title: "5 kelime", description: "5 kelime öğrendin" },
+  { id: "kelime-10", title: "10 kelime", description: "10 kelime öğrendin" },
+  { id: "seri-3", title: "3 gün seri", description: "3 gün üst üste çalıştın" },
+  { id: "kusursuz", title: "Kusursuz", description: "Bir ödevde bütün soruları ilk denemede bildin" },
+  { id: "oyun-100", title: "Yakalama ustası", description: "Yakala oyununda 100 puan yaptın" },
+  { id: "isaret-10", title: "İşaret ustası", description: "10 işareti doğru yaptın" },
+];
+
+interface MockProgress { xp: number; streakDays: number; bestGameScore: number; earned: Record<string, string> }
+const progress: Record<string, MockProgress> = {
+  ali: { xp: 240, streakDays: 2, bestGameScore: 60, earned: { "ilk-adim": "2026-11-17" } },
+  ece: { xp: 520, streakDays: 4, bestGameScore: 120,
+    earned: { "ilk-adim": "2026-11-10", "kelime-5": "2026-11-20", "seri-3": "2026-11-26", "kusursuz": "2026-11-21", "oyun-100": "2026-11-25", "isaret-10": "2026-11-27" } },
+  mert: { xp: 310, streakDays: 1, bestGameScore: 80, earned: { "ilk-adim": "2026-11-19", "kelime-5": "2026-11-25" } },
+};
+
+function rewardsOf(studentId: string): Rewards {
+  const p = progress[studentId];
+  return {
+    xp: p.xp,
+    level: Math.floor(p.xp / 100) + 1,
+    levelXp: p.xp % 100,
+    levelGoal: 100,
+    streakDays: p.streakDays,
+    bestGameScore: p.bestGameScore,
+    badges: BADGES.map((b) => ({ ...b, earned: !!p.earned[b.id], earnedOn: p.earned[b.id] })),
+  };
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+
 export const mockApi: Api = {
+  login: async (username, password) => {
+    const acc = DEMO_ACCOUNTS.find((a) => a.username === username.trim().toLocaleLowerCase("tr") && a.password === password);
+    if (!acc) {
+      await delay(null, 400);
+      throw new Error("401 Kullanıcı adı ya da şifre yanlış.");
+    }
+    return delay({ token: `demo-${acc.username}`, role: acc.role, name: acc.name, studentId: "studentId" in acc ? acc.studentId : undefined }, 400);
+  },
+  getRewards: (studentId) => delay(rewardsOf(studentId)),
+  recordGame: (studentId, { score }) => {
+    const p = progress[studentId];
+    const before = rewardsOf(studentId);
+    p.bestGameScore = Math.max(p.bestGameScore, score);
+    p.xp += Math.floor(score / 5);
+    if (score >= 100 && !p.earned["oyun-100"]) p.earned["oyun-100"] = today();
+    const after = rewardsOf(studentId);
+    const newBadges = after.badges.filter((b) => b.earned && !before.badges.find((x) => x.id === b.id)?.earned);
+    return delay({ xpGained: after.xp - before.xp, newBadges, rewards: after }, 500);
+  },
   getStudents: () => delay(students),
   getClassOverview: () => delay(overview),
   getStudentDetail: (studentId) => delay(details[studentId]),
@@ -172,7 +237,11 @@ export const mockApi: Api = {
   },
   getWords: (studentId) => delay(wordMaps[studentId] ?? []),
   // Sahte tanıma: hedef kelimeyi her zaman tanır
-  practiceSign: (_s, root) => delay({ recognized: toSign(root), correct: true, confidence: 0.91 }, 1200),
+  // Sahte tanıma: çoğunlukla doğru, bazen yanlış (oyunda kaçırma da görülsün)
+  practiceSign: (_s, root) => {
+    const correct = Math.random() < 0.8;
+    return delay({ recognized: correct ? toSign(root) : "kalem", correct, confidence: correct ? 0.91 : 0.4 }, 900);
+  },
   getProgress: (studentId) =>
     delay({ learnedThisWeek: wordMaps[studentId].filter((w) => w.status === "learned").slice(0, 5) }),
   reportWordTap: () => delay(undefined, 50),

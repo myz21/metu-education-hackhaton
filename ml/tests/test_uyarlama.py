@@ -92,6 +92,27 @@ def test_anahtar_kelime_llm_yoksa_resimli_isim_once(monkeypatch):
     assert uyarlama.anahtar_kelimeler(ORIJINAL, bilinen_kume(ALI, 150), 150) == ["kütüphane"]
 
 
+def test_ogretmenin_hedef_kelimeleri_zorunlu(monkeypatch):
+    """target_words: öğretmen 'görevli' isterse metinde yoksa geçmez, LLM'e eklemesi söylenir."""
+    gorevli_li = {"metin": "Ayşe annesiyle kütüphaneye gitti. Orada bir görevli vardı. Görevli ona çok güzel "
+                           "bir kitap verdi. Ayşe kitabı aldı. Sonra eve gitti. Ayşe çok mutlu oldu.",
+                  "sorular": [SORU_IYI]}
+    sahte = SahteLlm(UYGUN, gorevli_li)
+    monkeypatch.setattr(llm, "json_uret", sahte)
+    s = uyarlama.uyarla(ORIJINAL, ALI, 0.1, hedefler=["görevliden"])   # çekimli verilse de köke çevrilir
+    assert "görevli" in sahte.istemler[0]
+    assert "metinde yok, ekle: görevli" in sahte.istemler[1]
+    assert "görevli" in {k.root for k in s.kelimeler}
+
+
+def test_adapt_endpoint_target_words_alir(client, monkeypatch):
+    sahte = SahteLlm(UYGUN)
+    monkeypatch.setattr(llm, "json_uret", sahte)
+    r = client.post("/ml/adapt", json={"text": ORIJINAL, "known_roots": ALI, "target_words": ["raf"]})
+    assert r.status_code == 200
+    assert "raf" in sahte.istemler[0]
+
+
 def test_istemde_bilinen_kelimeler_ve_isaret_listesi_var(monkeypatch):
     sahte = SahteLlm(UYGUN)
     monkeypatch.setattr(llm, "json_uret", sahte)

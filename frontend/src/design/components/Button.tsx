@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import styles from "./Button.module.css";
 
 interface Common {
-  variant?: "primary" | "secondary" | "quiet";
+  variant?: "primary" | "tid" | "secondary" | "quiet";
   size?: "md" | "large";
   block?: boolean;
   children: ReactNode;
@@ -22,10 +22,10 @@ export function Button(props: Common & ButtonHTMLAttributes<HTMLButtonElement>) 
   );
 }
 
-export function ButtonLink(props: Common & { to: string; className?: string }) {
-  const { variant, size, block, children, to, className } = props;
+export function ButtonLink(props: Common & { to: string; className?: string; state?: unknown }) {
+  const { variant, size, block, children, to, className, state } = props;
   return (
-    <Link to={to} className={`${classes({ variant, size, block, children })} ${className ?? ""}`}>
+    <Link to={to} state={state} className={`${classes({ variant, size, block, children })} ${className ?? ""}`}>
       {children}
     </Link>
   );

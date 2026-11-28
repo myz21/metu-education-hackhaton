@@ -1,11 +1,11 @@
 import { Camera, Check, Circle, LoaderCircle, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { SAMPLE_TEXT, SAMPLE_TITLE } from "../../api/mock";
 import { useAdaptText, useStudents } from "../../api/queries";
 import { Button } from "../../design/components/Button";
-import { PaperStrip } from "../../design/components/PaperStrip";
-import { studentPaper } from "../../design/paper";
+import { Avatar } from "../../design/components/Avatar";
+import { WordChip } from "../../design/components/WordChip";
 import styles from "./UploadText.module.css";
 
 const LIMITS = [0.05, 0.1, 0.15];
@@ -52,6 +52,8 @@ export default function UploadText() {
   const [ocrState, setOcrState] = useState<"idle" | "reading" | "done">("idle");
   const adapt = useAdaptText();
   const navigate = useNavigate();
+  // Öğretmen panelinden "Bu kelimelerle metin hazırla" ile gelindiyse
+  const targetWords = (useLocation().state as { targetWords?: string[] } | null)?.targetWords ?? [];
 
   const chosen = selected ?? students.map((s) => s.id);
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
@@ -72,7 +74,7 @@ export default function UploadText() {
 
   function submit() {
     adapt.mutate(
-      { title, text, studentIds: chosen, newWordLimit: limit },
+      { title, text, studentIds: chosen, newWordLimit: limit, targetWords },
       { onSuccess: (result) => navigate(`/teacher/preview/${result.textId}`) },
     );
   }
@@ -87,7 +89,7 @@ export default function UploadText() {
       </div>
 
       <div className={styles.layout}>
-        <section className={`paper-sheet ${styles.panel}`} aria-labelledby="text-heading">
+        <section className={`card ${styles.panel}`} aria-labelledby="text-heading">
           <h2 id="text-heading">Metin</h2>
           <div className={styles.field}>
             <label htmlFor="title">Başlık</label>
@@ -110,6 +112,14 @@ export default function UploadText() {
             </span>
             <span className={styles.wordCount}>{wordCount} kelime</span>
           </div>
+          {targetWords.length > 0 && (
+            <div className={styles.targets}>
+              <span>Öğrencilerin zorlandığı kelimeler. Bu metinde geçenler sarı:</span>
+              {targetWords.map((w) => (
+                <WordChip key={w} tone={text.toLocaleLowerCase("tr").includes(w) ? "new" : "plain"}>{w}</WordChip>
+              ))}
+            </div>
+          )}
           {ocrState === "done" && (
             <p className={styles.ocrNote} role="status">
               <Sparkles size={18} aria-hidden="true" />
@@ -118,7 +128,7 @@ export default function UploadText() {
           )}
         </section>
 
-        <section className={`paper-sheet ${styles.panel}`} aria-labelledby="who-heading">
+        <section className={`card ${styles.panel}`} aria-labelledby="who-heading">
           <h2 id="who-heading">Kimler için?</h2>
           {adapt.isPending ? (
             <AdaptProgress />
@@ -129,7 +139,8 @@ export default function UploadText() {
                 {students.map((s) => (
                   <label key={s.id} className={styles.check}>
                     <input type="checkbox" checked={chosen.includes(s.id)} onChange={() => toggle(s.id)} />
-                    <PaperStrip color={studentPaper(s.id)} seed={s.id}>{s.name}</PaperStrip>
+                    <Avatar studentId={s.id} name={s.name} size={32} />
+                    <span className={styles.name}>{s.name}</span>
                     <span className={styles.known}>{s.knownWordCount} kelime</span>
                   </label>
                 ))}

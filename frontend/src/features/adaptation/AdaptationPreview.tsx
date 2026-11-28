@@ -4,9 +4,12 @@ import { Link, useParams } from "react-router-dom";
 import type { AdaptedText } from "../../api";
 import { useAdaptation, usePublishAdaptation } from "../../api/queries";
 import { Button, ButtonLink } from "../../design/components/Button";
-import { PaperStrip } from "../../design/components/PaperStrip";
+import { Avatar } from "../../design/components/Avatar";
+import { Pill } from "../../design/components/Pill";
+import { WordChip } from "../../design/components/WordChip";
+import { splitWord } from "../../design/morph";
 import { Loading } from "../../design/components/StateNote";
-import { percent, percentPrecise, studentPaper } from "../../design/paper";
+import { percent, percentPrecise } from "../../design/paper";
 import styles from "./AdaptationPreview.module.css";
 
 interface ColumnProps {
@@ -20,58 +23,56 @@ function StudentColumn({ adaptation, limit, activeRoot, onFocusRoot }: ColumnPro
   const { student, words, questions, newWordRatio } = adaptation;
   const newWords = words.filter((w) => w.isNew);
   const over = newWordRatio > limit;
-  const scale = Math.max(limit * 1.6, newWordRatio * 1.1);
   // Yuvarlanınca sınıra eşit görünüyorsa ondalığı göster (%9,5 gibi)
   const shown = percent(newWordRatio) === percent(limit) ? percentPrecise(newWordRatio) : percent(newWordRatio);
-  const style = { "--paper": studentPaper(student.id) } as CSSProperties;
+  const uniqueNew = [...new Map(newWords.map((w) => [w.root, w])).values()];
 
   return (
-    <article className={`paper-sheet ${styles.column} ${over ? styles.over : ""}`} style={style} aria-labelledby={`col-${student.id}`}>
+    <article className={`card ${styles.column} ${over ? styles.over : ""}`} aria-labelledby={`col-${student.id}`}>
       <header className={styles.colHead}>
-        <h2 id={`col-${student.id}`} className={styles.name}>
-          <PaperStrip color="var(--paper)" seed={student.id}>{student.name}</PaperStrip>
-        </h2>
-        <p className={styles.known}>{student.knownWordCount} kelime biliyor</p>
+        <Avatar studentId={student.id} name={student.name} size={44} />
+        <div>
+          <h2 id={`col-${student.id}`} className={styles.name}>{student.name}</h2>
+          <p className={styles.known}>{student.knownWordCount} kelime biliyor</p>
+        </div>
       </header>
 
       <div className={styles.measure}>
-        <div className={styles.measureTop}>
-          <span className={styles.ratio}>{shown}</span>
-          <span className={styles.ratioLabel}>yeni kelime · {newWords.length} / {words.length}</span>
+        <div className={styles.pills}>
+          <Pill tone="teal">Bilinen {percent(1 - newWordRatio)}</Pill>
+          <Pill tone="amber">Yeni {shown} · {newWords.length} kelime</Pill>
         </div>
         <div className={styles.track} role="img"
-          aria-label={`Yeni kelime oranı ${shown}, sınır ${percent(limit)}`}>
-          <span className={styles.fill} style={{ width: `${(newWordRatio / scale) * 100}%` }} />
-          <span className={styles.limitLine} style={{ left: `${(limit / scale) * 100}%` }} />
+          aria-label={`Bilinen ${percent(1 - newWordRatio)}, yeni ${shown}, sınır ${percent(limit)}`}>
+          <span className={styles.knownFill} style={{ width: `${(1 - newWordRatio) * 100}%` }} />
+          <span className={styles.newFill} style={{ width: `${newWordRatio * 100}%` }} />
+          <span className={styles.limitLine} style={{ left: `${(1 - limit) * 100}%` }} />
         </div>
         <p className={styles.verdict}>
           {over ? <CircleAlert size={16} aria-hidden="true" /> : <CircleCheck size={16} aria-hidden="true" />}
-          {over ? `Sınırın üstünde (${percent(limit)})` : `Sınırın altında (${percent(limit)})`}
+          {over ? `Yeni kelime sınırın üstünde (${percent(limit)})` : `Yeni kelime sınırın altında (${percent(limit)})`}
         </p>
       </div>
 
       <p className={styles.text}>
-        {words.map((w, i) => (
-          <span key={i}>
-            {w.isNew ? (
-              <PaperStrip seed={w.root} lifted={activeRoot === w.root} onClick={() => onFocusRoot(activeRoot === w.root ? null : w.root)}
-                ariaLabel={`${w.surface}: yeni kelime, kökü ${w.root}`}>
-                {w.surface}
-              </PaperStrip>
-            ) : (
-              <span className={`${styles.word} ${activeRoot === w.root ? styles.match : ""}`}>{w.surface}</span>
-            )}{" "}
-          </span>
-        ))}
+        {words.map((w, i) =>
+          w.isNew ? (
+            <WordChip key={i} parts={splitWord(w)} selected={activeRoot === w.root}
+              onClick={() => onFocusRoot(activeRoot === w.root ? null : w.root)}
+              ariaLabel={`${w.surface}: yeni kelime, kökü ${w.root}`} />
+          ) : (
+            <span key={i} className={`${styles.word} ${activeRoot === w.root ? styles.match : ""}`}>{w.surface}</span>
+          ),
+        )}
       </p>
 
-      {newWords.length > 0 && (
+      {uniqueNew.length > 0 && (
         <section className={styles.newWords}>
           <h3>Yeni kelimeler</h3>
           <ul className={styles.newList}>
-            {newWords.map((w) => (
-              <li key={w.surface}>
-                <PaperStrip seed={w.root} lifted={activeRoot === w.root}>{w.root}</PaperStrip>
+            {uniqueNew.map((w) => (
+              <li key={w.root}>
+                <WordChip parts={splitWord(w)} selected={activeRoot === w.root} />
                 {w.suffix && <span className={styles.morph}>{w.suffix}: {w.suffixMeaning}</span>}
               </li>
             ))}
@@ -98,7 +99,7 @@ function OriginalText({ text, activeRoot }: { text: string; activeRoot: string |
   return (
     <details className={styles.original}>
       <summary>
-        <strong>Orijinal</strong>
+        <strong>Orijinal metin</strong>
         <span className={styles.excerpt}>{text}</span>
         <span className={styles.wordCount}>{count} kelime</span>
       </summary>

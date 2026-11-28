@@ -18,18 +18,25 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--text-md);
-  line-height: 1.5;
+  line-height: 1.6;
   caret-color: var(--blue);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.15;
-  font-weight: 800;
+  font-family: var(--font-read);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   text-wrap: balance;
+}
+
+h1 {
+  font-weight: 700;
 }
 
 p {
@@ -50,17 +57,17 @@ select {
 }
 
 a {
-  color: var(--blue-deep);
+  color: var(--blue);
   text-underline-offset: 0.2em;
 }
 
 ::selection {
-  background: var(--yellow);
+  background: var(--yellow-tint);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--blue-hover);
   outline-offset: 2px;
 }
 
@@ -73,50 +80,36 @@ a {
   white-space: nowrap;
 }
 
-/* Makasla kesilmiş kâğıt yaprak. Arka plan sözde öğede kesilir, böylece
-   üstüne yapıştırılan şeritler kenardan taşabilir. Gölge kesilmesin diye filter ile. */
-.paper-sheet {
-  position: relative;
-  isolation: isolate;
-  filter: drop-shadow(0 1px 1px rgb(27 35 51 / 0.1)) drop-shadow(0 3px 6px rgb(27 35 51 / 0.07));
+/* Kart: beyaz yüzey, ince kenarlık, 16px köşe */
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-flat);
 }
 
-.paper-sheet::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--sheet-fill, var(--sheet));
-  clip-path: polygon(0 3px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 2px));
+/* Seçilebilir kutucuk (seçenekler, öğrenci seçimi) */
+.tile {
+  background: var(--sheet);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    box-shadow var(--dur) var(--ease-out);
 }
 
-/* Yapışık, gölgesiz kesik parça (seçenek kutuları gibi küçük öğeler).
-   Kesim iç katmanlarda: ::before kenar rengi, ::after dolgu. Öğenin kendisi
-   kesilmediği için odak halkası görünür kalır. */
-.paper-cut {
-  position: relative;
-  isolation: isolate;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+
+/* Erişilebilirlik tercihleri (A11yMenu) */
+html[data-text="large"] {
+  font-size: 118.75%;
 }
 
-.paper-cut::before,
-.paper-cut::after {
-  content: "";
-  position: absolute;
-  clip-path: polygon(0 3px, 100% 0, calc(100% - 2px) 100%, 2px calc(100% - 3px));
-  transition: background-color 0.15s;
-}
-
-.paper-cut::before {
-  inset: 0;
-  z-index: -2;
-  background: var(--cut-line, var(--line));
-}
-
-.paper-cut::after {
-  inset: 3px;
-  z-index: -1;
-  background: var(--cut-fill, var(--sheet));
+html[data-contrast="high"] {
+  --ground: #ffffff;
+  --ink-soft: #1e293b;
+  --line: #475569;
+  --line-soft: #94a3b8;
+  --tray: #e2e8f0;
+  --blue-wash: #dbeafe;
 }

@@ -1,6 +1,6 @@
 import type { WordStatus } from "../api";
 
-// Öğrenci kâğıt rengi ve kâğıt eğimi yardımcıları.
+// Öğrenci rengi, yüzde ve durum etiketi yardımcıları.
 
 const STUDENT_PAPERS: Record<string, string> = {
   ali: "var(--paper-ali)",
@@ -10,12 +10,6 @@ const STUDENT_PAPERS: Record<string, string> = {
 
 export const studentPaper = (studentId: string) => STUDENT_PAPERS[studentId] ?? "var(--blue)";
 
-/** Aynı kelime her zaman aynı açıyla yapışır: -1.5° ile 1.5° arası. */
-export function tiltFor(seed: string): number {
-  let h = 0;
-  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) | 0;
-  return ((Math.abs(h) % 5) - 2) * 0.75;
-}
 
 export const percent = (ratio: number) => `%${Math.round(ratio * 100)}`;
 

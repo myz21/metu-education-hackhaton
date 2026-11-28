@@ -12,7 +12,7 @@
 - B kök dosyalara dokunmaz. B'nin ignore kuralları `ml/.gitignore` içinde.
 - B'nin yerel dosyaları: `ml/.venv`, `ml/.env`, `ml/sonuclar/` ve `_local/ornek_videolar/`. `_local/` kök `.gitignore`'da zaten var.
 - Kök dosyada bir değişiklik gerekirse (ör. `docker-compose.yml`'a `ml` servisi eklemek) A'ya söylenir, A ekler.
-- **Tek istisna:** B2'nin soru ekranına bağlanması için A'nın `frontend/src/features/questions/SignAnswer.tsx` dosyasına birkaç satır eklendi. A'ya haber verilerek, A'nın onayıyla yapıldı. Hangi satırların değiştiği ve sonrası için kural: [frontend/src/sign/README.md](../frontend/src/sign/README.md).
+- **B2 bağlantısı:** kamera kaydı A'nın `frontend/src/sign/SignRecorder.tsx` bileşeninde. B2 bağlantısı bu dosyada birkaç satır; görünüm A'nın. Ayrıntı: [frontend/src/sign/README.md](../frontend/src/sign/README.md). A'nın ekran dosyalarına (`SignAnswer.tsx`, `PracticeWord.tsx`) dokunulmuyor.
 
 ## Kurulum ve çalıştırma
 
@@ -69,6 +69,7 @@ Cevap:
 - **Bulunamayan el:** 21 noktanın hepsi `[0, 0]`.
 - **Görüntü aynalanmamış olmalı.** Ekranda ayna görüntüsü gösterilebilir, ama MediaPipe'a ham kare verilmeli; yoksa sol ve sağ el yer değiştirir.
 - **`candidates` verilirse** olasılıklar sadece bu kelimeler arasında hesaplanır (4 şıklı soru senaryosu) ve toplamları 1 olur.
+- **Aday adları esnek:** Türkçe karakterli (`öğretmen`) ya da fiil kökü (`bak` → AUTSL `bakmak`) gelebilir. Cevap backend'in gönderdiği adla döner. AUTSL'de hiç olmayan adaylar (`git`, `kütüphane`) atlanır; en az 2 tanınabilir aday kalmazsa 422 döner.
 - **Hatalar `422` ve Türkçe `detail` mesajıyla döner:**
   - kare sayısı 10–300 dışında
   - boyut (kare, 75, 2) değil
@@ -87,7 +88,8 @@ Backend'deki `HttpMlService.AdaptAsync` ile aynı sözleşme:
 ```jsonc
 // istek
 { "text": "Ayşe hafta sonu ... kütüphanesine gitti ...", "known_roots": ["kitap", "ev", "git"],
-  "new_word_limit": 0.1, "known_word_count": 150 }   // known_word_count isteğe bağlı (yoksa 150)
+  "new_word_limit": 0.1, "known_word_count": 150,   // known_word_count isteğe bağlı (yoksa 150)
+  "target_words": ["görevli"] }                      // öğretmenin hedefleri: metinde mutlaka geçer
 // cevap
 { "words": [{ "surface": "kütüphaneye", "root": "kütüphane", "is_new": true, "suffix": "-ye",
               "suffix_meaning": "bir yere doğru", "pictogram_url": "/pictograms/kutuphane.png", "sign_video_url": null }],
@@ -98,7 +100,7 @@ Backend'deki `HttpMlService.AdaptAsync` ile aynı sözleşme:
 
 Nasıl çalışır:
 1. **Kök analizi (Zeyrek, `ml/kok.py`):** her kelimenin kökü A'nın biçiminde bulunur (gitti → git, görevliden → görevli, Ayşe'nin → özel isim). Bir kelime öğrencinin bilinen kökleri, temel listenin ilk N'i ve durak kelimeler dışındaysa yeni sayılır.
-2. **Anahtar kelime:** orijinal metinde öğrencinin bilmediği, ana olay için gerekli isim(ler) seçilir (ör. kütüphane). LLM'e "mutlaka kullan" denir. Böylece oranı tutturmak için anlamı değiştirmez (kütüphaneyi okul yapmaz).
+2. **Anahtar kelime:** öğretmenin hedef kelimeleri (`target_words`, çekimli gelse de köke çevrilir) ve orijinal metinde öğrencinin bilmediği, ana olay için gerekli isim(ler) (ör. kütüphane). LLM'e "mutlaka kullan" denir, metinde yoksa deneme geçersiz sayılır. Böylece oranı tutturmak için anlamı değiştirmez (kütüphaneyi okul yapmaz).
 3. **Uyarlama döngüsü (`ml/uyarlama.py`):** Gemini metni yazar, oran ölçülür. Sınır aşılırsa ya da anahtar kelime eksikse yeni kelimeler LLM'e söylenip tekrar yazdırılır (en fazla 3 deneme), en iyisi döner.
 4. **Soru doğrulama:**
    - şıklar AUTSL işaret listesinde olmalı (öğrenci işaretle cevap verebilsin)
@@ -125,7 +127,7 @@ Varsayımlar:
 ## Test
 
 ```powershell
-python -m pytest ml/tests -q                         # 50 test: tanıma, kök analizi, uyarlama döngüsü, Gemini istemcisi (internetsiz, sahte LLM)
+python -m pytest ml/tests -q                         # 54 test: tanıma, kök analizi, uyarlama döngüsü, Gemini istemcisi (internetsiz, sahte LLM)
 python -m ml.video_ile_test _local/ornek_videolar    # çalışan servise videoları HTTP ile gönderir
 python -m tid.predict_video _local/ornek_videolar --json ml/sonuclar/sonuc.json   # servissiz, doğrudan model
 python -m ml.backend_ile_test                        # A'nın backend'i üzerinden uçtan uca (ön koşullar dosyanın başında)

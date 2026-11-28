@@ -88,6 +88,20 @@ def test_bilinmeyen_aday_422(client):
     assert "kütüphane" in r.json()["detail"]
 
 
+def test_fiil_kokleri_mastarla_eslesir_bilinmeyenler_atlanir(client):
+    """Backend (PracticeService) öğrencinin köklerini gönderebiliyor: 'bak' -> bakmak, 'git' AUTSL'de yok."""
+    r = client.post("/ml/recognize", json={"frames": sahte_kareler(), "candidates": ["kitap", "git", "bak", "kalem"]})
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body["scores"]) == {"kitap", "bak", "kalem"}   # cevap backend'in gönderdiği adla
+    assert body["prediction"] in {"kitap", "bak", "kalem"}
+
+
+def test_turkce_karakterli_aday_eslesir(client):
+    r = client.post("/ml/recognize", json={"frames": sahte_kareler(), "candidates": ["öğretmen", "arkadaş"]})
+    assert r.status_code == 200 and set(r.json()["scores"]) == {"öğretmen", "arkadaş"}
+
+
 def test_tek_aday_422(client):
     r = client.post("/ml/recognize", json={"frames": sahte_kareler(), "candidates": ["okul", "okul"]})
     assert r.status_code == 422

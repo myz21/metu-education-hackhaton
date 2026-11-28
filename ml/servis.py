@@ -103,16 +103,39 @@ def _kareleri_dogrula(frames: list) -> np.ndarray:
     return arr
 
 
-def _adaylari_dogrula(candidates: list[str] | None) -> list[str] | None:
+def _isaret_adi(aday: str) -> str | None:
+    """Adayı AUTSL adına çevirir. Fiil kökleri mastar hâliyle eşleşir: bak -> bakmak, gor -> gormek.
+
+    Backend kökleri (öğrencinin öğrendiği kelimeler) gönderebiliyor; AUTSL'de fiiller mastar hâlinde.
+    """
+    etiketler = _durum["etiket_kumesi"]
+    a = kok.ascii_kok(aday.strip()).replace(" ", "_")
+    for ad in (a, a + "mek", a + "mak"):
+        if ad in etiketler:
+            return ad
+    return None
+
+
+def _adaylari_dogrula(candidates: list[str] | None) -> dict[str, str] | None:
+    """Gelen ad -> AUTSL adı. AUTSL'de olmayan adaylar (ör. 'git', 'kütüphane') atlanır;
+    en az 2 tanınabilir aday kalmazsa 422."""
     if candidates is None:
         return None
     candidates = list(dict.fromkeys(a.strip() for a in candidates))  # tekrarları at, sırayı koru
-    if len(candidates) < 2:
-        _hata("En az 2 farklı aday gerekli (ya da candidates alanını hiç göndermeyin).")
-    bilinmeyen = [a for a in candidates if a not in _durum["etiket_kumesi"]]
+    eslesen: dict[str, str] = {}
+    for a in candidates:
+        ad = _isaret_adi(a)
+        if ad and ad not in eslesen.values():
+            eslesen[a] = ad
+    bilinmeyen = [a for a in candidates if a not in eslesen]
     if bilinmeyen:
-        _hata(f"AUTSL listesinde olmayan aday(lar): {bilinmeyen}. Liste için GET /ml/words")
-    return candidates
+        _log.info("AUTSL'de olmayan adaylar atlandı: %s", bilinmeyen)
+    if len(eslesen) < 2:
+        if bilinmeyen:
+            _hata(f"AUTSL listesinde olmayan aday(lar): {bilinmeyen}; en az 2 tanınabilir aday gerekli. "
+                  "Liste için GET /ml/words")
+        _hata("En az 2 farklı aday gerekli (ya da candidates alanını hiç göndermeyin).")
+    return eslesen
 
 
 @router.get("/health")
@@ -134,9 +157,13 @@ def recognize(req: RecognizeRequest):
     # `def` (async değil): FastAPI bunu thread havuzunda çalıştırır, model çağrısı
     # olay döngüsünü bloklamaz.
     kps = _kareleri_dogrula(req.frames)
-    adaylar = _adaylari_dogrula(req.candidates)
-    top_k = len(adaylar) if adaylar else req.top
-    sonuc = predict(_durum["model"], _durum["etiketler"], kps, adaylar, top_k)
+    eslesen = _adaylari_dogrula(req.candidates)
+    if eslesen:
+        geri = {ad: gelen for gelen, ad in eslesen.items()}  # cevap, backend'in gönderdiği adla döner
+        sonuc = [(geri[w], p) for w, p in
+                 predict(_durum["model"], _durum["etiketler"], kps, list(eslesen.values()), len(eslesen))]
+    else:
+        sonuc = predict(_durum["model"], _durum["etiketler"], kps, None, req.top)
     return RecognizeResponse(
         prediction=sonuc[0][0],
         confidence=round(sonuc[0][1], 4),
@@ -156,6 +183,8 @@ class RootsRequest(BaseModel):
 
 class AdaptRequest(RootsRequest):
     new_word_limit: float = Field(0.1, gt=0, le=1, description="Yeni kelime oranı üst sınırı (0.1 = %10)")
+    target_words: list[str] = Field(
+        default_factory=list, description="Öğretmenin metinde geçmesini istediği kelimeler (zorlanılan kelimeler)")
 
 
 @router.post("/roots")
@@ -170,7 +199,7 @@ def roots(req: RootsRequest):
 def adapt(req: AdaptRequest):
     """Metni öğrencinin seviyesine uyarlar ve 4 şıklı sorular üretir (şıklar işaretle cevaplanabilir)."""
     try:
-        sonuc = uyarlama.uyarla(req.text, req.known_roots, req.new_word_limit, req.known_word_count)
+        sonuc = uyarlama.uyarla(req.text, req.known_roots, req.new_word_limit, req.known_word_count, req.target_words)
     except llm.LlmHatasi as e:
         _log.warning("Uyarlama başarısız: %s", e)
         raise HTTPException(status_code=503, detail=f"Metin uyarlanamadı: {e}") from e

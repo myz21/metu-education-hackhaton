@@ -9,22 +9,22 @@ Tarayıcıda MediaPipe Holistic ile iskelet noktası çıkarma (görev B2). Nokt
 | `useCamera.ts`, `types.ts` | A'nın yazdığı kamera hook'u ve tipler (değiştirilmedi) |
 | `test.html`, `TestPage.tsx` | B'nin test sayfası: http://localhost:5173/src/sign/test.html (sadece geliştirmede) |
 
-## A'nın soru ekranına bağlantı (A'nın bilgisiyle B yaptı)
+## Ekranlara bağlantı: `SignRecorder.tsx`
 
-İşaretle cevap ekranı A'nın dosyası: `features/questions/SignAnswer.tsx`. B2 kodunun çalışması için bu dosyada küçük bir bağlantı gerekiyordu. **A'ya haber verilerek, A'nın onayıyla B ekledi** (dosyanın geri kalanı A'nın). Değişen satırlar:
+A, kayıt arayüzünü tekrar kullanılabilir bir bileşene ayırdı: `sign/SignRecorder.tsx`. Hem soru ekranı (`features/questions/SignAnswer.tsx`) hem TİD pratik ekranı (`features/practice/PracticeWord.tsx`) bunu kullanıyor. B2 bağlantısı artık sadece bu dosyada:
 
 | Ne | Değişiklik |
 |---|---|
-| Import | `import { SKELETON_CANVAS_STYLE, useSignRecorder } from "../../sign/useSignRecorder";` |
-| Hook | `const canvasRef = useRef(...)` ve `useSignRecorder(videoRef, canvasRef, state === "on")` |
+| Hook | `useSignRecorder(videoRef, canvasRef, state === "on")` |
 | Kayıt başlangıcı | Geri sayım bitince `startRecording()` |
-| Gönderim | `frames: []` yerine `frames: stopRecording()` |
+| Gönderim | `onRecorded([])` yerine `onRecorded(stopRecording())` |
 | Çizim | `<video>`'nun hemen altına `<canvas ref={canvasRef} style={SKELETON_CANVAS_STYLE} />` |
 | Hazırım butonu | MediaPipe yüklenirken devre dışı, "Hazırlanıyor…" yazar |
+| `onRecorded` | Ref'te tutuluyor: üst bileşen her render'da yeni fonksiyon verse de 3 sn zamanlayıcı sıfırlanmaz |
 
-- Canvas stili satır içi (`SKELETON_CANVAS_STYLE`), bu yüzden `SignAnswer.module.css`'e dokunulmadı.
-- **Bundan sonra:** `SignAnswer.tsx` yine A'nın. A tasarımı ve akışı istediği gibi değiştirebilir; sadece yukarıdaki satırlar korunmalı. B, kayıt mantığında bir değişiklik gerekirse bunu `sign/` içinde yapar, `SignAnswer.tsx`'e tekrar dokunmadan önce A'ya haber verir.
-- Bu ekleme `feat/ai` dalında. A'nın dalına geçene kadar A'nın `SignAnswer.tsx`'te aynı satırları değiştirmemesi, merge'de çakışma olmaması için yeterli.
+- Görünüm ve akış (`SignRecorder.module.css`, metinler, butonlar) A'nın. B sadece yukarıdaki satırlara dokunur; değiştirmesi gerekirse önce A'ya haber verir.
+- `SignAnswer.tsx` ve `PracticeWord.tsx` yine tamamen A'nın; B2 için bu dosyalara dokunmak gerekmiyor.
+- Geçmiş: B2 ilk önce A'nın onayıyla doğrudan `SignAnswer.tsx`'e bağlanmıştı. A'nın `SignRecorder` ayrımı birleştirilirken bağlantı oraya taşındı, `SignAnswer.tsx` A'nın hâline döndü.
 
 ## Notlar
 

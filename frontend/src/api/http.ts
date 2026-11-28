@@ -22,6 +22,8 @@ export const httpApi: Api = {
   getAssignments: (studentId) => request(`/students/${studentId}/assignments`),
   getAssignment: (assignmentId) => request(`/assignments/${assignmentId}`),
   getProgress: (studentId) => request(`/students/${studentId}/progress`),
+  getWords: (studentId) => request(`/students/${studentId}/words`),
+  practiceSign: (studentId, root, frames) => request(`/students/${studentId}/practice`, { root, frames }),
   reportWordTap: (assignmentId, root) => request(`/assignments/${assignmentId}/word-taps`, { root }),
   submitAnswer: (assignmentId, questionId, selected) =>
     request(`/assignments/${assignmentId}/answers`, { questionId, selected }),

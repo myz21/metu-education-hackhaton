@@ -3,22 +3,16 @@
   align-items: center;
   gap: var(--space-1);
   margin-bottom: var(--space-3);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-5);
-  flex-wrap: wrap;
   margin-bottom: var(--space-4);
 }
 
 .head h1 {
   font-size: var(--text-2xl);
-  letter-spacing: -0.02em;
 }
 
 .head p {
@@ -27,16 +21,15 @@
 }
 
 .original {
-  margin-bottom: var(--space-6);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  margin-bottom: var(--space-5);
   padding: var(--space-2) var(--space-4);
-  background: rgb(255 255 255 / 0.5);
+  background: var(--tray);
+  border-radius: var(--radius-md);
 }
 
 .original summary {
   cursor: pointer;
-  min-height: 36px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -62,16 +55,17 @@
 }
 
 .original p {
-  margin-top: var(--space-3);
+  margin: var(--space-2) 0 var(--space-3);
   max-width: 75ch;
-  font-size: var(--text-lg);
-  line-height: 1.6;
+  font-family: var(--font-read);
+  line-height: 1.8;
   color: var(--ink-soft);
 }
 
 .match {
   color: var(--ink);
   background: var(--yellow-tint);
+  border-radius: 4px;
   box-shadow: 0 2px 0 var(--yellow);
 }
 
@@ -88,18 +82,17 @@
 }
 
 .colHead {
-  padding: 0 var(--space-5) var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-4);
 }
 
-/* İsim, sütunun üst kenarından taşan kesik kâğıt şeridi */
 .name {
-  margin-top: -14px;
-  font-size: var(--text-2xl);
-  font-weight: 800;
+  font-size: var(--text-xl);
 }
 
 .known {
-  margin-top: var(--space-2);
   color: var(--ink-soft);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
@@ -107,95 +100,93 @@
 
 .measure {
   margin: 0 var(--space-5);
-  padding: var(--space-3) 0 var(--space-4);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding: var(--space-4);
+  background: var(--tray);
+  border-radius: var(--radius-md);
   font-variant-numeric: tabular-nums;
 }
 
-.measureTop {
+.pills {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.ratio {
-  font-size: var(--text-2xl);
-  font-weight: 800;
-}
-
-.ratioLabel {
-  color: var(--ink-soft);
-  font-size: var(--text-sm);
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 .track {
   position: relative;
+  display: flex;
   height: 10px;
   margin-top: var(--space-3);
-  background: var(--ground);
-  border-radius: 2px;
+  border-radius: var(--radius-full);
+  overflow: visible;
 }
 
-.fill {
-  position: absolute;
-  inset: 0 auto 0 0;
+.knownFill {
+  background: var(--teal);
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+}
+
+.newFill {
   background: var(--yellow);
-  border-radius: 2px;
-}
-
-.over .fill {
-  background: var(--orange);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
 }
 
 .limitLine {
   position: absolute;
-  top: -4px;
-  bottom: -4px;
+  top: -5px;
+  bottom: -5px;
   width: 2px;
   background: var(--ink);
+  border-radius: 1px;
 }
 
 .verdict {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--green);
 }
 
 .over .verdict {
-  color: #b04a0d;
+  color: var(--orange-ink);
 }
 
 .text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) 0.28em;
   padding: var(--space-5);
+  font-family: var(--font-read);
   font-size: var(--text-lg);
-  line-height: 1.85;
-}
-
-.word {
-  border-radius: 2px;
-  transition: background-color 0.15s;
+  line-height: 1.6;
 }
 
 .word.match {
-  color: var(--ink);
+  padding: 0 2px;
 }
 
-.newWords {
+.newWords,
+.questions {
   margin: 0 var(--space-5);
   padding: var(--space-4) 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-soft);
+}
+
+.questions {
+  padding-bottom: var(--space-5);
 }
 
 .newWords h3,
 .questions h3 {
-  font-size: var(--text-sm);
+  font-family: var(--font);
+  font-size: var(--text-xs);
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-soft);
   margin-bottom: var(--space-3);
 }
@@ -220,12 +211,6 @@
   font-size: var(--text-sm);
 }
 
-.questions {
-  margin: 0 var(--space-5);
-  padding: var(--space-4) 0 var(--space-5);
-  border-top: 1px solid var(--line);
-}
-
 .questions ol {
   margin: 0;
   padding-left: var(--space-5);
@@ -242,7 +227,7 @@
 
 .actions {
   position: sticky;
-  bottom: 0;
+  bottom: var(--space-4);
   z-index: 5;
   display: flex;
   align-items: center;
@@ -252,7 +237,7 @@
   margin-top: var(--space-6);
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
   background: var(--sheet);
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-lift);
 }
@@ -270,7 +255,7 @@
   align-items: center;
   gap: var(--space-2);
   color: var(--green);
-  font-weight: 800;
+  font-weight: 600;
   font-size: var(--text-lg);
 }
 

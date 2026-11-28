@@ -5,56 +5,65 @@
   gap: var(--space-2);
   min-height: var(--touch);
   padding: 0 var(--space-5);
-  border: 2px solid transparent;
-  border-radius: var(--radius);
-  font-weight: 700;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-weight: 600;
   font-size: var(--text-md);
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.15s,
-    transform var(--dur) var(--ease-pop),
-    box-shadow 0.2s;
+    border-color 0.15s,
+    transform 0.1s;
   -webkit-tap-highlight-color: transparent;
 }
 
 .button:active:not(:disabled) {
-  transform: translateY(1px) scale(0.99);
+  transform: scale(0.98);
 }
 
 .button:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .primary {
   background: var(--blue);
   color: #fff;
-  box-shadow: var(--shadow-flat);
 }
 
 .primary:hover:not(:disabled) {
-  background: var(--blue-deep);
+  background: var(--blue-hover);
+}
+
+/* TİD işlemleri: turkuaz */
+.tid {
+  background: var(--teal);
+  color: #fff;
+}
+
+.tid:hover:not(:disabled) {
+  background: var(--teal-ink);
 }
 
 .secondary {
-  background: var(--sheet);
-  border-color: var(--line-strong);
-  color: var(--ink);
+  background: var(--blue-wash);
+  color: var(--blue-deep);
 }
 
 .secondary:hover:not(:disabled) {
-  border-color: var(--ink);
+  background: var(--blue-tint);
 }
 
 .quiet {
   background: transparent;
-  color: var(--blue-deep);
+  color: var(--blue);
   padding: 0 var(--space-3);
 }
 
 .quiet:hover:not(:disabled) {
-  background: var(--blue-tint);
+  background: var(--blue-wash);
 }
 
 .large {

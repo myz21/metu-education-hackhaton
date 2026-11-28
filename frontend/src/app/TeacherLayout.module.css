@@ -8,8 +8,9 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--blue);
-  color: #fff;
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
 }
 
 .barInner {
@@ -19,23 +20,40 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 var(--space-5);
-  min-height: 64px;
+  min-height: 68px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  color: #fff;
-  font-weight: 800;
-  font-size: var(--text-xl);
+  gap: var(--space-3);
   text-decoration: none;
-  letter-spacing: -0.01em;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brandName {
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--blue);
+}
+
+.brandRole {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 .nav {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--space-2);
   flex: 1;
 }
 
@@ -44,19 +62,22 @@
   align-items: center;
   gap: var(--space-2);
   min-height: 40px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius);
-  color: #fff;
-  font-weight: 700;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--ink-soft);
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .nav a:hover {
-  background: var(--blue-deep);
+  background: var(--tray);
+  color: var(--ink);
 }
 
-.nav a[aria-current="page"] {
-  background: #fff;
+.nav a[aria-current="page"],
+.nav a.current {
+  background: var(--blue-tint);
   color: var(--blue-deep);
 }
 
@@ -68,11 +89,8 @@
 }
 
 .meta a {
-  color: #fff;
-}
-
-.bar :focus-visible {
-  outline-color: var(--yellow);
+  color: var(--ink-soft);
+  font-weight: 600;
 }
 
 .main {
@@ -99,7 +117,8 @@
   }
 
   .navLabel,
-  .className {
+  .className,
+  .brandText {
     display: none;
   }
 

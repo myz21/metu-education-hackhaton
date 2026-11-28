@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-28T17:32:48.498Z",
+        "reason": "Stitch tasarımında kullanıcı tarafından seçilen arayüz fontu"
+      }
+    ]
+  }
+}

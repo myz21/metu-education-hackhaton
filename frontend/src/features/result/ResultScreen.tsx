@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import type { Word } from "../../api";
 import { ButtonLink } from "../../design/components/Button";
-import { PaperStrip } from "../../design/components/PaperStrip";
+import { WordChip } from "../../design/components/WordChip";
 import { Pictogram } from "../../design/components/Pictogram";
 import styles from "./ResultScreen.module.css";
 
@@ -23,21 +23,21 @@ export default function ResultScreen() {
 
   return (
     <>
-      <p className={styles.score}>
-        <strong>{correct} / {total}</strong>
-        <span>doğru</span>
-      </p>
-      <h1 className={styles.title}>{correct === total ? "Hepsini bildin!" : "İyi çalıştın!"}</h1>
+      <section className={`card ${styles.scoreCard}`}>
+        <span className={`${styles.score} ${correct === total ? "" : styles.partial}`}>{correct}/{total}</span>
+        <h1 className={styles.title}>{correct === total ? "Hepsini bildin!" : "İyi çalıştın!"}</h1>
+        <p className={styles.sub}>{total} sorudan {correct} tanesi doğru</p>
+      </section>
 
       {unique.length > 0 && (
-        <section className={`paper-sheet ${styles.words}`} aria-labelledby="words-heading">
+        <section className={`card ${styles.words}`} aria-labelledby="words-heading">
           <h2 id="words-heading">Bu kelimeleri öğreniyorsun</h2>
           <ul className={styles.list}>
             {unique.map((w, i) => (
               <li key={w.root}>
                 <Pictogram src={w.pictogramUrl} alt="" size={56} />
                 <span className={styles.settle} style={{ "--i": i } as CSSProperties}>
-                  <PaperStrip tone="learning" seed={w.root}>{w.root}</PaperStrip>
+                  <WordChip tone="learning">{w.root}</WordChip>
                 </span>
               </li>
             ))}

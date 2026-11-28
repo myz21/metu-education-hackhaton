@@ -1,10 +1,11 @@
-import { ArrowRight, Check, CircleCheck, CircleX, X } from "lucide-react";
+import { ArrowRight, Check, CircleCheck, CircleX, Hand, X } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { AnswerResult } from "../../api";
 import { useAssignment, useSubmitAnswer } from "../../api/queries";
 import { Button } from "../../design/components/Button";
 import { Pictogram } from "../../design/components/Pictogram";
+import { Pill } from "../../design/components/Pill";
 import { ErrorNote, Loading } from "../../design/components/StateNote";
 import styles from "./QuestionScreen.module.css";
 import { SignAnswer } from "./SignAnswer";
@@ -50,16 +51,17 @@ export default function QuestionScreen() {
 
   return (
     <>
-      <div className={styles.progress}>
-        <span className={styles.bits} aria-hidden="true">
-          {questions.map((q, i) => (
-            <span key={q.id} className={styles.bit} data-state={i < index ? "done" : i === index ? "current" : "todo"} />
-          ))}
-        </span>
-        Soru {index + 1} / {questions.length}
-      </div>
-
-      <h1 className={styles.question}>{question.text}</h1>
+      <section className={`card ${styles.questionCard}`}>
+        <div className={styles.steps}>
+          <Pill tone="blue">Soru {index + 1} / {questions.length}</Pill>
+          <span className={styles.bits} aria-hidden="true">
+            {questions.map((q, i) => (
+              <span key={q.id} className={styles.bit} data-state={i < index ? "done" : i === index ? "current" : "todo"} />
+            ))}
+          </span>
+        </div>
+        <h1 className={styles.question}>{question.text}</h1>
+      </section>
 
       {!result && (
         <>
@@ -72,7 +74,7 @@ export default function QuestionScreen() {
         {question.options.map((o) => {
           const state = optionState(o.sign);
           return (
-            <button key={o.sign} type="button" className={`paper-cut ${styles.option}`} data-state={state}
+            <button key={o.sign} type="button" className={`tile ${styles.option}`} data-state={state}
               disabled={!!result || submit.isPending}
               onClick={() => submit.mutate({ questionId: question.id, selected: o.sign }, { onSuccess: onAnswered })}>
               {(state === "correct" || state === "wrong") && (
@@ -86,6 +88,15 @@ export default function QuestionScreen() {
           );
         })}
       </div>
+
+      {result?.confidence !== undefined && (
+        <p className={`card ${styles.recognized}`} role="status">
+          <Hand size={22} aria-hidden="true" />
+          <span>
+            Kamera <strong>{question.options.find((o) => o.sign === result.selected)?.label ?? result.selected}</strong> işaretini gördü
+          </span>
+        </p>
+      )}
 
       {result && (
         <>

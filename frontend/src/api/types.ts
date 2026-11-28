@@ -57,6 +57,15 @@ export interface Assignment {
 export interface AnswerResult {
   correct: boolean;
   selected: string;
+  /** Sadece işaretle verilen cevaplarda: modelin ne kadar emin olduğu, 0–1 */
+  confidence?: number;
+}
+
+/** TİD pratik sonucu */
+export interface PracticeResult {
+  recognized: string; // tanınan işaretin AUTSL adı
+  correct: boolean;
+  confidence: number;
 }
 
 /** Öğrencinin şu anki durumu (öğretmen paneli). */
@@ -78,6 +87,7 @@ export interface WordMastery {
   root: string;
   status: WordStatus;
   pictogramUrl?: string;
+  signVideoUrl?: string; // TİD videosu, kaynak bulununca
 }
 
 export interface AssignmentHistory {

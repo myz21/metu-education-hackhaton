@@ -1,11 +1,15 @@
-import { BookOpen, Inbox, MessageCircleQuestion } from "lucide-react";
+import { BookOpen, Hand, Inbox, MessageCircleQuestion } from "lucide-react";
+import type { CSSProperties } from "react";
 import { useParams } from "react-router-dom";
 import { useAssignments, useProgress, useStudents } from "../../api/queries";
 import { ButtonLink } from "../../design/components/Button";
-import { PaperStrip } from "../../design/components/PaperStrip";
 import { Pictogram } from "../../design/components/Pictogram";
+import { Pill } from "../../design/components/Pill";
 import { Loading } from "../../design/components/StateNote";
+import { WordChip } from "../../design/components/WordChip";
 import styles from "./StudentHome.module.css";
+
+const WEEKLY_GOAL = 5;
 
 export default function StudentHome() {
   const { studentId = "" } = useParams();
@@ -18,24 +22,40 @@ export default function StudentHome() {
     <>
       <h1 className={styles.hello}>Merhaba {student?.name}</h1>
 
+      {progress && (
+        <section className={`card ${styles.goal}`} aria-label="Haftalık hedef">
+          <div>
+            <h2 className={styles.goalText}>Bu hafta {WEEKLY_GOAL} yeni kelime</h2>
+            <p className={styles.goalSub}>{Math.min(progress.learnedThisWeek.length, WEEKLY_GOAL)} / {WEEKLY_GOAL} tamamlandı</p>
+          </div>
+          <span className={styles.ring} aria-hidden="true"
+            style={{ "--p": `${Math.min(progress.learnedThisWeek.length / WEEKLY_GOAL, 1) * 100}%` } as CSSProperties}>
+            %{Math.round(Math.min(progress.learnedThisWeek.length / WEEKLY_GOAL, 1) * 100)}
+          </span>
+        </section>
+      )}
+
       {isPending && <Loading />}
       {assignments?.length === 0 && (
-        <p className={styles.empty}>
+        <p className={`card ${styles.empty}`}>
           <Inbox size={40} aria-hidden="true" />
           Yeni ödev yok
         </p>
       )}
       {assignments?.map((a) => {
         const pictos = [...new Map(a.text.words.filter((w) => w.pictogramUrl).map((w) => [w.root, w])).values()].slice(0, 3);
+        const newCount = new Set(a.text.words.filter((w) => w.isNew).map((w) => w.root)).size;
         return (
-          <article key={a.id} className={`paper-sheet ${styles.assignment}`}>
+          <article key={a.id} className={`card ${styles.assignment}`}>
+            <div className={styles.badges}>
+              <Pill tone="amber">{newCount} yeni kelime</Pill>
+              <Pill tone="teal"><Hand size={14} aria-hidden="true" /> TİD ile cevap</Pill>
+            </div>
             <div className={styles.pictos} aria-hidden="true">
               {pictos.map((w) => <Pictogram key={w.root} src={w.pictogramUrl} alt="" size={72} />)}
             </div>
             <h2>{a.title}</h2>
-            <p className={styles.meta}>
-              <MessageCircleQuestion size={22} aria-hidden="true" /> {a.text.questions.length} soru
-            </p>
+            <p><Pill tone="neutral"><MessageCircleQuestion size={14} aria-hidden="true" /> {a.text.questions.length} soru</Pill></p>
             <ButtonLink to={`/student/${studentId}/read/${a.id}`} size="large" block>
               <BookOpen size={24} aria-hidden="true" /> Oku
             </ButtonLink>
@@ -44,16 +64,16 @@ export default function StudentHome() {
       })}
 
       {progress && progress.learnedThisWeek.length > 0 && (
-        <section className={styles.progress} aria-labelledby="learned-heading">
+        <section className={`card ${styles.progress}`} aria-labelledby="learned-heading">
           <h2 id="learned-heading" className={styles.progressHead}>
-            <strong>{progress.learnedThisWeek.length}</strong>
-            <span>kelime öğrendin</span>
+            <span className={styles.count}>{progress.learnedThisWeek.length}</span>
+            kelime öğrendin
           </h2>
           <ul className={styles.learned}>
             {progress.learnedThisWeek.map((w) => (
               <li key={w.root}>
                 {w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" size={40} />}
-                <PaperStrip tone="learned" seed={w.root}>{w.root}</PaperStrip>
+                <WordChip tone="learned">{w.root}</WordChip>
               </li>
             ))}
           </ul>

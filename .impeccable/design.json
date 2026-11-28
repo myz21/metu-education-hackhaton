@@ -1,605 +1,766 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T16:08:03+00:00",
+  "generatedAt": "2026-11-28T17:49:49.121455+00:00",
   "title": "Design System: Köprü",
   "extensions": {
     "colorMeta": {
       "ground": {
         "role": "neutral",
-        "displayName": "Soğuk Karton",
-        "canonical": "#f1f4f7",
-        "oklch": "oklch(96.6% 0.005 247.9)",
+        "displayName": "Kayrak Zemin",
+        "canonical": "#f8fafc",
         "tonalRamp": [
-          "#0b0b0c",
-          "#252728",
-          "#434547",
-          "#646669",
-          "#87898c",
-          "#acaeb0",
-          "#cfd1d3",
-          "#edeeef"
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
         ]
       },
       "sheet": {
         "role": "neutral",
-        "displayName": "Beyaz Kâğıt",
+        "displayName": "Kart Beyazı",
         "canonical": "#ffffff",
-        "oklch": "oklch(100.0% 0.000 89.9)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454545",
-          "#666666",
-          "#898989",
-          "#aeaeae",
-          "#d1d1d1",
-          "#eeeeee"
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "tray": {
+        "role": "neutral",
+        "displayName": "Gömme Alan",
+        "canonical": "#f1f5f9",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Lacivert Mürekkep",
-        "canonical": "#1b2333",
-        "oklch": "oklch(25.6% 0.033 263.7)",
+        "displayName": "Gece Mürekkebi",
+        "canonical": "#0f172a",
         "tonalRamp": [
-          "#090b10",
-          "#212631",
-          "#3d4555",
-          "#5d6679",
-          "#7f899d",
-          "#a5aec0",
-          "#cad1de",
-          "#ebeff6"
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
         ]
       },
       "ink-soft": {
         "role": "neutral",
-        "displayName": "Soluk Mürekkep",
-        "canonical": "#46516a",
-        "oklch": "oklch(43.6% 0.044 266.1)",
+        "displayName": "Yumuşak Mürekkep",
+        "canonical": "#475569",
         "tonalRamp": [
-          "#080b11",
-          "#202635",
-          "#3b455a",
-          "#5a6680",
-          "#7d89a4",
-          "#a3aec6",
-          "#c9d1e3",
-          "#eaeef9"
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
         ]
       },
       "line": {
         "role": "neutral",
-        "displayName": "Çizgi",
-        "canonical": "#cbd3de",
-        "oklch": "oklch(86.4% 0.018 256.3)",
+        "displayName": "Kart Kenarı",
+        "canonical": "#cbd5e1",
         "tonalRamp": [
-          "#0a0b0e",
-          "#23272c",
-          "#40464e",
-          "#606770",
-          "#838a94",
-          "#a8aeb7",
-          "#cdd1d8",
-          "#eceff2"
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Yumuşak Kenar",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
         ]
       },
       "line-strong": {
         "role": "neutral",
-        "displayName": "Koyu Çizgi",
-        "canonical": "#9aa6b8",
-        "oklch": "oklch(72.2% 0.030 258.4)",
+        "displayName": "Güçlü Kenar",
+        "canonical": "#94a3b8",
         "tonalRamp": [
-          "#090b0f",
-          "#212730",
-          "#3c4653",
-          "#5c6777",
-          "#7f8a9b",
-          "#a5afbe",
-          "#cad2dd",
-          "#ebeff5"
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
         ]
       },
       "blue": {
         "role": "primary",
-        "displayName": "Elişi Mavisi",
-        "canonical": "#2457e6",
-        "oklch": "oklch(51.9% 0.223 264.5)",
+        "displayName": "Kobalt",
+        "canonical": "#1e40af",
         "tonalRamp": [
-          "#010629",
-          "#02166e",
-          "#0b31ad",
-          "#2254e2",
-          "#447dff",
-          "#72a8ff",
-          "#a5cfff",
-          "#d6efff"
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#93c5fd",
+          "#dbeafe",
+          "#eef2ff"
         ]
       },
       "blue-deep": {
         "role": "primary",
-        "displayName": "Koyu Mavi",
-        "canonical": "#1a3fb0",
-        "oklch": "oklch(42.2% 0.184 265.0)",
+        "displayName": "Derin Kobalt",
+        "canonical": "#1e3a8a",
         "tonalRamp": [
-          "#020824",
-          "#081d61",
-          "#18399b",
-          "#315bcd",
-          "#5381f4",
-          "#7eaaff",
-          "#aed0ff",
-          "#dbefff"
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#93c5fd",
+          "#dbeafe",
+          "#eef2ff"
+        ]
+      },
+      "blue-hover": {
+        "role": "primary",
+        "displayName": "Parlak Kobalt",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#93c5fd",
+          "#dbeafe",
+          "#eef2ff"
         ]
       },
       "blue-tint": {
         "role": "primary",
-        "displayName": "Mavi Tül",
-        "canonical": "#e3eafd",
-        "oklch": "oklch(93.7% 0.027 269.7)",
+        "displayName": "Kobalt Tül",
+        "canonical": "#dbeafe",
         "tonalRamp": [
-          "#0a0b0f",
-          "#23262f",
-          "#404552",
-          "#606676",
-          "#83899a",
-          "#a8aebd",
-          "#cdd1dc",
-          "#eceef5"
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#93c5fd",
+          "#dbeafe",
+          "#eef2ff"
+        ]
+      },
+      "blue-wash": {
+        "role": "primary",
+        "displayName": "Kobalt Yıkama",
+        "canonical": "#eef2ff",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#93c5fd",
+          "#dbeafe",
+          "#eef2ff"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "TİD Turkuazı",
+        "canonical": "#0d9488",
+        "tonalRamp": [
+          "#042f2e",
+          "#134e4a",
+          "#115e59",
+          "#0f766e",
+          "#0d9488",
+          "#14b8a6",
+          "#99f6e4",
+          "#ccfbf1"
+        ]
+      },
+      "teal-bright": {
+        "role": "secondary",
+        "displayName": "Kamera Turkuazı",
+        "canonical": "#14b8a6",
+        "tonalRamp": [
+          "#042f2e",
+          "#134e4a",
+          "#115e59",
+          "#0f766e",
+          "#0d9488",
+          "#14b8a6",
+          "#99f6e4",
+          "#ccfbf1"
+        ]
+      },
+      "teal-ink": {
+        "role": "secondary",
+        "displayName": "Turkuaz Mürekkep",
+        "canonical": "#115e59",
+        "tonalRamp": [
+          "#042f2e",
+          "#134e4a",
+          "#115e59",
+          "#0f766e",
+          "#0d9488",
+          "#14b8a6",
+          "#99f6e4",
+          "#ccfbf1"
+        ]
+      },
+      "teal-tint": {
+        "role": "secondary",
+        "displayName": "Turkuaz Tül",
+        "canonical": "#ccfbf1",
+        "tonalRamp": [
+          "#042f2e",
+          "#134e4a",
+          "#115e59",
+          "#0f766e",
+          "#0d9488",
+          "#14b8a6",
+          "#99f6e4",
+          "#ccfbf1"
         ]
       },
       "yellow": {
-        "role": "secondary",
-        "displayName": "Yeni Kelime Sarısı",
-        "canonical": "#ffc629",
-        "oklch": "oklch(85.5% 0.166 86.2)",
+        "role": "tertiary",
+        "displayName": "Kök Kehribarı",
+        "canonical": "#f59e0b",
         "tonalRamp": [
-          "#150800",
-          "#3e1e00",
-          "#673a00",
-          "#8f5a00",
-          "#b47f00",
-          "#d4a731",
-          "#eecd84",
-          "#ffedc5"
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fef3c7"
+        ]
+      },
+      "yellow-ink": {
+        "role": "tertiary",
+        "displayName": "Kehribar Mürekkep",
+        "canonical": "#78350f",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fef3c7"
         ]
       },
       "yellow-tint": {
-        "role": "secondary",
-        "displayName": "Sarı Tül",
-        "canonical": "#fff3cc",
-        "oklch": "oklch(96.4% 0.052 92.9)",
+        "role": "tertiary",
+        "displayName": "Kehribar Tül",
+        "canonical": "#fef3c7",
         "tonalRamp": [
-          "#0e0b04",
-          "#2c2612",
-          "#4e4527",
-          "#706643",
-          "#948966",
-          "#b7ae8f",
-          "#d8d1bb",
-          "#f2eee2"
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fef3c7"
         ]
       },
       "orange": {
         "role": "tertiary",
-        "displayName": "Öğreniliyor Turuncusu",
-        "canonical": "#ff7a2f",
-        "oklch": "oklch(72.5% 0.182 46.0)",
+        "displayName": "Ek Mercanı",
+        "canonical": "#f97316",
         "tonalRamp": [
-          "#1e0200",
-          "#510000",
-          "#841000",
-          "#b33400",
-          "#db5d00",
-          "#fb8c55",
-          "#ffbb94",
-          "#ffe3cd"
+          "#431407",
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fdba74",
+          "#ffedd5"
+        ]
+      },
+      "orange-ink": {
+        "role": "tertiary",
+        "displayName": "Mercan Mürekkep",
+        "canonical": "#9a3412",
+        "tonalRamp": [
+          "#431407",
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fdba74",
+          "#ffedd5"
         ]
       },
       "orange-tint": {
         "role": "tertiary",
-        "displayName": "Turuncu Tül",
-        "canonical": "#ffe6d6",
-        "oklch": "oklch(94.1% 0.035 54.8)",
+        "displayName": "Mercan Tül",
+        "canonical": "#ffedd5",
         "tonalRamp": [
-          "#0f0a07",
-          "#30241c",
-          "#534135",
-          "#766153",
-          "#9a8476",
-          "#bdaa9d",
-          "#dccec4",
-          "#f5ede7"
+          "#431407",
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fdba74",
+          "#ffedd5"
         ]
       },
       "green": {
-        "role": "tertiary",
-        "displayName": "Öğrenildi Yeşili",
-        "canonical": "#1a8a4c",
-        "oklch": "oklch(55.9% 0.135 153.0)",
+        "role": "feedback",
+        "displayName": "Doğrulama Yeşili",
+        "canonical": "#15803d",
         "tonalRamp": [
-          "#001003",
-          "#00320e",
-          "#005622",
-          "#007b3e",
-          "#3ca062",
-          "#73c38c",
-          "#a9e1b8",
-          "#d9f8e1"
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#4ade80",
+          "#bbf7d0",
+          "#dcfce7"
         ]
       },
       "green-tint": {
-        "role": "tertiary",
+        "role": "feedback",
         "displayName": "Yeşil Tül",
-        "canonical": "#d7f0e1",
-        "oklch": "oklch(93.3% 0.033 159.4)",
+        "canonical": "#dcfce7",
         "tonalRamp": [
-          "#070d0a",
-          "#1d2a23",
-          "#384a3f",
-          "#566c5f",
-          "#798f82",
-          "#a0b4a8",
-          "#c7d5cc",
-          "#e9f1ec"
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#4ade80",
+          "#bbf7d0",
+          "#dcfce7"
         ]
       },
       "red": {
-        "role": "tertiary",
+        "role": "feedback",
         "displayName": "Hata Kırmızısı",
-        "canonical": "#d33a2c",
-        "oklch": "oklch(57.7% 0.192 29.5)",
+        "canonical": "#b91c1c",
         "tonalRamp": [
-          "#1f0000",
-          "#550000",
-          "#8a0000",
-          "#bb1f15",
-          "#e45040",
-          "#ff8270",
-          "#ffb4a5",
-          "#ffe0d6"
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fee2e2"
         ]
       },
       "red-tint": {
-        "role": "tertiary",
+        "role": "feedback",
         "displayName": "Kırmızı Tül",
-        "canonical": "#fbe1de",
-        "oklch": "oklch(93.0% 0.029 25.6)",
+        "canonical": "#fee2e2",
         "tonalRamp": [
-          "#0f0a09",
-          "#2f2322",
-          "#52403e",
-          "#76605e",
-          "#9a8380",
-          "#bda8a6",
-          "#dccdcb",
-          "#f5eceb"
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fee2e2"
         ]
       },
       "paper-ali": {
         "role": "student",
-        "displayName": "Mercan Kâğıt",
-        "canonical": "#e5566f",
-        "oklch": "oklch(64.8% 0.178 13.1)",
+        "displayName": "Ali",
+        "canonical": "#db2777",
         "tonalRamp": [
-          "#1e0005",
-          "#510015",
-          "#85002c",
-          "#b42748",
-          "#dd536b",
-          "#fc8393",
-          "#ffb4bd",
-          "#ffdfe3"
+          "#500724",
+          "#831843",
+          "#9d174d",
+          "#be185d",
+          "#db2777",
+          "#f472b6",
+          "#fbcfe8",
+          "#fdf2f8"
         ]
       },
       "paper-ece": {
         "role": "student",
-        "displayName": "Mor Kâğıt",
-        "canonical": "#7a4de0",
-        "oklch": "oklch(55.2% 0.211 292.1)",
+        "displayName": "Ece",
+        "canonical": "#7c3aed",
         "tonalRamp": [
-          "#0d0325",
-          "#2d0664",
-          "#4d1d9e",
-          "#6e3fd1",
-          "#9068f8",
-          "#b296ff",
-          "#d3c2ff",
-          "#efe7ff"
+          "#2e1065",
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#7c3aed",
+          "#a78bfa",
+          "#ddd6fe",
+          "#f5f3ff"
         ]
       },
       "paper-mert": {
         "role": "student",
-        "displayName": "Turkuaz Kâğıt",
-        "canonical": "#0a8287",
-        "oklch": "oklch(55.2% 0.092 199.7)",
+        "displayName": "Mert",
+        "canonical": "#0e7490",
         "tonalRamp": [
-          "#000f10",
-          "#002f32",
-          "#005256",
-          "#00757a",
-          "#37999e",
-          "#70bdc1",
-          "#a7dddf",
-          "#d8f5f6"
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#22d3ee",
+          "#a5f3fc",
+          "#ecfeff"
         ]
       }
     },
     "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Yalnız giriş ekranındaki marka başlığı."
+      },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Sayfa başlıkları."
+        "purpose": "Sayfa ve ödev başlığı, büyük istatistik rakamı."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Bölüm başlıkları, öğrenci isim şeritleri, oran sayısı."
+        "purpose": "Kart ve panel başlığı, marka adı."
       },
       "reading": {
         "displayName": "Reading",
-        "purpose": "Öğrencinin okuma metni, 24px altına inmez."
-      },
-      "body-lg": {
-        "displayName": "Body Large",
-        "purpose": "Öğretmen tarafında özgün metin, 75ch."
+        "purpose": "Öğrencinin okuduğu metin, kök 600 ve ek 400 ağırlıkta çip olarak."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Arayüz metni. Buton ve etiketlerde 700."
+        "purpose": "Arayüz metni ve açıklama. Büyük yazı modunda kök boyut %118,75."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Sayaçlar ve ölçüler, tabular rakam."
-      },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "Alt bilgi ve kaynak notu."
+        "purpose": "Kart içindeki veri ve alan etiketi, büyük harf. Süs başlık olarak kullanılmaz."
       }
     },
     "shadows": [
       {
         "name": "shadow-flat",
-        "value": "0 1px 1px rgb(27 35 51 / 0.1), 0 2px 6px rgb(27 35 51 / 0.08)",
-        "purpose": "Masaya yatmış kâğıt. Birincil buton."
+        "value": "0 1px 3px rgb(15 23 42 / 0.05)",
+        "purpose": "Kart dinlenme hâli."
       },
       {
         "name": "shadow-lift",
-        "value": "0 4px 8px rgb(27 35 51 / 0.12), 0 14px 28px rgb(27 35 51 / 0.14)",
-        "purpose": "Kalkan kâğıt. Kelime kartı, doğru cevap, seçili kart."
+        "value": "0 10px 25px -5px rgb(15 23 42 / 0.12)",
+        "purpose": "Kelime kartı ve sabit gönder çubuğu gibi açılan katmanlar."
       },
       {
-        "name": "paper-sheet",
-        "value": "drop-shadow(0 1px 1px rgb(27 35 51 / 0.1)) drop-shadow(0 3px 6px rgb(27 35 51 / 0.07))",
-        "purpose": "Kesik kenarlı yaprak, filter ile."
+        "name": "shadow-tabbar",
+        "value": "0 -4px 16px rgb(15 23 42 / 0.06)",
+        "purpose": "Öğrenci alt sekme çubuğu."
       },
       {
-        "name": "cut-lift",
-        "value": "drop-shadow(0 4px 6px rgb(27 35 51 / 0.14)) drop-shadow(0 12px 18px rgb(27 35 51 / 0.12))",
-        "purpose": "Kalkan kesik parça, doğru cevap kutusu."
+        "name": "ring-selected",
+        "value": "0 0 0 3px #f59e0b",
+        "purpose": "Seçili ya da üzerine gelinen kelime çipi."
       },
       {
-        "name": "strip-lift",
-        "value": "drop-shadow(0 3px 2px rgb(27 35 51 / 0.18)) drop-shadow(0 8px 10px rgb(27 35 51 / 0.12))",
-        "purpose": "Dokunulan kâğıt şerit."
+        "name": "ring-focus-input",
+        "value": "0 0 0 3px #dbeafe",
+        "purpose": "Odaktaki girdi."
       }
     ],
     "motion": [
       {
         "name": "dur",
-        "value": "0.4s",
-        "purpose": "Tek hareket süresi. Reduced-motion'da 0s."
-      },
-      {
-        "name": "ease-pop",
-        "value": "cubic-bezier(0.34, 1.25, 0.64, 1)",
-        "purpose": "Bilinçli hafif taşma, kâğıdın yapışırken esnemesi. Dönüşümlerde."
+        "value": "0.25s",
+        "purpose": "Standart süre. Azaltılmış harekette 0s."
       },
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Gölge ve filtre geçişleri, taşmasız."
+        "purpose": "Kelime kartı yükselişi, çip halkası."
       },
       {
-        "name": "settle",
-        "value": "0.9s ease-pop",
-        "purpose": "Sonuç ekranında öğrenilen kelimelerin yerine oturması. Tek kutlama anı olduğu için uzun."
+        "name": "state-fast",
+        "value": "0.15s",
+        "purpose": "Buton, kutu ve girdi renk geçişi."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.98)",
+        "purpose": "Buton basma. Çipte scale(0.97)."
       }
     ],
     "breakpoints": [
       {
-        "name": "teacher-compact",
+        "name": "sheet-center",
+        "value": "600px"
+      },
+      {
+        "name": "compact-nav",
         "value": "720px"
       },
       {
-        "name": "single-column",
+        "name": "stack-columns",
         "value": "1000px"
-      },
-      {
-        "name": "teacher-max",
-        "value": "1280px"
-      },
-      {
-        "name": "student-max",
-        "value": "720px"
-      }
-    ],
-    "clipPaths": [
-      {
-        "name": "paper-sheet",
-        "value": "polygon(0 3px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 2px))"
-      },
-      {
-        "name": "paper-cut",
-        "value": "polygon(0 3px, 100% 0, calc(100% - 2px) 100%, 2px calc(100% - 3px))",
-        "purpose": "Öğenin kendisine değil, iki katmana uygulanır: ::before (inset 0, var(--cut-line, var(--line))) ve ::after (inset 3px, var(--cut-fill, var(--sheet))). Eşit 3px kesik kenar, kırpılmayan odak halkası."
-      },
-      {
-        "name": "paper-strip",
-        "value": "polygon(0 14%, 97% 0, 100% 84%, 3% 100%)"
       }
     ]
   },
   "components": [
     {
-      "name": "Birincil Buton",
+      "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ekrandaki tek ana eylem. Elişi mavisi, yapışık gölge, basınca çöker.",
-      "html": "<button class=\"ds-btn-primary\">Ödev olarak gönder</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:var(--touch,48px);padding:0 24px;border:2px solid transparent;border-radius:var(--radius,4px);background:var(--blue,#2457e6);color:#fff;font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-weight:700;font-size:1rem;box-shadow:var(--shadow-flat,0 1px 1px rgb(27 35 51/.1),0 2px 6px rgb(27 35 51/.08));cursor:pointer;transition:background-color .15s,transform var(--dur,.4s) var(--ease-pop,cubic-bezier(.34,1.25,.64,1))}.ds-btn-primary:hover{background:var(--blue-deep,#1a3fb0)}.ds-btn-primary:focus-visible{outline:3px solid var(--blue,#2457e6);outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px) scale(.99)}"
+      "description": "Ana eylem. Kobalt, 48px, 12px köşe.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Sorulara geç</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1.5px solid transparent;border-radius:12px;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.ds-btn-primary{background:#1e40af;color:#fff}.ds-btn-primary:hover{background:#2563eb}"
     },
     {
-      "name": "İkincil Buton",
+      "name": "TİD Button",
+      "kind": "button",
+      "refersTo": "button-tid",
+      "description": "Yalnız işaret dili eylemleri. Turkuaz.",
+      "html": "<button class=\"ds-btn-tid\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16.5 7.5-4 4\"/><path d=\"M14.5 13.5h.01\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"m22 8-6 4 6 4V8Z\"/></svg>İşaretle cevapla</button>",
+      "css": ".ds-btn-tid{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:#0d9488;color:#fff;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .15s,transform .1s}.ds-btn-tid:hover{background:#115e59}.ds-btn-tid:active{transform:scale(.98)}.ds-btn-tid:focus-visible{outline:3px solid #2563eb;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Beyaz kâğıt zemin, koyu çizgi kenar.",
+      "description": "Kobaltın sessiz hâli.",
       "html": "<button class=\"ds-btn-secondary\">Geri dön</button>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:2px solid var(--line-strong,#9aa6b8);border-radius:var(--radius,4px);background:var(--sheet,#fff);color:var(--ink,#1b2333);font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-weight:700;font-size:1rem;cursor:pointer;transition:border-color .15s,transform var(--dur,.4s) var(--ease-pop,cubic-bezier(.34,1.25,.64,1))}.ds-btn-secondary:hover{border-color:var(--ink,#1b2333)}.ds-btn-secondary:focus-visible{outline:3px solid var(--blue,#2457e6);outline-offset:2px}.ds-btn-secondary:active{transform:translateY(1px) scale(.99)}"
+      "css": ".ds-btn-secondary{min-height:48px;padding:0 24px;border:0;border-radius:12px;background:#eef2ff;color:#1e3a8a;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .15s}.ds-btn-secondary:hover{background:#dbeafe}.ds-btn-secondary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}"
     },
     {
-      "name": "Sessiz Buton",
-      "kind": "button",
-      "refersTo": "button-quiet",
-      "description": "Saydam, koyu mavi yazılı yardımcı eylem.",
-      "html": "<button class=\"ds-btn-quiet\">Öğrenciyi gör</button>",
-      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border:2px solid transparent;border-radius:var(--radius,4px);background:transparent;color:var(--blue-deep,#1a3fb0);font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-weight:700;font-size:1rem;cursor:pointer;transition:background-color .15s}.ds-btn-quiet:hover{background:var(--blue-tint,#e3eafd)}.ds-btn-quiet:focus-visible{outline:3px solid var(--blue,#2457e6);outline-offset:2px}"
-    },
-    {
-      "name": "Metin Alanı",
-      "kind": "input",
-      "refersTo": "input-field",
-      "description": "Beyaz kâğıt zemin, 2px çizgi kenar, odakta mavi kenar.",
-      "html": "<label class=\"ds-field\"><span>Metnin başlığı</span><input class=\"ds-input\" placeholder=\"Örnek: Kış geldi\"></label>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);color:var(--ink,#1b2333)}.ds-field span{font-weight:700}.ds-input{font:inherit;width:100%;border:2px solid var(--line,#cbd3de);border-radius:var(--radius,4px);background:var(--sheet,#fff);padding:12px;color:var(--ink,#1b2333);transition:border-color .15s}.ds-input:hover{border-color:var(--line-strong,#9aa6b8)}.ds-input:focus{border-color:var(--blue,#2457e6);outline:none}"
-    },
-    {
-      "name": "Öğretmen Kabuğu",
-      "kind": "nav",
-      "refersTo": "teacher-shell-bar",
-      "description": "Mavi kabuk şeridi. Aktif sayfa ters çevrilmiş beyaz kâğıt parçası.",
-      "html": "<nav class=\"ds-shell\"><strong class=\"ds-shell-brand\">Köprü</strong><a href=\"#\" aria-current=\"page\">Öğrenciler</a><a href=\"#\">Yeni metin</a></nav>",
-      "css": ".ds-shell{display:flex;align-items:center;gap:4px;min-height:64px;padding:0 24px;background:var(--blue,#2457e6);color:#fff;font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif)}.ds-shell-brand{font-weight:800;font-size:1.5rem;margin-right:28px;letter-spacing:-.01em}.ds-shell a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius,4px);color:#fff;font-weight:700;text-decoration:none}.ds-shell a:hover{background:var(--blue-deep,#1a3fb0)}.ds-shell a[aria-current=page]{background:#fff;color:var(--blue-deep,#1a3fb0)}.ds-shell a:focus-visible{outline:3px solid var(--yellow,#ffc629);outline-offset:2px}"
-    },
-    {
-      "name": "Kâğıt Şerit",
+      "name": "Kök-Ek Kelime Çipi",
       "kind": "custom",
-      "refersTo": "paper-strip-new",
-      "description": "İmza öğe. Metne yapıştırılmış kesik şerit, durum şekille kodlanır, dokununca kalkar.",
-      "html": "<p class=\"ds-read\">Kışın <button class=\"ds-strip\" style=\"--tilt:-0.75deg\"><span class=\"ds-strip-bg\"><span class=\"ds-strip-paper\"></span></span><span class=\"ds-strip-label\">kardan</span></button> adam yaptık. <span class=\"ds-strip ds-learning\" style=\"--tilt:1.5deg\"><span class=\"ds-strip-bg\"><span class=\"ds-strip-paper\"></span></span><span class=\"ds-strip-label\">eldiven</span></span> ve <span class=\"ds-strip ds-learned\" style=\"--tilt:0.75deg\"><span class=\"ds-strip-bg\"><span class=\"ds-strip-paper\"></span></span><span class=\"ds-strip-label\">atkı</span></span></p>",
-      "css": ".ds-read{font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:1.75rem;line-height:1.5;color:var(--ink,#1b2333);background:var(--ground,#f1f4f7);padding:16px}.ds-strip{--strip:var(--yellow,#ffc629);position:relative;display:inline-block;padding:.02em .22em;margin:0 .04em;color:var(--ink,#1b2333);isolation:isolate;border:0;background:none;font:inherit;line-height:inherit;cursor:pointer}.ds-strip-bg{position:absolute;inset:0 -.04em -.02em;z-index:-1;transform:rotate(var(--tilt,0deg));transition:transform var(--dur,.4s) var(--ease-pop,cubic-bezier(.34,1.25,.64,1)),filter var(--dur,.4s) var(--ease-out,cubic-bezier(.16,1,.3,1))}.ds-strip-paper{position:absolute;inset:0;background:var(--strip);clip-path:polygon(0 14%,97% 0,100% 84%,3% 100%)}.ds-strip-label{position:relative}.ds-learning{--strip:linear-gradient(100deg,var(--orange,#ff7a2f) 0 50%,var(--orange-tint,#ffe6d6) 50% 100%);cursor:default}.ds-learned{--strip:var(--green,#1a8a4c);color:#fff;cursor:default}button.ds-strip:hover .ds-strip-bg,button.ds-strip:focus-visible .ds-strip-bg{transform:rotate(0deg) translateY(-.06em) scale(1.04);filter:drop-shadow(0 3px 2px rgb(27 35 51/.18)) drop-shadow(0 8px 10px rgb(27 35 51/.12))}button.ds-strip:focus-visible{outline:3px solid var(--blue,#2457e6);outline-offset:2px}button.ds-strip:active .ds-strip-bg{transform:rotate(0deg) scale(.98);filter:none}"
+      "refersTo": "word-chip-new",
+      "description": "İmza öğe. Kök kalın, ek ayrı parça, durum şekille kodlu.",
+      "html": "<p class=\"ds-read\"><span class=\"ds-chip ds-plain\"><b>Ali</b></span> <button class=\"ds-chip ds-new\"><b>kütüphane</b><span class=\"ds-suf\">ye</span></button> <span class=\"ds-chip ds-learning\"><b>git</b><span class=\"ds-suf\">ti</span></span> <span class=\"ds-chip ds-learned\"><b>kitap</b><span class=\"ds-suf\">lar</span></span></p>",
+      "css": ".ds-read{font-family:Lexend,Inter,system-ui,sans-serif;font-size:1.5rem;line-height:1.35;display:flex;flex-wrap:wrap;gap:12px .3em}.ds-chip{display:inline-flex;gap:2px;padding:.08em .32em;border-radius:8px;border:1.5px solid transparent;font:inherit;line-height:1.35}.ds-chip b{font-weight:600}.ds-suf{font-weight:400;opacity:.85}.ds-suf::before{content:'\\00B7';margin:0 .06em;opacity:.5}.ds-new{background:#fef3c7;border-color:#fef3c7;border-bottom:2px solid #f59e0b;color:#78350f;cursor:pointer;transition:box-shadow .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}.ds-new .ds-suf{color:#9a3412}.ds-new:hover,.ds-new:focus-visible{box-shadow:0 0 0 3px #f59e0b;outline:none}.ds-new:active{transform:scale(.97)}.ds-learning{background:linear-gradient(90deg,#ffedd5 0 50%,#fff 50% 100%);border-color:#f97316;color:#9a3412}.ds-learned{background:#dcfce7;border-color:#dcfce7;color:#15803d}.ds-plain{background:#eef2ff;border-color:#eef2ff;color:#0f172a}.ds-plain b{color:#1e3a8a;font-weight:500}"
+    },
+    {
+      "name": "Pill",
+      "kind": "chip",
+      "refersTo": "pill-amber",
+      "description": "Rozet ve sayım hapları. Bilinen ve yeni çifti.",
+      "html": "<span class=\"ds-pill ds-teal\">%92 biliyorsun</span> <span class=\"ds-pill ds-amber\">4 yeni kelime</span> <span class=\"ds-pill ds-green\">Bitirdi</span> <span class=\"ds-pill ds-neutral\">3 soru</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 12px;border-radius:9999px;font-family:Inter,system-ui,sans-serif;font-size:.875rem;font-weight:600;line-height:1.6;font-variant-numeric:tabular-nums}.ds-teal{background:#ccfbf1;color:#115e59}.ds-amber{background:#fef3c7;color:#78350f}.ds-green{background:#dcfce7;color:#15803d}.ds-neutral{background:#f1f5f9;color:#475569}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Beyaz yüzey, 1px kenarlık, 16px köşe, düz gölge.",
+      "html": "<article class=\"ds-card\"><h3>Kütüphane gezisi</h3><p>Ödev metni ve sorular.</p></article>",
+      "css": ".ds-card{background:#fff;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 1px 3px rgb(15 23 42 / .05);padding:16px 24px;font-family:Inter,system-ui,sans-serif;color:#0f172a}.ds-card h3{margin:0 0 4px;font-family:Lexend,Inter,sans-serif;font-weight:600;font-size:1.25rem}.ds-card p{margin:0;color:#475569}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "1.5px kenarlık, odakta kobalt ve tül halka.",
+      "html": "<label class=\"ds-field\"><span>Ödev başlığı</span><input class=\"ds-input\" placeholder=\"Kütüphane gezisi\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font-family:Inter,system-ui,sans-serif}.ds-field span{font-weight:600;font-size:.875rem}.ds-input{border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;padding:12px 16px;font:inherit;transition:border-color .15s,box-shadow .15s}.ds-input:hover{border-color:#94a3b8}.ds-input:focus{border-color:#1e40af;box-shadow:0 0 0 3px #dbeafe;outline:none}"
+    },
+    {
+      "name": "Teacher Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Hap biçimli gezinme, etkin sayfa kobalt tül.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Sınıf</a><a href=\"#\">Metin yükle</a></nav>",
+      "css": ".ds-nav{display:flex;gap:8px;font-family:Inter,system-ui,sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:9999px;color:#475569;font-weight:600;text-decoration:none;transition:background-color .15s,color .15s}.ds-nav a:hover{background:#f1f5f9;color:#0f172a}.ds-nav a[aria-current=page]{background:#dbeafe;color:#1e3a8a}.ds-nav a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}"
     },
     {
       "name": "Durum İşareti",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Kelime durumunun şekil kodu.",
+      "html": "<span class=\"ds-row\"><i class=\"ds-mark ds-unknown\"></i>Bilinmiyor</span> <span class=\"ds-row\"><i class=\"ds-mark ds-learning\"></i>Öğreniliyor</span> <span class=\"ds-row\"><i class=\"ds-mark ds-learned\"></i>Öğrenildi</span>",
+      "css": ".ds-row{display:inline-flex;align-items:center;gap:8px;font-family:Inter,system-ui,sans-serif;margin-right:16px}.ds-mark{display:inline-block;width:14px;height:14px;border-radius:4px;box-sizing:border-box}.ds-unknown{border:2px dashed #475569}.ds-learning{border:2px solid #f97316;background:linear-gradient(90deg,#f97316 0 50%,transparent 50% 100%)}.ds-learned{border:2px solid #15803d;background:#15803d}"
+    },
+    {
+      "name": "Avatar",
+      "kind": "custom",
+      "refersTo": "avatar",
+      "description": "Baş harf dairesi, öğrenci renginde. Fotoğraf yok.",
+      "html": "<span class=\"ds-av\" style=\"background:#db2777\">A</span> <span class=\"ds-av\" style=\"background:#7c3aed\">E</span> <span class=\"ds-av\" style=\"background:#0e7490\">M</span>",
+      "css": ".ds-av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:9999px;color:#fff;font-family:Lexend,Inter,sans-serif;font-weight:700;font-size:18px}"
+    },
+    {
+      "name": "Öğrenci Sekme Çubuğu",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Altta sabit üç sekme. Odaklı görev ekranlarında gizli.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg>Okuma</a><a href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg>Sözlüğüm</a><a href=\"#\" class=\"ds-tid\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 11V6a2 2 0 0 0-4 0v5\"/><path d=\"M14 10V4a2 2 0 0 0-4 0v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-4 0v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></svg>TİD Pratik</a></nav>",
+      "css": ".ds-tabs{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;padding:8px 12px;background:#fff;border-top:1px solid #cbd5e1;border-radius:16px 16px 0 0;box-shadow:0 -4px 16px rgb(15 23 42 / .06);font-family:Inter,system-ui,sans-serif}.ds-tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:12px;color:#475569;font-size:.875rem;font-weight:600;text-decoration:none}.ds-tabs a:hover{background:#f1f5f9}.ds-tabs a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.ds-tabs a[aria-current=page]{background:#eef2ff;color:#1e40af}.ds-tabs a.ds-tid:hover{background:#ccfbf1;color:#115e59}"
+    },
+    {
+      "name": "Filtre Hapları",
       "kind": "chip",
-      "refersTo": "paper-strip-learning",
-      "description": "Kelime durumu şekille: kesik çizgili boş, yarım dolu, tam dolu. Her zaman yazılı etiketle.",
-      "html": "<ul class=\"ds-legend\"><li><span class=\"ds-mark ds-unknown\"></span>Bilinmiyor</li><li><span class=\"ds-mark ds-half\"></span>Öğreniliyor</li><li><span class=\"ds-mark ds-full\"></span>Öğrenildi</li></ul>",
-      "css": ".ds-legend{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:.875rem;color:var(--ink,#1b2333)}.ds-legend li{display:flex;align-items:center;gap:8px}.ds-mark{display:inline-block;width:14px;height:14px;border-radius:2px;box-sizing:border-box}.ds-unknown{border:2px dashed var(--ink-soft,#46516a)}.ds-half{border:2px solid var(--orange,#ff7a2f);background:linear-gradient(135deg,var(--orange,#ff7a2f) 0 50%,transparent 50% 100%)}.ds-full{border:2px solid var(--green,#1a8a4c);background:var(--green,#1a8a4c)}"
+      "refersTo": "filter-pill",
+      "description": "Sayılı filtre hapları, seçili olan kobalt dolgu.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-filter\" aria-pressed=\"true\">Hepsi <span>24</span></button><button class=\"ds-filter\" aria-pressed=\"false\">Öğreniliyor <span>6</span></button><button class=\"ds-filter\" aria-pressed=\"false\">Öğrenildi <span>11</span></button></div>",
+      "css": ".ds-filters{display:flex;gap:8px;font-family:Inter,system-ui,sans-serif}.ds-filter{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:9999px;background:#fff;color:#475569;font:inherit;font-weight:600;cursor:pointer}.ds-filter span{min-width:22px;padding:0 6px;border-radius:9999px;background:#f1f5f9;font-size:.75rem;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}.ds-filter:hover{border-color:#94a3b8}.ds-filter:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.ds-filter[aria-pressed=true]{background:#1e40af;border-color:#1e40af;color:#fff}.ds-filter[aria-pressed=true] span{background:rgb(255 255 255 / .2)}"
     },
     {
-      "name": "Kesik Yaprak",
-      "kind": "card",
-      "refersTo": "answer-option",
-      "description": "Makasla kesilmiş beyaz yaprak, kırpılan kenarı kesmeyen filter gölgesiyle.",
-      "html": "<div class=\"ds-sheet\"><h3>Ece</h3><p>Yeni kelime oranı %8</p></div>",
-      "css": ".ds-sheet{position:relative;isolation:isolate;padding:24px;font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);color:var(--ink,#1b2333);filter:drop-shadow(0 1px 1px rgb(27 35 51/.1)) drop-shadow(0 3px 6px rgb(27 35 51/.07))}.ds-sheet::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--sheet,#fff);clip-path:polygon(0 3px,100% 0,calc(100% - 3px) 100%,2px calc(100% - 2px))}.ds-sheet h3{margin:0 0 8px;font-weight:800;font-size:2rem;line-height:1.15}.ds-sheet p{margin:0;color:var(--ink-soft,#46516a);font-size:.875rem;font-variant-numeric:tabular-nums}"
+      "name": "İşaret Kaydedici",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Turkuaz çerçeveli ortak kamera penceresi.",
+      "html": "<div class=\"ds-rec\"><span class=\"ds-live\"><i></i>Kamera açık</span><div class=\"ds-strip\">İşaretini yap<div class=\"ds-prog\"><span></span></div></div></div>",
+      "css": ".ds-rec{position:relative;aspect-ratio:4/3;max-width:360px;background:#0f172a;border:2px solid #14b8a6;border-radius:16px;overflow:hidden;font-family:Inter,system-ui,sans-serif}.ds-live{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:8px;padding:2px 12px;border-radius:9999px;background:#ccfbf1;color:#115e59;font-size:.875rem;font-weight:600}.ds-live i{width:8px;height:8px;border-radius:50%;background:#14b8a6;animation:ds-pulse 1.4s ease-in-out infinite}@keyframes ds-pulse{50%{opacity:.3}}.ds-strip{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:12px;background:rgb(15 23 42 / .85);color:#fff;font-size:.875rem;font-weight:600}.ds-prog{height:6px;margin-top:8px;border-radius:9999px;background:rgb(255 255 255 / .2);overflow:hidden}.ds-prog span{display:block;width:60%;height:100%;background:#14b8a6}@media (prefers-reduced-motion:reduce){.ds-live i{animation:none}}"
     },
     {
-      "name": "Öğrenci Karosu",
-      "kind": "card",
-      "refersTo": "answer-option",
-      "description": "İki katmanlı kesik parça. Kenar ve dolgu --cut-line ve --cut-fill ile, odak halkası kırpılmaz.",
-      "html": "<a href=\"#\" class=\"ds-cut ds-tile\" style=\"--paper:#7a4de0\"><span class=\"ds-tile-initial\">E</span>Ece</a>",
-      "css": ".ds-cut{position:relative;isolation:isolate;border:0;background:transparent}.ds-cut::before,.ds-cut::after{content:'';position:absolute;clip-path:polygon(0 3px,100% 0,calc(100% - 2px) 100%,2px calc(100% - 3px));transition:background-color .15s}.ds-cut::before{inset:0;z-index:-2;background:var(--cut-line,var(--line,#cbd3de))}.ds-cut::after{inset:3px;z-index:-1;background:var(--cut-fill,var(--sheet,#fff))}.ds-tile{--cut-line:var(--sheet,#fff);display:inline-flex;flex-direction:column;align-items:center;gap:8px;padding:16px 24px;color:var(--ink,#1b2333);font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:1.25rem;font-weight:800;text-decoration:none;transition:transform var(--dur,.4s) var(--ease-pop,cubic-bezier(.34,1.25,.64,1))}.ds-tile:hover{--cut-line:var(--paper);transform:rotate(-1deg) translateY(-2px)}.ds-tile:focus-visible{outline:3px solid var(--blue,#2457e6);outline-offset:2px}.ds-tile-initial{display:grid;place-items:center;width:64px;height:64px;background:var(--paper);color:#fff;clip-path:polygon(4% 6%,96% 0,100% 94%,0 100%)}"
+      "name": "Erişilebilirlik Menüsü",
+      "kind": "custom",
+      "refersTo": "a11y-trigger",
+      "description": "Büyük yazı ve yüksek kontrast seçenekleri.",
+      "html": "<div class=\"ds-a11y\"><button class=\"ds-a11y-btn\" aria-expanded=\"true\" aria-label=\"Erişilebilirlik ayarları\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"16\" cy=\"4\" r=\"1\"/><path d=\"m18 19 1-7-6 1\"/><path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/><path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/><path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/></svg></button><div class=\"ds-a11y-menu\"><label>Büyük yazı<input type=\"checkbox\" checked></label><label>Yüksek kontrast<input type=\"checkbox\"></label></div></div>",
+      "css": ".ds-a11y{font-family:Inter,system-ui,sans-serif}.ds-a11y-btn{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:12px;background:#eef2ff;color:#1e40af;cursor:pointer}.ds-a11y-btn[aria-expanded=true]{background:#dbeafe}.ds-a11y-btn:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.ds-a11y-menu{width:240px;margin-top:8px;padding:8px;background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;box-shadow:0 10px 25px -5px rgb(15 23 42 / .12)}.ds-a11y-menu label{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;font-weight:600;cursor:pointer}.ds-a11y-menu label:hover{background:#f1f5f9}.ds-a11y-menu input{width:20px;height:20px;margin-left:auto;accent-color:#1e40af}"
     },
     {
-      "name": "Cevap Seçeneği",
+      "name": "Pratik Geri Bildirimi",
       "kind": "card",
-      "refersTo": "answer-option",
-      "description": "İki katmanlı kesik kutu. Üzerine gelince mürekkep kenar, doğruda yeşil kenar ve tül, kalkar.",
-      "html": "<div style=\"display:flex;gap:12px\"><button class=\"ds-cut ds-option\">kar</button><button class=\"ds-cut ds-option\" data-state=\"correct\">atkı</button><button class=\"ds-cut ds-option\" data-state=\"wrong\">top</button></div>",
-      "css": ".ds-cut{position:relative;isolation:isolate;border:0;background:transparent}.ds-cut::before,.ds-cut::after{content:'';position:absolute;clip-path:polygon(0 3px,100% 0,calc(100% - 2px) 100%,2px calc(100% - 3px));transition:background-color .15s}.ds-cut::before{inset:0;z-index:-2;background:var(--cut-line,var(--line,#cbd3de))}.ds-cut::after{inset:3px;z-index:-1;background:var(--cut-fill,var(--sheet,#fff))}.ds-option{min-width:120px;padding:16px 12px;color:var(--ink,#1b2333);font-family:var(--font,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:1.5rem;font-weight:800;cursor:pointer;transition:transform var(--dur,.4s) var(--ease-pop,cubic-bezier(.34,1.25,.64,1))}.ds-option:hover{--cut-line:var(--ink,#1b2333)}.ds-option:active{transform:scale(.97)}.ds-option:focus-visible{outline:3px solid var(--blue,#2457e6);outline-offset:2px}.ds-option[data-state=correct]{--cut-line:var(--green,#1a8a4c);--cut-fill:var(--green-tint,#d7f0e1);transform:rotate(-1deg) translateY(-2px);filter:drop-shadow(0 4px 6px rgb(27 35 51/.14)) drop-shadow(0 12px 18px rgb(27 35 51/.12))}.ds-option[data-state=wrong]{--cut-line:var(--red,#d33a2c);--cut-fill:var(--red-tint,#fbe1de)}"
+      "refersTo": "",
+      "description": "Doğru yeşil, tekrar dene mercan. Kırmızı yok.",
+      "html": "<div class=\"ds-fb ds-good\"><strong>Doğru!</strong><p>Bu işareti tanıdık.</p></div><div class=\"ds-fb ds-retry\"><strong>Tekrar dene</strong><p>Elini kılavuzun içinde tut.</p></div>",
+      "css": ".ds-fb{margin-bottom:12px;padding:16px 24px;border:1px solid;border-radius:16px;font-family:Inter,system-ui,sans-serif}.ds-fb strong{display:block;font-family:Lexend,Inter,sans-serif;font-size:1.25rem}.ds-fb p{margin:0;color:#475569}.ds-good{border-color:#15803d;background:#dcfce7}.ds-good strong{color:#15803d}.ds-retry{border-color:#f97316;background:#ffedd5}.ds-retry strong{color:#9a3412}"
+    },
+    {
+      "name": "Boş Pictogram Yuvası",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Resim yokken dürüst boş durum.",
+      "html": "<span class=\"ds-pict ds-empty\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"/><path d=\"M10.41 10.41a2 2 0 1 1-2.83-2.83\"/><line x1=\"13.5\" x2=\"6\" y1=\"13.5\" y2=\"21\"/><line x1=\"18\" x2=\"21\" y1=\"12\" y2=\"15\"/><path d=\"M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59\"/><path d=\"M21 15V5a2 2 0 0 0-2-2H9\"/></svg></span>",
+      "css": ".ds-pict{display:inline-grid;place-items:center;width:80px;height:80px;border-radius:12px}.ds-empty{background:#f1f5f9;border:1.5px dashed #cbd5e1;color:#94a3b8}.ds-empty svg{width:40%;height:40%}"
     }
   ],
   "narrative": {
-    "northStar": "Okul Masasındaki Elişi Kâğıdı",
-    "overview": "Köprü, açık soğuk bir karton zemine yapıştırılmış elişi kâğıtlarından kurulur. Metin beyaz kâğıt yapraklarda durur, yeni kelimeler bu yaprağa makasla kesilip yapıştırılmış sarı şeritlerdir. Çocuk bir şeride dokunduğunda kâğıt hafifçe kalkar, kelime öğrenildikçe şeridin rengi ve şekli değişir ve sonunda yeşil olarak yerine oturur. Bütün görsel dil bu tek fikirden çıkar. Kesik kenarlar, en çok 1.5° eğim, yumuşak kâğıt gölgesi ve elişi paketinin doygun renkleri.\n\nÖğrenci tarafı tek sütunlu, büyük yazılı ve büyük dokunma alanlıdır. Kabuk şeridinin rengi o öğrencinin kendi kâğıdıdır. Öğretmen tarafı daha sıkı bir ızgara disipliniyle çalışır, mavi kabuk şeridi altında sayılar tabular hizalanır ve aynı metnin öğrenci başına uyarlanmış hâlleri yan yana sütunlarda karşılaştırılır. İki taraf aynı malzemeyi paylaşır, yoğunlukları farklıdır.\n\nDünya, eğitim uygulamalarının beyaz zemin, yuvarlak kart, maskot ve rozet düzenini bilerek reddeder. Ciddiyet ile çocuksuluk arasındaki denge malzemeden gelir. Kâğıt oyunbazdır ama süs değildir, her şerit bir kelimenin durumunu taşır.",
+    "northStar": "Kök ve Ek Köprüsü",
+    "overview": "Köprü, yazılı Türkçeyi yeni öğrenen ve TİD'i birinci dil olarak kullanan çocuklar ile onların öğretmenleri için sakin, kurumsal ve sıcak bir çalışma yüzeyidir. Zemin parlamayan açık kayrak, içerik beyaz kartlarda durur ve ayrım gölgeyle değil ince kenarlıkla kurulur. Ekranda en çok konuşan şey kelimenin kendisidir. Her kelime kökü kalın, eki ayrı bir parça olarak gösterilen bir çiptir ve yeni kelime kehribar renkle öne çıkar.\n\nRenkler süs değil, görevdir. Kobalt eylemi ve gezinmeyi, turkuaz işaret dilini, kehribar kökü ve yeni kelimeyi, mercan eki ve öğrenilmekte olanı, yeşil öğrenileni taşır. Bir rengi gördüğünde çocuk ve öğretmen ne olduğunu bilir. Bu yüzden roller karışmaz ve hiçbir renk yalnız başına anlam taşımaz: kelime durumu şekille de kodlanır.\n\nDünya, kullanıcının Stitch tasarımından (\"Bimodal Educational Literacy\") seçilerek alındı ve çocuklara göre sadeleştirildi. Ekranda teknik terim, hız düğmesi, uydurma iddia ve fotoğraflı avatar yoktur. Kategorinin maskotlu, oyuncaklı ve kalabalık rozetli düzeni reddedilir.",
     "keyCharacteristics": [
-      "Açık soğuk karton zemin üstünde kesik kenarlı beyaz kâğıt yapraklar",
-      "İmza öğe: yeni kelimeye yapıştırılmış, dokununca kalkan sarı kâğıt şerit",
-      "Kelime durumu renkle birlikte şekille kodlanır (kesik çizgi, yarım dolu, tam dolu)",
-      "Tek yazı ailesi, başlıkta kalın ağırlık",
-      "Köşeler en çok 4px, eğim en çok 1.5°",
-      "Tek hareket dili: 0.4s, hafif taşma, reduced-motion'da kapalı",
-      "Her öğrencinin kendi kâğıt rengi var"
+      "Kayrak zemin, beyaz kart, 1px kenarlık, 16px köşe.",
+      "Kök-ek kelime çipi imza öğedir.",
+      "Renk rolleri katıdır, her renk tek bir anlam taşır.",
+      "Kelime durumu renkle birlikte şekille kodlanır (kesik çizgi, yarım dolu, dolu).",
+      "Lexend okuma ve başlık, Inter arayüz.",
+      "Rozet, filtre ve gezinme hap biçiminde.",
+      "Ses yok. Her işaret eyleminin dokunmatik karşılığı var.",
+      "Her iki üst çubukta erişilebilirlik menüsü: büyük yazı ve yüksek kontrast.",
+      "Ekran yalnız doğru olanı söyler. Çocuğa güven yüzdesi gösterilmez, video yokken \"İzle\" yazılmaz."
     ],
     "rules": [
       {
-        "name": "The Şerit Rengi Rule",
-        "body": "Sarı, turuncu ve yeşil kelime durumuna ayrılmıştır. Süs, vurgu ya da kategori rengi olarak kullanılmaz. Sarı bir şey görüldüğünde anlamı \"bu kelime yeni\" olmalıdır.",
+        "name": "The Tek Anlam Rule",
+        "body": "Her vurgu rengi tek bir şey söyler. Kobalt eylem, turkuaz işaret dili, kehribar kök ve yeni, mercan ek ve öğreniliyor, yeşil öğrenildi, kırmızı hata. Bir rengi başka bir amaç için ödünç almak yasaktır.",
         "section": "colors"
       },
       {
-        "name": "The Öğrenci Kâğıdı Rule",
-        "body": "Öğrenci rengi kimliktir. Bir öğrenciye ait her şerit ve kabuk o öğrencinin kâğıt renginden gelir, başka bir anlam taşımaz.",
+        "name": "The Turkuaz Kapı Rule",
+        "body": "Turkuaz bir işaret dili kapısıdır. Bir eleman kamerayı, videoyu ya da işaret etmeyi göstermiyorsa turkuaz olamaz. Tek istisna kehribar \"yeni\" ile çift duran \"bilinen\" payıdır (hap ve oran çubuğu). İlerleme, istatistik, bilgi notu ve yükleniyor göstergesi turkuaz değildir.",
         "section": "colors"
       },
       {
-        "name": "The Tabular Sayı Rule",
-        "body": "Öğretmenin gördüğü her oran, sayaç ve yüzde tabular rakamla yazılır ve Türkçe biçimde gösterilir (%9,5). Sütunlar arasında sayılar hizalı karşılaştırılabilmelidir.",
+        "name": "The Renk Yetmez Rule",
+        "body": "Kelime durumu asla yalnız renkle anlatılmaz. Bilinmiyor kesik çizgili, öğreniliyor yarım dolu, öğrenildi tam dolu işaretle gösterilir.",
+        "section": "colors"
+      },
+      {
+        "name": "The Kök Kalın Rule",
+        "body": "Okuma metninde kök 600, ek 400 ağırlık ve hafif solgunluktadır ve arada yarım opaklıkta bir orta nokta (·) durur. Ağırlık farkı rengi görmeyen göz için de kökü işaretler.",
         "section": "typography"
       },
       {
-        "name": "The Büyük Harf Yok Rule",
-        "body": "Etiketler büyük harfe çevrilmez ve harf aralığı açılmaz. Başlık üstüne küçük üst etiket konmaz.",
+        "name": "The Etiket Veriye Aittir Rule",
+        "body": "Küçük büyük harf etiket bir veriyi ya da alanı adlandırır, kart içinde durur. Sayfa başlığının üstüne süs başlık olarak konmaz.",
         "section": "typography"
       },
       {
-        "name": "The 4 Piksel Rule",
-        "body": "Hiçbir köşe 4px'ten yuvarlak olamaz. Hap biçimli buton, yuvarlak kart ve daire avatar bu dünyada yoktur. Öğrenci baş harfi bile kesik bir kâğıt karedir.",
-        "section": "shapes"
+        "name": "The Tek İş Rule",
+        "body": "Okuma ve soru ekranları odaklı görevdir. Alt sekme çubuğu orada görünmez.",
+        "section": "layout"
       },
       {
-        "name": "The 1.5 Derece Rule",
-        "body": "Eğim en çok 1.5°'dir ve kelimeden türetilir. Rastgele ya da daha büyük eğim kâğıdı dağınık gösterir.",
-        "section": "shapes"
+        "name": "The Eşit Sütun Rule",
+        "body": "Öğrenci karşılaştırması her zaman eşit genişlikte sütunlardır. Hiçbir öğrenci görsel olarak öne çıkarılmaz.",
+        "section": "layout"
       },
       {
-        "name": "The Görünür Odak Rule",
-        "body": "Odak halkası hiçbir zaman kırpılmaz. Kesik biçim öğenin kendisine değil, arkasındaki katmanlara uygulanır, böylece 3px odak halkası kesik parçanın çevresinde tam görünür.",
-        "section": "shapes"
-      },
-      {
-        "name": "The Şekille Kodlama Rule",
-        "body": "Kelime durumu asla yalnızca renkle anlatılmaz. Bilinmiyor kesik çizgili boş çerçeve, öğreniliyor yarım dolu, öğrenildi tam dolu biçimdir. Durum işareti, şerit ve lejant aynı üç şekli kullanır.",
-        "section": "shapes"
-      },
-      {
-        "name": "The Kâğıt Kalkar Rule",
-        "body": "Gölge durum değişikliğine cevap verir. Bir kâğıt dokunulduğunda, seçildiğinde ya da doğru olduğunda düzleşir (eğim 0°), hafifçe yükselir ve kalkmış gölgeyi alır. Durgun hâlde kâğıtlar yapışıktır.",
+        "name": "The Kenarlık Önce Rule",
+        "body": "Bir yüzeyi ayırmak için önce 1px kenarlık kullan. Gölge yalnız yüzeyin gerçekten diğerlerinin üstünde açıldığı yerde artar.",
         "section": "elevation"
+      },
+      {
+        "name": "The Doğruyu Söyle Rule",
+        "body": "Ekran yalnız gerçek olanı gösterir. Çocuğa güven yüzdesi gösterilmez, gerçek video yokken \"İzle\" yazılmaz, eksik içerik boş durum olarak açıkça söylenir.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do yeni kelimeyi her zaman sarı kâğıt şeritle işaretle ve dokunulabilir yap.",
-      "Do kelime durumunu üç şekille göster: kesik çizgili boş, yarım dolu, tam dolu. Rengi şeklin yanında kullan.",
-      "Do öğrenciye ait her şeyi o öğrencinin kâğıt renginden ver (paper-ali, paper-ece, paper-mert).",
-      "Do kâğıt kırpılacaksa gölgeyi box-shadow yerine drop-shadow filter ile ver.",
-      "Do kenarlı küçük kesik parçada öğeyi kırpma, kenar ve dolguyu cut-line ve cut-fill katmanlarıyla ver ki odak halkası görünür kalsın.",
-      "Do eğimi kelimeden türet ve 1.5° ile sınırla.",
-      "Do öğretmen ekranındaki her sayıyı tabular ve Türkçe biçimle yaz.",
-      "Do öğrencinin okuma metnini 24px altına indirme, çocuk eylemlerinde 64px dokunma alanı kullan.",
-      "Do simgeleri Lucide'den tek çizgi kalınlığıyla al.",
-      "Do her animasyonu süre değişkenine bağla ki reduced-motion'da kapansın."
+      "**Do** okuma metnindeki her kelimeyi kök-ek çipi olarak göster, kökü 600 ve eki 400 ağırlıkla.",
+      "**Do** yeni kelimeyi kehribar (`yellow-tint` zemin ve 2px `yellow` alt çizgi) ile işaretle.",
+      "**Do** kelime durumunu renkle birlikte şekille kodla: kesik çizgi, yarım dolu, dolu.",
+      "**Do** her işaret dili eylemini turkuaz yap ve yanına dokunmatik bir alternatif koy.",
+      "**Do** yüzeyleri 1px `line` kenarlık ve 16px köşeli beyaz kartla ayır.",
+      "**Do** rozet, filtre ve gezinmeyi hap biçiminde kur.",
+      "**Do** dokunma hedeflerini en az 48px, çocuğun ana eylemini 56px yap.",
+      "**Do** öğrenciyi baş harf dairesiyle göster.",
+      "**Do** pictogram ya da video yoksa dürüst bir boş durum göster (kesik çizgili yuva, \"henüz eklenmedi\" notu).",
+      "**Do** pratikte yanlış denemeyi mercanla \"tekrar dene\" olarak göster.",
+      "**Do** her ölçüyü rem ile kur ki büyük yazı modu tüm ekranı orantılı büyütsün."
     ],
     "donts": [
-      "Don't saf beyaz sayfa zemini, yuvarlak kart, maskot ya da rozet kullan. Bu dünya kategorinin bu düzenini reddeder.",
-      "Don't 4px'ten büyük köşe yarıçapı, hap buton ya da daire avatar kullan.",
-      "Don't sarı, turuncu ve yeşili kelime durumu dışında bir anlam için kullan.",
-      "Don't kelime durumunu yalnızca renkle anlat.",
-      "Don't sert, kaydırılmış gölge kullan. Gölgeler yumuşak ve mürekkep renginden türetilir.",
-      "Don't ikinci bir yazı ailesi ekle ya da etiketleri büyük harfe çevir.",
-      "Don't başlıkların üstüne küçük üst etiket koy.",
-      "Don't 0.4s ve ease-pop dışında yeni bir hareket dili icat et."
+      "**Don't** turkuazı işaret dili dışında bir şey için kullan. Tek istisna kehribar \"yeni\" ile çift duran \"bilinen\" payıdır.",
+      "**Don't** çocuğa güven yüzdesi ya da tanıma skoru göster. Kamera yalnız gördüğü işareti söyler.",
+      "**Don't** gerçek bir video yokken \"İzle\" düğmesi koy.",
+      "**Don't** okuma ve soru ekranında alt sekme çubuğunu göster.",
+      "**Don't** kehribarı uyarı ya da genel vurgu rengi yap. O kök ve yeni kelimenin rengidir.",
+      "**Don't** kelime durumunu yalnız renkle anlat.",
+      "**Don't** ekranda teknik terim (DTW, BEP, Zeyrek, bimodal), hız düğmesi ya da doğrulanmamış iddia (müfredat uyumu, sahte yüzde) göster.",
+      "**Don't** fotoğraflı avatar, maskot ya da kalabalık rozet duvarı ekle.",
+      "**Don't** sayfa başlığının üstüne küçük büyük harf süs başlık koy. Büyük harf etiket yalnız kart içindeki veriyi adlandırır.",
+      "**Don't** kartlara ağır gölge ver. Kalkış gölgesi yalnız açılan katmanlara aittir.",
+      "**Don't** ses ya da sese dayalı geri bildirim kullan."
     ]
   }
 }

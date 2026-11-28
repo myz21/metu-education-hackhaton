@@ -99,21 +99,32 @@ def anahtar_kelimeler(metin: str, bilinen: frozenset[str], bilinen_sayisi: int) 
     return adaylar[:adet]
 
 
-def _min_kelime(anahtarlar: list[str], sinir: float) -> int:
-    """Anahtar kelimeler sınırı aşmasın diye metnin en az uzunluğu (ör. 2 anahtar, %10 -> 22 kelime)."""
-    return math.ceil(max(1, len(anahtarlar)) / sinir) + 2
+def _min_kelime(yeni_anahtar_sayisi: int, sinir: float) -> int:
+    """Yeni anahtar kelimeler sınırı aşmasın diye metnin en az uzunluğu (ör. 2 yeni anahtar, %10 -> 22 kelime)."""
+    return math.ceil(max(1, yeni_anahtar_sayisi) / sinir) + 2
+
+
+def hedef_kokleri(hedefler: list[str] | None) -> list[str]:
+    """Öğretmenin hedef kelimelerini (kök ya da çekimli: 'kütüphaneye') köke çevirir."""
+    kokler = []
+    for h in hedefler or []:
+        kelimeler = analiz_et(h.strip(), frozenset()) if h.strip() else []
+        if kelimeler:
+            kokler.append(kelimeler[0].root)
+    return list(dict.fromkeys(kokler))
 
 
 def _istemler(metin: str, bilinen_kokler: list[str], bilinen_sayisi: int, sinir: float,
-              anahtarlar: list[str]) -> tuple[str, str]:
+              anahtarlar: list[str], min_kelime: int) -> tuple[str, str]:
     sistem = PROMPT.read_text(encoding="utf-8").format(
-        cumle_uzunlugu=_cumle_uzunlugu(bilinen_sayisi), soru_sayisi=2, min_kelime=_min_kelime(anahtarlar, sinir))
+        cumle_uzunlugu=_cumle_uzunlugu(bilinen_sayisi), soru_sayisi=2, min_kelime=min_kelime)
     durak = durak_kelimeler()
     bilinen = [k for k in dict.fromkeys([*bilinen_kokler, *temel_kelimeler()[:bilinen_sayisi]]) if k not in durak]
     istem = (
         f"Öğrencinin bildiği kelime sayısı: {bilinen_sayisi}\n"
         f"Yeni kelime oranı sınırı: %{sinir * 100:.0f}\n\n"
-        f"Anahtar yeni kelimeler (mutlaka kullan, her biri en fazla 2 kez): {', '.join(anahtarlar) or 'yok'}\n\n"
+        f"Anahtar kelimeler (mutlaka kullan, her biri en fazla 2 kez; öğretmenin hedefleri ve ana olay için "
+        f"gereken yeni kelimeler): {', '.join(anahtarlar) or 'yok'}\n\n"
         f"Bilinen kelimeler (kök hâli): {', '.join(bilinen)}\n\n"
         f"İşaret listesi (soru seçenekleri sadece bunlardan): {', '.join(isaretler())}\n\n"
         f"Uyarlanacak metin:\n{metin}"
@@ -121,10 +132,11 @@ def _istemler(metin: str, bilinen_kokler: list[str], bilinen_sayisi: int, sinir:
     return sistem, istem
 
 
-def _geri_bildirim(d: Deneme, sinir: float, anahtarlar: list[str]) -> str:
+def _geri_bildirim(d: Deneme, sinir: float, anahtarlar: list[str], min_kelime: int) -> str:
     yeniler = list(dict.fromkeys(k.root for k in d.kelimeler if k.is_new))
     degistir = [k for k in yeniler if k not in anahtarlar]
-    eksik = [a for a in anahtarlar if a not in yeniler]
+    metin_kokleri = {k.root for k in d.kelimeler}
+    eksik = [a for a in anahtarlar if a not in metin_kokleri]
     toplam = len(d.kelimeler)
     izin = max(1, math.floor(toplam * sinir))
     parcalar = [
@@ -139,19 +151,22 @@ def _geri_bildirim(d: Deneme, sinir: float, anahtarlar: list[str]) -> str:
         parcalar.append(f"Anahtar kelimeleri koru: {', '.join(anahtarlar)} (her biri en fazla 2 kez).")
     if eksik:
         parcalar.append(f"Şu anahtar kelimeler metinde yok, ekle: {', '.join(eksik)}.")
-    if toplam < _min_kelime(anahtarlar, sinir):
-        parcalar.append(f"Metni uzat: en az {_min_kelime(anahtarlar, sinir)} kelime olsun.")
+    if toplam < min_kelime:
+        parcalar.append(f"Metni uzat: en az {min_kelime} kelime olsun.")
     parcalar.append("Türkçe karakter kullan, cümleler doğal olsun. Bilinen kelimelerle ek kısa cümleler oranı "
                     "düşürür. Aynı JSON biçimiyle tekrar yaz.")
     return "\n".join(parcalar)
 
 
 def uyarla(metin: str, bilinen_kokler: list[str] | None, sinir: float,
-           bilinen_sayisi: int | None = None) -> UyarlamaSonucu:
+           bilinen_sayisi: int | None = None, hedefler: list[str] | None = None) -> UyarlamaSonucu:
+    """`hedefler`: öğretmenin metinde geçmesini istediği kelimeler (backend target_words, ör. zorlanılan kelimeler)."""
     bilinen_sayisi = bilinen_sayisi if bilinen_sayisi is not None else 150
     bilinen = bilinen_kume(bilinen_kokler, bilinen_sayisi)
-    anahtarlar = anahtar_kelimeler(metin, bilinen, bilinen_sayisi)
-    sistem, istem = _istemler(metin, list(bilinen_kokler or []), bilinen_sayisi, sinir, anahtarlar)
+    hedef = hedef_kokleri(hedefler)
+    anahtarlar = list(dict.fromkeys([*hedef, *anahtar_kelimeler(metin, bilinen, bilinen_sayisi)]))
+    min_kelime = _min_kelime(sum(a not in bilinen for a in anahtarlar), sinir)
+    sistem, istem = _istemler(metin, list(bilinen_kokler or []), bilinen_sayisi, sinir, anahtarlar, min_kelime)
 
     denemeler: list[Deneme] = []
     ek = ""
@@ -168,7 +183,7 @@ def uyarla(metin: str, bilinen_kokler: list[str] | None, sinir: float,
         denemeler.append(d)
         if d.gecti:
             break
-        ek = _geri_bildirim(d, sinir, anahtarlar)
+        ek = _geri_bildirim(d, sinir, anahtarlar, min_kelime)
 
     if not denemeler:
         raise llm.LlmHatasi("LLM uyarlanmış metin döndürmedi.")

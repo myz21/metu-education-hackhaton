@@ -1,8 +1,7 @@
-import { Hand } from "lucide-react";
+import { Hand, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { Word } from "../../api";
 import { Button } from "../../design/components/Button";
-import { PaperStrip } from "../../design/components/PaperStrip";
 import { Pictogram } from "../../design/components/Pictogram";
 import styles from "./WordSheet.module.css";
 
@@ -11,7 +10,7 @@ interface Props {
   onClose: () => void;
 }
 
-// Yeni kelime kartı: pictogram, kök + ek ve TİD videosu.
+// Yeni kelime kartı: kök + ek, pictogram ve TİD videosu.
 export function WordSheet({ word, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -27,28 +26,44 @@ export function WordSheet({ word, onClose }: Props) {
       onClick={(e) => e.target === ref.current && onClose()}>
       {word && (
         <div className={styles.body}>
-          <Pictogram src={word.pictogramUrl} alt={word.root} size={160} />
-          <h2 id="word-title" className={styles.word}>{word.surface.replace(/[.,!?]/g, "")}</h2>
-          {word.suffix && (
-            <>
-              <p className={styles.parts} aria-label={`${word.root} artı ${word.suffix}`}>
-                <PaperStrip seed={word.root}>{word.root}</PaperStrip>
-                <span className={styles.plus} aria-hidden="true">+</span>
-                <span className={styles.suffix}>{word.suffix.replace("-", "")}</span>
-              </p>
-              <p className={styles.meaning}>{word.suffix}: {word.suffixMeaning}</p>
-            </>
-          )}
-          <div className={styles.video}>
-            {word.signVideoUrl ? (
-              <video src={word.signVideoUrl} autoPlay loop muted playsInline aria-label={`${word.root} işareti`} />
-            ) : (
+          <div className={styles.head}>
+            <h2 id="word-title">{word.surface.replace(/[.,!?]/g, "")}</h2>
+            <button type="button" className={styles.close} onClick={onClose} aria-label="Kapat">
+              <X size={22} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className={styles.morph}>
+            <span className={`${styles.part} ${styles.root}`}><small>Kök</small>{word.root}</span>
+            {word.suffix && (
               <>
-                <Hand size={40} aria-hidden="true" />
-                <span>Bu kelimenin TİD videosu henüz eklenmedi</span>
+                <span className={styles.plus} aria-hidden="true">+</span>
+                <span className={`${styles.part} ${styles.suffix}`}><small>Ek</small>{word.suffix.replace("-", "")}</span>
               </>
             )}
           </div>
+          {word.suffix && <p className={styles.meaning}>{word.suffix}: {word.suffixMeaning}</p>}
+
+          <div className={styles.media}>
+            <div className={styles.picto}>
+              <span className={styles.label}>Resim</span>
+              <Pictogram src={word.pictogramUrl} alt={word.root} size={112} />
+            </div>
+            <div className={styles.video}>
+              <span className={styles.label}>TİD video</span>
+              <div className={styles.videoBody}>
+                {word.signVideoUrl ? (
+                  <video src={word.signVideoUrl} autoPlay loop muted playsInline aria-label={`${word.root} işareti`} />
+                ) : (
+                  <>
+                    <Hand size={32} aria-hidden="true" />
+                    <span>Bu kelimenin videosu henüz eklenmedi</span>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
           <Button size="large" block onClick={onClose}>Anladım</Button>
         </div>
       )}

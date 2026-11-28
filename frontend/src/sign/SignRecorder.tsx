@@ -14,6 +14,8 @@ interface Props {
   /** Kayıt bitince çağrılır. Promise dönerse bitene kadar "tanınıyor" gösterilir. */
   onRecorded: (frames: SignRecording) => Promise<unknown>;
   startLabel?: string;
+  /** MediaPipe'ın o an gördüğü eller rozet olarak gösterilsin (pratik ekranı) */
+  showLive?: boolean;
 }
 
 /** Kadraj rehberi: baş, omuzlar ve ellerin duracağı alan */
@@ -47,13 +49,14 @@ function errorMessage(err: unknown): string {
  * B2: kayıt sırasında MediaPipe ile her karede 75 nokta çıkarılır (useSignRecorder), iskelet
  * videonun üstüne çizilir ve kayıt 30 fps'e denkleştirilerek onRecorded'a verilir.
  */
-export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: Props) {
+export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla", showLive = false }: Props) {
   const { videoRef, state, start, stop } = useCamera();
   const [phase, setPhase] = useState<Phase>("ready");
   const [count, setCount] = useState(3);
   const [error, setError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { status: signStatus, startRecording, stopRecording } = useSignRecorder(videoRef, canvasRef, state === "on");
+  const { status: signStatus, live, startRecording, stopRecording } = useSignRecorder(videoRef, canvasRef, state === "on", showLive);
+  const [left, setLeft] = useState(RECORD_MS / 1000);
 
   // onRecorded üst bileşende her render'da yeniden oluşabiliyor (ör. useMutation nesnesine bağlı).
   // Zamanlayıcının bağımlılığı olursa kayıt sırasında sıfırlanır ve kayıt hiç bitmez; ref'te tutuyoruz.
@@ -84,6 +87,17 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
     }
   }, [phase, count, stop, startRecording, stopRecording]);
 
+  // Kayıtta kalan saniye (sadece gösterim, kayıt zamanlayıcısını etkilemez)
+  useEffect(() => {
+    if (phase !== "recording") return;
+    setLeft(RECORD_MS / 1000);
+    const id = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(id);
+  }, [phase]);
+
+  const hands = (live.leftHand ? 1 : 0) + (live.rightHand ? 1 : 0);
+  const liveLabel = !live.pose ? "Vücudun görünmüyor" : hands === 2 ? "İki el görünüyor" : hands === 1 ? "Bir el görünüyor" : "El görünmüyor";
+
   if (state === "off") {
     return (
       <Button variant="tid" size="large" block onClick={start}>
@@ -110,7 +124,10 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
         <canvas ref={canvasRef} style={SKELETON_CANVAS_STYLE} aria-hidden="true" />
         {phase === "ready" && <Guide />}
         {(phase === "ready" || phase === "countdown") && state === "on" && (
-          <span className={styles.live}><span className={styles.dot} aria-hidden="true" /> Kamera açık</span>
+          <span className={styles.live}>
+            <span className={styles.dot} aria-hidden="true" />
+            {showLive && signStatus === "ready" ? liveLabel : "Kamera açık"}
+          </span>
         )}
         {phase === "countdown" && count > 0 && (
           <div className={styles.overlay}><span key={count} className={styles.count}>{count}</span></div>
@@ -118,6 +135,7 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
         {phase === "recording" && (
           <>
             <span className={`${styles.live} ${styles.rec}`}><span className={styles.dot} aria-hidden="true" /> Kayıt</span>
+            <span className={styles.timer} aria-hidden="true">00:0{left}</span>
             <div className={styles.strip} style={recStyle}>
               <span className={styles.stripTop}><Video size={16} aria-hidden="true" /> İşaretini yap</span>
               <div className={styles.progress}><span /></div>

@@ -1,0 +1,11 @@
+# Model ağırlıkları sadece models/ altında ve Git LFS ile tutulur (.gitattributes).
+# Kökte kalan indirme artıkları repoya girmesin:
+/*.ckpt
+*.zip
+/config.yaml
+
+# AUTSL örnek videoları (lisans: akademik kullanım, repoya koymuyoruz)
+ornek_videolar/
+
+__pycache__/
+*.pyc

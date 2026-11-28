@@ -1,0 +1,1 @@
+Bu görsel bir Türkçe ders kitabı sayfası. Sadece okuma metninin gövdesini, cümle sırasını koruyarak düz metin olarak çıkar. Sayfa numaralarını, başlık dışı etiketleri ve görsel altı yazılarını alma. Sadece metni döndür.

@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+# .NET
+backend/**/bin/
+backend/**/obj/
+backend/**/*.db
+backend/**/*.db-shm
+backend/**/*.db-wal
+# data generated at runtime
+data/uploads/
+# pictogram PNG cache: remove this line if you want to ship an offline demo
+data/pictograms/
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/public/mediapipe/
+frontend/public/models/
+# python
+morph-service/.venv/
+**/__pycache__/

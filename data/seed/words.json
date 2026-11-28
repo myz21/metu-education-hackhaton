@@ -1,0 +1,1802 @@
+[
+ {
+  "lemma": "ev",
+  "band": 1,
+  "glossEn": "house",
+  "isConcrete": true
+ },
+ {
+  "lemma": "anne",
+  "band": 1,
+  "glossEn": "mother",
+  "isConcrete": true
+ },
+ {
+  "lemma": "baba",
+  "band": 1,
+  "glossEn": "father",
+  "isConcrete": true
+ },
+ {
+  "lemma": "su",
+  "band": 1,
+  "glossEn": "water",
+  "isConcrete": true
+ },
+ {
+  "lemma": "okul",
+  "band": 1,
+  "glossEn": "school",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kitap",
+  "band": 1,
+  "glossEn": "book",
+  "isConcrete": true
+ },
+ {
+  "lemma": "top",
+  "band": 1,
+  "glossEn": "ball",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kedi",
+  "band": 1,
+  "glossEn": "cat",
+  "isConcrete": true
+ },
+ {
+  "lemma": "köpek",
+  "band": 1,
+  "glossEn": "dog",
+  "isConcrete": true
+ },
+ {
+  "lemma": "araba",
+  "band": 1,
+  "glossEn": "car",
+  "isConcrete": true
+ },
+ {
+  "lemma": "elma",
+  "band": 1,
+  "glossEn": "apple",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ekmek",
+  "band": 1,
+  "glossEn": "bread",
+  "isConcrete": true
+ },
+ {
+  "lemma": "süt",
+  "band": 1,
+  "glossEn": "milk",
+  "isConcrete": true
+ },
+ {
+  "lemma": "göz",
+  "band": 1,
+  "glossEn": "eye",
+  "isConcrete": true
+ },
+ {
+  "lemma": "el",
+  "band": 1,
+  "glossEn": "hand",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ayak",
+  "band": 1,
+  "glossEn": "foot",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kapı",
+  "band": 1,
+  "glossEn": "door",
+  "isConcrete": true
+ },
+ {
+  "lemma": "masa",
+  "band": 1,
+  "glossEn": "table",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yatak",
+  "band": 1,
+  "glossEn": "bed",
+  "isConcrete": true
+ },
+ {
+  "lemma": "çocuk",
+  "band": 1,
+  "glossEn": "child",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kız",
+  "band": 1,
+  "glossEn": "girl",
+  "isConcrete": true
+ },
+ {
+  "lemma": "bebek",
+  "band": 1,
+  "glossEn": "baby",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kalem",
+  "band": 1,
+  "glossEn": "pencil",
+  "isConcrete": true
+ },
+ {
+  "lemma": "çanta",
+  "band": 1,
+  "glossEn": "bag",
+  "isConcrete": true
+ },
+ {
+  "lemma": "güneş",
+  "band": 1,
+  "glossEn": "sun",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ağaç",
+  "band": 1,
+  "glossEn": "tree",
+  "isConcrete": true
+ },
+ {
+  "lemma": "çiçek",
+  "band": 1,
+  "glossEn": "flower",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kuş",
+  "band": 1,
+  "glossEn": "bird",
+  "isConcrete": true
+ },
+ {
+  "lemma": "balık",
+  "band": 1,
+  "glossEn": "fish",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yemek",
+  "band": 1,
+  "glossEn": "food",
+  "isConcrete": true
+ },
+ {
+  "lemma": "oyun",
+  "band": 1,
+  "glossEn": "game",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ayakkabı",
+  "band": 1,
+  "glossEn": "shoe",
+  "isConcrete": true
+ },
+ {
+  "lemma": "gelmek",
+  "band": 1,
+  "glossEn": "come",
+  "isConcrete": true
+ },
+ {
+  "lemma": "gitmek",
+  "band": 1,
+  "glossEn": "go",
+  "isConcrete": true
+ },
+ {
+  "lemma": "almak",
+  "band": 1,
+  "glossEn": "take",
+  "isConcrete": true
+ },
+ {
+  "lemma": "vermek",
+  "band": 1,
+  "glossEn": "give",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yapmak",
+  "band": 1,
+  "glossEn": "make",
+  "isConcrete": true
+ },
+ {
+  "lemma": "görmek",
+  "band": 1,
+  "glossEn": "see",
+  "isConcrete": true
+ },
+ {
+  "lemma": "okumak",
+  "band": 1,
+  "glossEn": "read",
+  "isConcrete": true
+ },
+ {
+  "lemma": "içmek",
+  "band": 1,
+  "glossEn": "drink",
+  "isConcrete": true
+ },
+ {
+  "lemma": "uyumak",
+  "band": 1,
+  "glossEn": "sleep",
+  "isConcrete": true
+ },
+ {
+  "lemma": "oynamak",
+  "band": 1,
+  "glossEn": "play",
+  "isConcrete": true
+ },
+ {
+  "lemma": "bakmak",
+  "band": 1,
+  "glossEn": "look",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sevmek",
+  "band": 1,
+  "glossEn": "love",
+  "isConcrete": false
+ },
+ {
+  "lemma": "büyük",
+  "band": 1,
+  "glossEn": "big",
+  "isConcrete": true
+ },
+ {
+  "lemma": "küçük",
+  "band": 1,
+  "glossEn": "small",
+  "isConcrete": true
+ },
+ {
+  "lemma": "güzel",
+  "band": 1,
+  "glossEn": "beautiful",
+  "isConcrete": false
+ },
+ {
+  "lemma": "gün",
+  "band": 1,
+  "glossEn": "day",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kırmızı",
+  "band": 1,
+  "glossEn": "red",
+  "isConcrete": true
+ },
+ {
+  "lemma": "mavi",
+  "band": 1,
+  "glossEn": "blue",
+  "isConcrete": true
+ },
+ {
+  "lemma": "aile",
+  "band": 2,
+  "glossEn": "family",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kardeş",
+  "band": 2,
+  "glossEn": "sibling",
+  "isConcrete": true
+ },
+ {
+  "lemma": "arkadaş",
+  "band": 2,
+  "glossEn": "friend",
+  "isConcrete": true
+ },
+ {
+  "lemma": "öğretmen",
+  "band": 2,
+  "glossEn": "teacher",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sınıf",
+  "band": 2,
+  "glossEn": "classroom",
+  "isConcrete": true
+ },
+ {
+  "lemma": "bahçe",
+  "band": 2,
+  "glossEn": "garden",
+  "isConcrete": true
+ },
+ {
+  "lemma": "park",
+  "band": 2,
+  "glossEn": "park",
+  "isConcrete": true
+ },
+ {
+  "lemma": "oda",
+  "band": 2,
+  "glossEn": "room",
+  "isConcrete": true
+ },
+ {
+  "lemma": "pencere",
+  "band": 2,
+  "glossEn": "window",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sandalye",
+  "band": 2,
+  "glossEn": "chair",
+  "isConcrete": true
+ },
+ {
+  "lemma": "dede",
+  "band": 2,
+  "glossEn": "grandfather",
+  "isConcrete": true
+ },
+ {
+  "lemma": "nine",
+  "band": 2,
+  "glossEn": "grandmother",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yol",
+  "band": 2,
+  "glossEn": "road",
+  "isConcrete": true
+ },
+ {
+  "lemma": "otobüs",
+  "band": 2,
+  "glossEn": "bus",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sokak",
+  "band": 2,
+  "glossEn": "street",
+  "isConcrete": true
+ },
+ {
+  "lemma": "şehir",
+  "band": 2,
+  "glossEn": "city",
+  "isConcrete": true
+ },
+ {
+  "lemma": "para",
+  "band": 2,
+  "glossEn": "money",
+  "isConcrete": true
+ },
+ {
+  "lemma": "saat",
+  "band": 2,
+  "glossEn": "clock",
+  "isConcrete": true
+ },
+ {
+  "lemma": "hafta",
+  "band": 2,
+  "glossEn": "week",
+  "isConcrete": false
+ },
+ {
+  "lemma": "son",
+  "band": 2,
+  "glossEn": "end",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sabah",
+  "band": 2,
+  "glossEn": "morning",
+  "isConcrete": false
+ },
+ {
+  "lemma": "akşam",
+  "band": 2,
+  "glossEn": "evening",
+  "isConcrete": false
+ },
+ {
+  "lemma": "gece",
+  "band": 2,
+  "glossEn": "night",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yağmur",
+  "band": 2,
+  "glossEn": "rain",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kar",
+  "band": 2,
+  "glossEn": "snow",
+  "isConcrete": true
+ },
+ {
+  "lemma": "peynir",
+  "band": 2,
+  "glossEn": "cheese",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yumurta",
+  "band": 2,
+  "glossEn": "egg",
+  "isConcrete": true
+ },
+ {
+  "lemma": "portakal",
+  "band": 2,
+  "glossEn": "orange",
+  "isConcrete": true
+ },
+ {
+  "lemma": "muz",
+  "band": 2,
+  "glossEn": "banana",
+  "isConcrete": true
+ },
+ {
+  "lemma": "futbol",
+  "band": 2,
+  "glossEn": "football",
+  "isConcrete": true
+ },
+ {
+  "lemma": "oyuncak",
+  "band": 2,
+  "glossEn": "toy",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yazmak",
+  "band": 2,
+  "glossEn": "write",
+  "isConcrete": true
+ },
+ {
+  "lemma": "koşmak",
+  "band": 2,
+  "glossEn": "run",
+  "isConcrete": true
+ },
+ {
+  "lemma": "açmak",
+  "band": 2,
+  "glossEn": "open",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kapatmak",
+  "band": 2,
+  "glossEn": "close",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sevinmek",
+  "band": 2,
+  "glossEn": "be happy",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yürümek",
+  "band": 2,
+  "glossEn": "walk",
+  "isConcrete": true
+ },
+ {
+  "lemma": "oturmak",
+  "band": 2,
+  "glossEn": "sit",
+  "isConcrete": true
+ },
+ {
+  "lemma": "binmek",
+  "band": 2,
+  "glossEn": "ride",
+  "isConcrete": true
+ },
+ {
+  "lemma": "beyaz",
+  "band": 2,
+  "glossEn": "white",
+  "isConcrete": true
+ },
+ {
+  "lemma": "siyah",
+  "band": 2,
+  "glossEn": "black",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yeşil",
+  "band": 2,
+  "glossEn": "green",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sarı",
+  "band": 2,
+  "glossEn": "yellow",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yeni",
+  "band": 2,
+  "glossEn": "new",
+  "isConcrete": false
+ },
+ {
+  "lemma": "mutlu",
+  "band": 2,
+  "glossEn": "happy",
+  "isConcrete": false
+ },
+ {
+  "lemma": "uzun",
+  "band": 2,
+  "glossEn": "long",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kısa",
+  "band": 2,
+  "glossEn": "short",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sıcak",
+  "band": 2,
+  "glossEn": "hot",
+  "isConcrete": true
+ },
+ {
+  "lemma": "soğuk",
+  "band": 2,
+  "glossEn": "cold",
+  "isConcrete": true
+ },
+ {
+  "lemma": "market",
+  "band": 2,
+  "glossEn": "grocery store",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kütüphane",
+  "band": 3,
+  "glossEn": "library",
+  "isConcrete": true
+ },
+ {
+  "lemma": "raf",
+  "band": 3,
+  "glossEn": "shelf",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kart",
+  "band": 3,
+  "glossEn": "card",
+  "isConcrete": true
+ },
+ {
+  "lemma": "görevli",
+  "band": 3,
+  "glossEn": "officer",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sayfa",
+  "band": 3,
+  "glossEn": "page",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ders",
+  "band": 3,
+  "glossEn": "lesson",
+  "isConcrete": false
+ },
+ {
+  "lemma": "defter",
+  "band": 3,
+  "glossEn": "notebook",
+  "isConcrete": true
+ },
+ {
+  "lemma": "resim",
+  "band": 3,
+  "glossEn": "picture",
+  "isConcrete": true
+ },
+ {
+  "lemma": "hikaye",
+  "band": 3,
+  "glossEn": "story",
+  "isConcrete": false
+ },
+ {
+  "lemma": "soru",
+  "band": 3,
+  "glossEn": "question",
+  "isConcrete": false
+ },
+ {
+  "lemma": "cevap",
+  "band": 3,
+  "glossEn": "answer",
+  "isConcrete": false
+ },
+ {
+  "lemma": "müze",
+  "band": 3,
+  "glossEn": "museum",
+  "isConcrete": true
+ },
+ {
+  "lemma": "hastane",
+  "band": 3,
+  "glossEn": "hospital",
+  "isConcrete": true
+ },
+ {
+  "lemma": "doktor",
+  "band": 3,
+  "glossEn": "doctor",
+  "isConcrete": true
+ },
+ {
+  "lemma": "mutfak",
+  "band": 3,
+  "glossEn": "kitchen",
+  "isConcrete": true
+ },
+ {
+  "lemma": "deniz",
+  "band": 3,
+  "glossEn": "sea",
+  "isConcrete": true
+ },
+ {
+  "lemma": "orman",
+  "band": 3,
+  "glossEn": "forest",
+  "isConcrete": true
+ },
+ {
+  "lemma": "dağ",
+  "band": 3,
+  "glossEn": "mountain",
+  "isConcrete": true
+ },
+ {
+  "lemma": "tren",
+  "band": 3,
+  "glossEn": "train",
+  "isConcrete": true
+ },
+ {
+  "lemma": "uçak",
+  "band": 3,
+  "glossEn": "airplane",
+  "isConcrete": true
+ },
+ {
+  "lemma": "bisiklet",
+  "band": 3,
+  "glossEn": "bicycle",
+  "isConcrete": true
+ },
+ {
+  "lemma": "takım",
+  "band": 3,
+  "glossEn": "team",
+  "isConcrete": true
+ },
+ {
+  "lemma": "maç",
+  "band": 3,
+  "glossEn": "match",
+  "isConcrete": true
+ },
+ {
+  "lemma": "gol",
+  "band": 3,
+  "glossEn": "goal",
+  "isConcrete": true
+ },
+ {
+  "lemma": "oyuncu",
+  "band": 3,
+  "glossEn": "player",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kutu",
+  "band": 3,
+  "glossEn": "box",
+  "isConcrete": true
+ },
+ {
+  "lemma": "dolap",
+  "band": 3,
+  "glossEn": "cupboard",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ışık",
+  "band": 3,
+  "glossEn": "light",
+  "isConcrete": true
+ },
+ {
+  "lemma": "renk",
+  "band": 3,
+  "glossEn": "color",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sayı",
+  "band": 3,
+  "glossEn": "number",
+  "isConcrete": false
+ },
+ {
+  "lemma": "harf",
+  "band": 3,
+  "glossEn": "letter",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kelime",
+  "band": 3,
+  "glossEn": "word",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yüz",
+  "band": 3,
+  "glossEn": "hundred",
+  "isConcrete": false
+ },
+ {
+  "lemma": "getirmek",
+  "band": 3,
+  "glossEn": "bring",
+  "isConcrete": true
+ },
+ {
+  "lemma": "çıkarmak",
+  "band": 3,
+  "glossEn": "issue",
+  "isConcrete": false
+ },
+ {
+  "lemma": "bulmak",
+  "band": 3,
+  "glossEn": "find",
+  "isConcrete": true
+ },
+ {
+  "lemma": "aramak",
+  "band": 3,
+  "glossEn": "search",
+  "isConcrete": true
+ },
+ {
+  "lemma": "beklemek",
+  "band": 3,
+  "glossEn": "wait",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sormak",
+  "band": 3,
+  "glossEn": "ask",
+  "isConcrete": false
+ },
+ {
+  "lemma": "anlatmak",
+  "band": 3,
+  "glossEn": "tell",
+  "isConcrete": false
+ },
+ {
+  "lemma": "bilmek",
+  "band": 3,
+  "glossEn": "know",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sessiz",
+  "band": 3,
+  "glossEn": "quiet",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kalabalık",
+  "band": 3,
+  "glossEn": "crowded",
+  "isConcrete": false
+ },
+ {
+  "lemma": "temiz",
+  "band": 3,
+  "glossEn": "clean",
+  "isConcrete": false
+ },
+ {
+  "lemma": "hızlı",
+  "band": 3,
+  "glossEn": "fast",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yavaş",
+  "band": 3,
+  "glossEn": "slow",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kolay",
+  "band": 3,
+  "glossEn": "easy",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sevgi",
+  "band": 3,
+  "glossEn": "love",
+  "isConcrete": false
+ },
+ {
+  "lemma": "bilet",
+  "band": 3,
+  "glossEn": "ticket",
+  "isConcrete": true
+ },
+ {
+  "lemma": "insan",
+  "band": 3,
+  "glossEn": "person",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ödünç",
+  "band": 4,
+  "glossEn": "loan",
+  "isConcrete": false
+ },
+ {
+  "lemma": "üye",
+  "band": 4,
+  "glossEn": "member",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kayıt",
+  "band": 4,
+  "glossEn": "registration",
+  "isConcrete": false
+ },
+ {
+  "lemma": "ödev",
+  "band": 4,
+  "glossEn": "homework",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sınav",
+  "band": 4,
+  "glossEn": "exam",
+  "isConcrete": true
+ },
+ {
+  "lemma": "müdür",
+  "band": 4,
+  "glossEn": "principal",
+  "isConcrete": true
+ },
+ {
+  "lemma": "toplantı",
+  "band": 4,
+  "glossEn": "meeting",
+  "isConcrete": true
+ },
+ {
+  "lemma": "mektup",
+  "band": 4,
+  "glossEn": "letter",
+  "isConcrete": true
+ },
+ {
+  "lemma": "gazete",
+  "band": 4,
+  "glossEn": "newspaper",
+  "isConcrete": true
+ },
+ {
+  "lemma": "dergi",
+  "band": 4,
+  "glossEn": "magazine",
+  "isConcrete": true
+ },
+ {
+  "lemma": "harita",
+  "band": 4,
+  "glossEn": "map",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ülke",
+  "band": 4,
+  "glossEn": "country",
+  "isConcrete": false
+ },
+ {
+  "lemma": "köy",
+  "band": 4,
+  "glossEn": "village",
+  "isConcrete": true
+ },
+ {
+  "lemma": "tarla",
+  "band": 4,
+  "glossEn": "field",
+  "isConcrete": true
+ },
+ {
+  "lemma": "hayvan",
+  "band": 4,
+  "glossEn": "animal",
+  "isConcrete": true
+ },
+ {
+  "lemma": "çiftlik",
+  "band": 4,
+  "glossEn": "farm",
+  "isConcrete": true
+ },
+ {
+  "lemma": "bilgi",
+  "band": 4,
+  "glossEn": "information",
+  "isConcrete": false
+ },
+ {
+  "lemma": "fikir",
+  "band": 4,
+  "glossEn": "idea",
+  "isConcrete": false
+ },
+ {
+  "lemma": "haber",
+  "band": 4,
+  "glossEn": "news",
+  "isConcrete": false
+ },
+ {
+  "lemma": "merak",
+  "band": 4,
+  "glossEn": "curiosity",
+  "isConcrete": false
+ },
+ {
+  "lemma": "macera",
+  "band": 4,
+  "glossEn": "adventure",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yarışma",
+  "band": 4,
+  "glossEn": "competition",
+  "isConcrete": true
+ },
+ {
+  "lemma": "hakem",
+  "band": 4,
+  "glossEn": "referee",
+  "isConcrete": true
+ },
+ {
+  "lemma": "antrenman",
+  "band": 4,
+  "glossEn": "training",
+  "isConcrete": true
+ },
+ {
+  "lemma": "forma",
+  "band": 4,
+  "glossEn": "jersey",
+  "isConcrete": true
+ },
+ {
+  "lemma": "taraftar",
+  "band": 4,
+  "glossEn": "fan",
+  "isConcrete": true
+ },
+ {
+  "lemma": "kupa",
+  "band": 4,
+  "glossEn": "trophy",
+  "isConcrete": true
+ },
+ {
+  "lemma": "sağlamak",
+  "band": 4,
+  "glossEn": "provide",
+  "isConcrete": false
+ },
+ {
+  "lemma": "öğrenmek",
+  "band": 4,
+  "glossEn": "learn",
+  "isConcrete": false
+ },
+ {
+  "lemma": "düşünmek",
+  "band": 4,
+  "glossEn": "think",
+  "isConcrete": false
+ },
+ {
+  "lemma": "hatırlamak",
+  "band": 4,
+  "glossEn": "remember",
+  "isConcrete": false
+ },
+ {
+  "lemma": "unutmak",
+  "band": 4,
+  "glossEn": "forget",
+  "isConcrete": false
+ },
+ {
+  "lemma": "seçmek",
+  "band": 4,
+  "glossEn": "choose",
+  "isConcrete": false
+ },
+ {
+  "lemma": "taşımak",
+  "band": 4,
+  "glossEn": "carry",
+  "isConcrete": true
+ },
+ {
+  "lemma": "paylaşmak",
+  "band": 4,
+  "glossEn": "share",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yardım",
+  "band": 4,
+  "glossEn": "help",
+  "isConcrete": false
+ },
+ {
+  "lemma": "izin",
+  "band": 4,
+  "glossEn": "permission",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kural",
+  "band": 4,
+  "glossEn": "rule",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sıra",
+  "band": 4,
+  "glossEn": "queue",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ilgi",
+  "band": 4,
+  "glossEn": "interest",
+  "isConcrete": false
+ },
+ {
+  "lemma": "dikkat",
+  "band": 4,
+  "glossEn": "attention",
+  "isConcrete": false
+ },
+ {
+  "lemma": "önemli",
+  "band": 4,
+  "glossEn": "important",
+  "isConcrete": false
+ },
+ {
+  "lemma": "zor",
+  "band": 4,
+  "glossEn": "difficult",
+  "isConcrete": false
+ },
+ {
+  "lemma": "eski",
+  "band": 4,
+  "glossEn": "old",
+  "isConcrete": false
+ },
+ {
+  "lemma": "ünlü",
+  "band": 4,
+  "glossEn": "famous",
+  "isConcrete": false
+ },
+ {
+  "lemma": "değerli",
+  "band": 4,
+  "glossEn": "valuable",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sorumlu",
+  "band": 4,
+  "glossEn": "responsible",
+  "isConcrete": false
+ },
+ {
+  "lemma": "dürüst",
+  "band": 4,
+  "glossEn": "honest",
+  "isConcrete": false
+ },
+ {
+  "lemma": "cesur",
+  "band": 4,
+  "glossEn": "brave",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yüzlerce",
+  "band": 4,
+  "glossEn": "hundreds",
+  "isConcrete": false
+ },
+ {
+  "lemma": "araştırma",
+  "band": 5,
+  "glossEn": "research",
+  "isConcrete": false
+ },
+ {
+  "lemma": "deney",
+  "band": 5,
+  "glossEn": "experiment",
+  "isConcrete": true
+ },
+ {
+  "lemma": "bilim",
+  "band": 5,
+  "glossEn": "science",
+  "isConcrete": false
+ },
+ {
+  "lemma": "tarih",
+  "band": 5,
+  "glossEn": "history",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kültür",
+  "band": 5,
+  "glossEn": "culture",
+  "isConcrete": false
+ },
+ {
+  "lemma": "gelenek",
+  "band": 5,
+  "glossEn": "tradition",
+  "isConcrete": false
+ },
+ {
+  "lemma": "çevre",
+  "band": 5,
+  "glossEn": "environment",
+  "isConcrete": false
+ },
+ {
+  "lemma": "doğa",
+  "band": 5,
+  "glossEn": "nature",
+  "isConcrete": true
+ },
+ {
+  "lemma": "iklim",
+  "band": 5,
+  "glossEn": "climate",
+  "isConcrete": false
+ },
+ {
+  "lemma": "enerji",
+  "band": 5,
+  "glossEn": "energy",
+  "isConcrete": false
+ },
+ {
+  "lemma": "teknoloji",
+  "band": 5,
+  "glossEn": "technology",
+  "isConcrete": false
+ },
+ {
+  "lemma": "bilgisayar",
+  "band": 5,
+  "glossEn": "computer",
+  "isConcrete": true
+ },
+ {
+  "lemma": "ekran",
+  "band": 5,
+  "glossEn": "screen",
+  "isConcrete": true
+ },
+ {
+  "lemma": "yazar",
+  "band": 5,
+  "glossEn": "author",
+  "isConcrete": true
+ },
+ {
+  "lemma": "şair",
+  "band": 5,
+  "glossEn": "poet",
+  "isConcrete": true
+ },
+ {
+  "lemma": "roman",
+  "band": 5,
+  "glossEn": "novel",
+  "isConcrete": true
+ },
+ {
+  "lemma": "masal",
+  "band": 5,
+  "glossEn": "fairy tale",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kahraman",
+  "band": 5,
+  "glossEn": "hero",
+  "isConcrete": true
+ },
+ {
+  "lemma": "toplum",
+  "band": 5,
+  "glossEn": "society",
+  "isConcrete": false
+ },
+ {
+  "lemma": "vatandaş",
+  "band": 5,
+  "glossEn": "citizen",
+  "isConcrete": false
+ },
+ {
+  "lemma": "belediye",
+  "band": 5,
+  "glossEn": "municipality",
+  "isConcrete": true
+ },
+ {
+  "lemma": "hizmet",
+  "band": 5,
+  "glossEn": "service",
+  "isConcrete": false
+ },
+ {
+  "lemma": "ihtiyaç",
+  "band": 5,
+  "glossEn": "need",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sorun",
+  "band": 5,
+  "glossEn": "problem",
+  "isConcrete": false
+ },
+ {
+  "lemma": "çözüm",
+  "band": 5,
+  "glossEn": "solution",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sonuç",
+  "band": 5,
+  "glossEn": "result",
+  "isConcrete": false
+ },
+ {
+  "lemma": "neden",
+  "band": 5,
+  "glossEn": "reason",
+  "isConcrete": false
+ },
+ {
+  "lemma": "amaç",
+  "band": 5,
+  "glossEn": "goal",
+  "isConcrete": false
+ },
+ {
+  "lemma": "fırsat",
+  "band": 5,
+  "glossEn": "opportunity",
+  "isConcrete": false
+ },
+ {
+  "lemma": "başarı",
+  "band": 5,
+  "glossEn": "success",
+  "isConcrete": false
+ },
+ {
+  "lemma": "emek",
+  "band": 5,
+  "glossEn": "effort",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sabır",
+  "band": 5,
+  "glossEn": "patience",
+  "isConcrete": false
+ },
+ {
+  "lemma": "saygı",
+  "band": 5,
+  "glossEn": "respect",
+  "isConcrete": false
+ },
+ {
+  "lemma": "gözlemlemek",
+  "band": 5,
+  "glossEn": "observe",
+  "isConcrete": false
+ },
+ {
+  "lemma": "karşılaştırmak",
+  "band": 5,
+  "glossEn": "compare",
+  "isConcrete": false
+ },
+ {
+  "lemma": "açıklamak",
+  "band": 5,
+  "glossEn": "explain",
+  "isConcrete": false
+ },
+ {
+  "lemma": "tartışmak",
+  "band": 5,
+  "glossEn": "discuss",
+  "isConcrete": false
+ },
+ {
+  "lemma": "korumak",
+  "band": 5,
+  "glossEn": "protect",
+  "isConcrete": false
+ },
+ {
+  "lemma": "geliştirmek",
+  "band": 5,
+  "glossEn": "develop",
+  "isConcrete": false
+ },
+ {
+  "lemma": "katılmak",
+  "band": 5,
+  "glossEn": "join",
+  "isConcrete": false
+ },
+ {
+  "lemma": "desteklemek",
+  "band": 5,
+  "glossEn": "support",
+  "isConcrete": false
+ },
+ {
+  "lemma": "ulaşmak",
+  "band": 5,
+  "glossEn": "reach",
+  "isConcrete": false
+ },
+ {
+  "lemma": "farklı",
+  "band": 5,
+  "glossEn": "different",
+  "isConcrete": false
+ },
+ {
+  "lemma": "benzer",
+  "band": 5,
+  "glossEn": "similar",
+  "isConcrete": false
+ },
+ {
+  "lemma": "gerekli",
+  "band": 5,
+  "glossEn": "necessary",
+  "isConcrete": false
+ },
+ {
+  "lemma": "mümkün",
+  "band": 5,
+  "glossEn": "possible",
+  "isConcrete": false
+ },
+ {
+  "lemma": "doğal",
+  "band": 5,
+  "glossEn": "natural",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yerel",
+  "band": 5,
+  "glossEn": "local",
+  "isConcrete": false
+ },
+ {
+  "lemma": "özel",
+  "band": 5,
+  "glossEn": "special",
+  "isConcrete": false
+ },
+ {
+  "lemma": "ödüllendirmek",
+  "band": 5,
+  "glossEn": "reward",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kavram",
+  "band": 6,
+  "glossEn": "concept",
+  "isConcrete": false
+ },
+ {
+  "lemma": "deneyim",
+  "band": 6,
+  "glossEn": "experience",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sorumluluk",
+  "band": 6,
+  "glossEn": "responsibility",
+  "isConcrete": false
+ },
+ {
+  "lemma": "özgürlük",
+  "band": 6,
+  "glossEn": "freedom",
+  "isConcrete": false
+ },
+ {
+  "lemma": "eşitlik",
+  "band": 6,
+  "glossEn": "equality",
+  "isConcrete": false
+ },
+ {
+  "lemma": "adalet",
+  "band": 6,
+  "glossEn": "justice",
+  "isConcrete": false
+ },
+ {
+  "lemma": "hak",
+  "band": 6,
+  "glossEn": "right",
+  "isConcrete": false
+ },
+ {
+  "lemma": "görev",
+  "band": 6,
+  "glossEn": "duty",
+  "isConcrete": false
+ },
+ {
+  "lemma": "katkı",
+  "band": 6,
+  "glossEn": "contribution",
+  "isConcrete": false
+ },
+ {
+  "lemma": "etki",
+  "band": 6,
+  "glossEn": "effect",
+  "isConcrete": false
+ },
+ {
+  "lemma": "süreç",
+  "band": 6,
+  "glossEn": "process",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yöntem",
+  "band": 6,
+  "glossEn": "method",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kaynak",
+  "band": 6,
+  "glossEn": "source",
+  "isConcrete": false
+ },
+ {
+  "lemma": "belge",
+  "band": 6,
+  "glossEn": "document",
+  "isConcrete": true
+ },
+ {
+  "lemma": "arşiv",
+  "band": 6,
+  "glossEn": "archive",
+  "isConcrete": true
+ },
+ {
+  "lemma": "koleksiyon",
+  "band": 6,
+  "glossEn": "collection",
+  "isConcrete": true
+ },
+ {
+  "lemma": "eser",
+  "band": 6,
+  "glossEn": "work of art",
+  "isConcrete": true
+ },
+ {
+  "lemma": "miras",
+  "band": 6,
+  "glossEn": "heritage",
+  "isConcrete": false
+ },
+ {
+  "lemma": "uygarlık",
+  "band": 6,
+  "glossEn": "civilization",
+  "isConcrete": false
+ },
+ {
+  "lemma": "demokrasi",
+  "band": 6,
+  "glossEn": "democracy",
+  "isConcrete": false
+ },
+ {
+  "lemma": "ekonomi",
+  "band": 6,
+  "glossEn": "economy",
+  "isConcrete": false
+ },
+ {
+  "lemma": "üretim",
+  "band": 6,
+  "glossEn": "production",
+  "isConcrete": false
+ },
+ {
+  "lemma": "tüketim",
+  "band": 6,
+  "glossEn": "consumption",
+  "isConcrete": false
+ },
+ {
+  "lemma": "verim",
+  "band": 6,
+  "glossEn": "efficiency",
+  "isConcrete": false
+ },
+ {
+  "lemma": "gelişim",
+  "band": 6,
+  "glossEn": "development",
+  "isConcrete": false
+ },
+ {
+  "lemma": "değişim",
+  "band": 6,
+  "glossEn": "change",
+  "isConcrete": false
+ },
+ {
+  "lemma": "düzen",
+  "band": 6,
+  "glossEn": "order",
+  "isConcrete": false
+ },
+ {
+  "lemma": "denge",
+  "band": 6,
+  "glossEn": "balance",
+  "isConcrete": false
+ },
+ {
+  "lemma": "öneri",
+  "band": 6,
+  "glossEn": "suggestion",
+  "isConcrete": false
+ },
+ {
+  "lemma": "eleştiri",
+  "band": 6,
+  "glossEn": "criticism",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yorum",
+  "band": 6,
+  "glossEn": "comment",
+  "isConcrete": false
+ },
+ {
+  "lemma": "değerlendirmek",
+  "band": 6,
+  "glossEn": "evaluate",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yorumlamak",
+  "band": 6,
+  "glossEn": "interpret",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sınıflandırmak",
+  "band": 6,
+  "glossEn": "classify",
+  "isConcrete": false
+ },
+ {
+  "lemma": "üretmek",
+  "band": 6,
+  "glossEn": "produce",
+  "isConcrete": false
+ },
+ {
+  "lemma": "tüketmek",
+  "band": 6,
+  "glossEn": "consume",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yararlanmak",
+  "band": 6,
+  "glossEn": "benefit",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sürdürmek",
+  "band": 6,
+  "glossEn": "sustain",
+  "isConcrete": false
+ },
+ {
+  "lemma": "etkilemek",
+  "band": 6,
+  "glossEn": "affect",
+  "isConcrete": false
+ },
+ {
+  "lemma": "yansıtmak",
+  "band": 6,
+  "glossEn": "reflect",
+  "isConcrete": false
+ },
+ {
+  "lemma": "soyut",
+  "band": 6,
+  "glossEn": "abstract",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kapsamlı",
+  "band": 6,
+  "glossEn": "comprehensive",
+  "isConcrete": false
+ },
+ {
+  "lemma": "sürdürülebilir",
+  "band": 6,
+  "glossEn": "sustainable",
+  "isConcrete": false
+ },
+ {
+  "lemma": "evrensel",
+  "band": 6,
+  "glossEn": "universal",
+  "isConcrete": false
+ },
+ {
+  "lemma": "bilimsel",
+  "band": 6,
+  "glossEn": "scientific",
+  "isConcrete": false
+ },
+ {
+  "lemma": "toplumsal",
+  "band": 6,
+  "glossEn": "social",
+  "isConcrete": false
+ },
+ {
+  "lemma": "bireysel",
+  "band": 6,
+  "glossEn": "individual",
+  "isConcrete": false
+ },
+ {
+  "lemma": "ortak",
+  "band": 6,
+  "glossEn": "common",
+  "isConcrete": false
+ },
+ {
+  "lemma": "kurum",
+  "band": 6,
+  "glossEn": "institution",
+  "isConcrete": true
+ },
+ {
+  "lemma": "erişim",
+  "band": 6,
+  "glossEn": "access",
+  "isConcrete": false
+ }
+]

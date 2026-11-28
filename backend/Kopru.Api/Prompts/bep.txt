@@ -1,0 +1,1 @@
+Bir işitme engelli öğrencinin kelime öğrenme verileri aşağıda. Öğretmen için bu hafta uygulanabilecek, ölçülebilir 3 kısa BEP hedefi yaz ve odaklanılacak en fazla 5 kelime seç. Hedefler Türkçe olsun ve sesli yönergeye dayanmasın (görsel, işaret dili ve yazılı etkinlikler). Sadece şu JSON'u döndür: {"weeklyGoals": ["...", "...", "..."], "focusLemmas": ["..."]}

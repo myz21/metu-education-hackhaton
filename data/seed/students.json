@@ -1,0 +1,5 @@
+[
+  { "name": "Ali",  "readingLevelBand": 1, "interest": null,     "placementHighestBand": 1, "extraKnown": [] },
+  { "name": "Ece",  "readingLevelBand": 3, "interest": null,     "placementHighestBand": 3, "extraKnown": [] },
+  { "name": "Mert", "readingLevelBand": 2, "interest": "futbol", "placementHighestBand": 2, "extraKnown": ["takım","maç","gol","oyuncu","forma","hakem","taraftar","kupa"] }
+]

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.venv/
+public/models/*.task
+public/mediapipe/
+*.tsbuildinfo

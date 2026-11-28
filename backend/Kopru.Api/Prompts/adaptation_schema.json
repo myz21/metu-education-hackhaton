@@ -1,0 +1,13 @@
+{
+  "title": "string",
+  "sentences": ["string"],
+  "newWords": [{ "surface": "string", "lemma": "string", "glossEn": "string" }],
+  "questions": [
+    {
+      "question": "string",
+      "targetLemma": "string",
+      "correctLemma": "string",
+      "options": [{ "lemma": "string", "label": "string", "glossEn": "string" }]
+    }
+  ]
+}

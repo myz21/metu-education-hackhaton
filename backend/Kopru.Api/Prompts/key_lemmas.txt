@@ -1,0 +1,1 @@
+Aşağıdaki Türkçe metnin anlamı için en önemli 3–6 içerik kelimesini kök (lemma) halinde ver. Fiilleri mastar halinde yaz (ör. okumak). Özel isimleri dahil etme. Sadece şu JSON'u döndür: {"keyLemmas": ["..."]}

@@ -114,8 +114,10 @@ export default function UploadText() {
           </div>
           {targetWords.length > 0 && (
             <div className={styles.targets}>
-              <span>Bu kelimeler metinde geçsin:</span>
-              {targetWords.map((w) => <WordChip key={w} tone="new">{w}</WordChip>)}
+              <span>Öğrencilerin zorlandığı kelimeler. Bu metinde geçenler sarı:</span>
+              {targetWords.map((w) => (
+                <WordChip key={w} tone={text.toLocaleLowerCase("tr").includes(w) ? "new" : "plain"}>{w}</WordChip>
+              ))}
             </div>
           )}
           {ocrState === "done" && (

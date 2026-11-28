@@ -72,3 +72,26 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Makasla kesilmiş kâğıt yaprak. Arka plan sözde öğede kesilir, böylece
+   üstüne yapıştırılan şeritler kenardan taşabilir. Gölge kesilmesin diye filter ile. */
+.paper-sheet {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 1px 1px rgb(27 35 51 / 0.1)) drop-shadow(0 3px 6px rgb(27 35 51 / 0.07));
+}
+
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sheet-fill, var(--sheet));
+  clip-path: polygon(0 3px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 2px));
+}
+
+/* Yapışık, gölgesiz kesik parça (seçenek kutuları gibi küçük öğeler) */
+.paper-cut {
+  border-radius: 0;
+  clip-path: polygon(0 3px, 100% 0, calc(100% - 2px) 100%, 2px calc(100% - 3px));
+}

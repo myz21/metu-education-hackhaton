@@ -13,5 +13,5 @@
 }
 
 .empty {
-  background: var(--ground);
+  background: transparent;
 }

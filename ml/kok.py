@@ -122,6 +122,7 @@ class Kelime:
     pictogram_url: str | None = None
     ozel_isim: bool = False
     tur: str | None = None  # Zeyrek'in sözcük türü: Noun, Verb, Adj... (sözleşmede yok)
+    sign_video_url: str | None = None  # Bakanlığın TİD Sözlüğü'ndeki video (ml/tid_sozluk.py)
 
     def sozlesme(self) -> dict:
         """Backend'in Word kaydı (snake_case)."""
@@ -132,7 +133,7 @@ class Kelime:
             "suffix": self.suffix,
             "suffix_meaning": self.suffix_meaning,
             "pictogram_url": self.pictogram_url,
-            "sign_video_url": None,
+            "sign_video_url": self.sign_video_url,
         }
 
 
@@ -226,7 +227,8 @@ def _kelime(token: str, cekirdek: str, bilinen: frozenset[str], cumle_basi: bool
         kok = tr_lower(cekirdek.split("'")[0])
         ek = cekirdek.split("'", 1)[1] if kesme else None
         ozel = buyuk and (kesme or not cumle_basi or kok not in bilinen)
-        return Kelime(token, kok, not ozel and kok not in bilinen, f"-{ek}" if ek else None, ozel_isim=ozel)
+        return Kelime(token, kok, not ozel and kok not in bilinen, f"-{ek}" if ek else None, ozel_isim=ozel,
+                      sign_video_url=None if ozel else _isaret_videosu(kok))
 
     def puan(c: _Cozum):
         return (
@@ -247,7 +249,16 @@ def _kelime(token: str, cekirdek: str, bilinen: frozenset[str], cumle_basi: bool
         pictogram_url=None if ozel else _picto(en_iyi.kok),
         ozel_isim=ozel,
         tur=en_iyi.tur,
+        sign_video_url=None if ozel else _isaret_videosu(en_iyi.kok),
     )
+
+
+def _isaret_videosu(kok: str) -> str | None:
+    """Durak kelimelere (ve, bir, o, on...) video verilmez: işe yaramaz ve yanlış anlam riski var
+    ("ona" bazen "on" köküyle çözülüyor, sözlükte "on" = 10 sayısı)."""
+    from .tid_sozluk import video_url  # tid_sozluk kok'u içe aktarıyor; döngü olmasın diye burada
+
+    return None if kok in durak_kelimeler() else video_url(kok)
 
 
 @lru_cache(maxsize=20000)

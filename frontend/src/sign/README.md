@@ -7,6 +7,7 @@ Tarayıcıda MediaPipe Holistic ile iskelet noktası çıkarma (görev B2). Nokt
 | `holistic.ts` | MediaPipe'ı CDN'den yükler (`package.json`'a dokunmadan), 75 noktayı çıkarır, iskeleti çizer |
 | `useSignRecorder.ts` | Kameradan canlı nokta çıkarır, canvas'a çizer, kaydeder; kaydı 30 fps'e denkleştirir |
 | `useCamera.ts`, `types.ts` | A'nın yazdığı kamera hook'u ve tipler (değiştirilmedi) |
+| `SignVideo.tsx` | TİD Sözlüğü videosu, altında kaynak notuyla. Kelime kartı (`WordSheet.tsx`) ve TİD pratik ekranı (`PracticeWord.tsx`) kullanıyor. Adresler ML'den: [ml/README.md](../../../ml/README.md#tid-videoları-bakanlığın-tid-sözlüğü) |
 | `test.html`, `TestPage.tsx` | B'nin test sayfası: http://localhost:5173/src/sign/test.html (sadece geliştirmede) |
 
 ## Ekranlara bağlantı: `SignRecorder.tsx`

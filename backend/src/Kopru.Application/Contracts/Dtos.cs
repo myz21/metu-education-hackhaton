@@ -27,7 +27,7 @@ public record StudentSummaryDto(
     string? StruggleWord,
     int LearnedThisWeek);
 
-public record WordMasteryDto(string Root, WordStatus Status, string? PictogramUrl);
+public record WordMasteryDto(string Root, WordStatus Status, string? PictogramUrl, string? SignVideoUrl);
 
 public record AssignmentHistoryDto(string Title, string Date, double Comprehension, int NewWords);
 
@@ -51,5 +51,5 @@ internal static class Mapping
 {
     public static StudentDto ToDto(this Student s) => new(s.Id, s.Name, s.KnownWordCount);
 
-    public static WordMasteryDto ToDto(this WordMastery w) => new(w.Root, w.Status, w.PictogramUrl);
+    public static WordMasteryDto ToDto(this WordMastery w) => new(w.Root, w.Status, w.PictogramUrl, w.SignVideoUrl);
 }

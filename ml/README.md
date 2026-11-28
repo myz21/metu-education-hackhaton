@@ -12,6 +12,7 @@
 - B kök dosyalara dokunmaz. B'nin ignore kuralları `ml/.gitignore` içinde.
 - B'nin yerel dosyaları: `ml/.venv`, `ml/.env`, `ml/sonuclar/` ve `_local/ornek_videolar/`. `_local/` kök `.gitignore`'da zaten var.
 - Kök dosyada bir değişiklik gerekirse (ör. `docker-compose.yml`'a `ml` servisi eklemek) A'ya söylenir, A ekler.
+- **TİD videoları (A'nın dosyalarında, kullanıcının isteğiyle):** sözlük ve pratik ekranında video gösterilmesi, backend'de `WordMastery.SignVideoUrl` alanı ve yeni demo metni "Ayşe hastanede". Değişen dosyaların tam listesi: [demo_onerisi.md](demo_onerisi.md#değişen-dosyalar).
 - **B2 bağlantısı:** kamera kaydı A'nın `frontend/src/sign/SignRecorder.tsx` bileşeninde. B2 bağlantısı bu dosyada birkaç satır; görünüm A'nın. Ayrıntı: [frontend/src/sign/README.md](../frontend/src/sign/README.md). A'nın ekran dosyalarına (`SignAnswer.tsx`, `PracticeWord.tsx`) dokunulmuyor.
 
 ## Kurulum ve çalıştırma
@@ -92,7 +93,7 @@ Backend'deki `HttpMlService.AdaptAsync` ile aynı sözleşme:
   "target_words": ["görevli"] }                      // öğretmenin hedefleri: metinde mutlaka geçer
 // cevap
 { "words": [{ "surface": "kütüphaneye", "root": "kütüphane", "is_new": true, "suffix": "-ye",
-              "suffix_meaning": "bir yere doğru", "pictogram_url": "/pictograms/kutuphane.png", "sign_video_url": null }],
+              "suffix_meaning": "bir yere doğru", "pictogram_url": "/pictograms/kutuphane.png", "sign_video_url": null }],   // sözlükte varsa: "https://tidsozluk.aile.gov.tr/vidz_proc/.../..._cr_0.5.mp4"
   "questions": [{ "id": "q1", "text": "Ayşe ne aldı?", "answer": "kitap", "target_root": "kitap",
                   "options": [{ "sign": "kitap", "label": "kitap", "pictogram_url": "..." }] }],
   "new_word_ratio": 0.083, "passed_validation": true, "attempts": 1, "new_roots": ["kütüphane"] }
@@ -109,6 +110,8 @@ Nasıl çalışır:
    - geçerli soru yoksa önce ayrı bir soru isteği atılır, o da olmazsa yedek soru ("Metinde hangisi var?") üretilir
 5. **Önbellek (B7, `ml/llm.py`):** her Gemini cevabı `ml/.cache/llm/` altına yazılır. Aynı metin ve öğrenci tekrar gelirse internete çıkılmaz. `KOPRU_LLM_SADECE_ONBELLEK=1` ile tamamen çevrimdışı çalışır.
 
+6. **TİD videosu (`ml/tid_sozluk.py`):** her kelimenin `sign_video_url` alanı, T.C. Aile ve Sosyal Hizmetler Bakanlığı'nın [Güncel TİD Sözlüğü](https://tidsozluk.aile.gov.tr)'ndeki videoyla doldurulur. Ayrıntı aşağıda.
+
 Ayarlar (`ml/.env`, repoya girmez):
 
 | Değişken | Açıklama |
@@ -122,12 +125,29 @@ Ayarlar (`ml/.env`, repoya girmez):
 Varsayımlar:
 - Backend `known_roots` olarak sadece "öğrenildi" işaretli birkaç kökü gönderiyor (Ali için 7). Bu yüzden `ml/data/temel_kelimeler.txt` (yaygınlık sırasına göre ~300 kelime) eklendi; öğrencinin bildiği kelime sayısı N ise ilk N kelime bilinir sayılır.
 - `HttpMlService` şu an `known_word_count` göndermiyor, varsayılan 150. A gönderirse (`MlAdaptRequest.KnownWordCount` zaten var) seviye öğrenciye göre ayarlanır: cümle uzunluğu, anahtar kelime sayısı, temel liste.
-- Demo metninin öğretilecek kelimeleri (kütüphane, raf, görevli, ödünç) temel listede bilerek yok.
+- Demo metinlerinin öğretilecek kelimeleri (kütüphane, raf, görevli, ödünç; hemşire, muayene, ateş) temel listede bilerek yok.
+
+## TİD videoları (Bakanlığın TİD Sözlüğü)
+
+- **Kaynak:** T.C. Aile ve Sosyal Hizmetler Bakanlığı, Güncel Türk İşaret Dili Sözlüğü: ~2.000 kelime, anadili TİD olan kişiler işaretliyor.
+- **Liste:** `ml/data/tid_sozluk.json` dosyasında 1.989 kayıt ve 2.377 arama anahtarı var (kök → başlık, video, sözlük sayfası).
+  - Fiiller hem mastarlı hem kök hâliyle aranabilir: `gitmek` / `git`.
+  - Fiil kökü sadece İngilizce karşılık "To ..." ise eklenir. Bu yüzden "ekmek" kelimesinden "ek" kökü üretilmez.
+- **Kalite:** her kayıt için ilk işaret varyantının 810×540, 25 fps, ~3 sn'lik hâli kullanılır (~100 KB). Sitede daha büyük boyut yok.
+- **Videolar indirilmez, repoya girmez.** Bakanlığın sunucusundan oynatılır. Sitede bir lisans bilgisi yok; kaynağın arayüzde gösterilmesi önerilir. Demo sırasında internet gerekir.
+- **Doldurma:** `/ml/adapt` ve `/ml/roots` cevaplarında, sözlükte bulunan her kök için `sign_video_url` dolar.
+  - Özel isimler ve durak kelimeler (ve, bir, o, on...) boş kalır, çünkü "ona" bazen "on" köküyle çözülüyor ve sözlükte "on" 10 sayısı.
+  - Backend bu adresi kelime kartına (`Word`) ve öğrencinin sözlüğüne (`WordMastery`) taşıyor. Video kelime kartında, Sözlük ekranında ve TİD pratik ekranında `frontend/src/sign/SignVideo.tsx` bileşeniyle, kaynak notuyla birlikte oynatılıyor.
+- **Sınırlar:**
+  - Bazı kelimeler sözlükte yok: kütüphane, raf, ödünç.
+  - Birden çok anlamlı kelimelerde en sık kullanılan kayıt seçilir.
+- **Yenileme:** `python -m ml.tid_sozluk` (~4 dk). İstekler arasında bekler, sunucu yoğunsa tekrar dener.
+- **Demo metni:** eski metnin yeni kelimelerinin videosu olmadığı için, öğrettiği her kelimenin videosu olan "Ayşe hastanede" metnine geçildi: [demo_onerisi.md](demo_onerisi.md).
 
 ## Test
 
 ```powershell
-python -m pytest ml/tests -q                         # 54 test: tanıma, kök analizi, uyarlama döngüsü, Gemini istemcisi (internetsiz, sahte LLM)
+python -m pytest ml/tests -q                         # 68 test: tanıma, kök analizi, uyarlama, Gemini istemcisi, TİD sözlüğü (internetsiz, sahte LLM)
 python -m ml.video_ile_test _local/ornek_videolar    # çalışan servise videoları HTTP ile gönderir
 python -m tid.predict_video _local/ornek_videolar --json ml/sonuclar/sonuc.json   # servissiz, doğrudan model
 python -m ml.backend_ile_test                        # A'nın backend'i üzerinden uçtan uca (ön koşullar dosyanın başında)

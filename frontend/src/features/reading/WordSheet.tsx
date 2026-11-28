@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import type { Word } from "../../api";
 import { Button } from "../../design/components/Button";
 import { Pictogram } from "../../design/components/Pictogram";
+import { SignVideo } from "../../sign/SignVideo";
 import styles from "./WordSheet.module.css";
 
 interface Props {
@@ -53,7 +54,7 @@ export function WordSheet({ word, onClose }: Props) {
               <span className={styles.label}>TİD video</span>
               <div className={styles.videoBody}>
                 {word.signVideoUrl ? (
-                  <video src={word.signVideoUrl} autoPlay loop muted playsInline aria-label={`${word.root} işareti`} />
+                  <SignVideo src={word.signVideoUrl} label={word.root} />
                 ) : (
                   <>
                     <Hand size={32} aria-hidden="true" />

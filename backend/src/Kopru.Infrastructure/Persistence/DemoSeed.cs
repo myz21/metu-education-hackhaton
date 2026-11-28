@@ -23,7 +23,7 @@ public static class DemoSeed
         {
             foreach (var (root, status, p) in words)
             {
-                var w = new WordMastery(s.Id, root, status, p is null ? null : Picto(p));
+                var w = new WordMastery(s.Id, root, status, p is null ? null : Picto(p), Video(root));
                 if (status == WordStatus.Learned) w.SetLearnedAt(now.AddDays(-Random.Shared.Next(0, 5)));
                 s.Words.Add(w);
             }
@@ -31,14 +31,14 @@ public static class DemoSeed
 
         const WordStatus U = WordStatus.Unknown, L = WordStatus.Learning, D = WordStatus.Learned;
         Words(ali, ("kitap", D, "kitap"), ("ev", D, "ev"), ("okul", D, "okul"), ("anne", D, null), ("git", D, "git"),
-            ("al", L, "al"), ("kalem", D, "kalem"), ("aile", L, "aile"), ("pazar", U, null),
-            ("kütüphane", L, "kutuphane"), ("öğretmen", D, "ogretmen"), ("arkadaş", L, "arkadas"));
-        Words(ece, ("kitap", D, "kitap"), ("aile", D, "aile"), ("raf", D, "raf"), ("kütüphane", L, "kutuphane"),
-            ("görevli", L, "gorevli"), ("ödünç", D, null), ("şehir", D, null), ("hafta", D, null),
-            ("doktor", D, "doktor"), ("arkadaş", D, "arkadas"), ("pazar", D, null), ("eczane", U, null));
-        Words(mert, ("kitap", D, "kitap"), ("ev", D, "ev"), ("aile", D, "aile"), ("git", D, "git"), ("al", D, "al"),
-            ("kütüphane", L, "kutuphane"), ("görevli", L, "gorevli"), ("raf", L, "raf"), ("okul", D, "okul"),
-            ("öğretmen", L, "ogretmen"), ("mutlu", D, null), ("hafta", L, null));
+            ("baba", D, null), ("kalem", D, "kalem"), ("doktor", L, "doktor"), ("hastane", L, null),
+            ("hemşire", L, null), ("muayene", L, null), ("öğretmen", D, "ogretmen"), ("arkadaş", L, "arkadas"));
+        Words(ece, ("kitap", D, "kitap"), ("aile", D, "aile"), ("baba", D, null), ("doktor", D, "doktor"),
+            ("hastane", D, null), ("ilaç", D, null), ("hasta", D, null), ("hemşire", L, null),
+            ("muayene", L, null), ("ateş", L, null), ("arkadaş", D, "arkadas"), ("pazar", U, null));
+        Words(mert, ("kitap", D, "kitap"), ("ev", D, "ev"), ("aile", D, "aile"), ("git", D, "git"), ("baba", D, null),
+            ("doktor", D, "doktor"), ("hasta", D, null), ("hastane", L, null), ("hemşire", L, null), ("okul", D, "okul"),
+            ("muayene", L, null), ("ateş", L, null));
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         (double, int)[][] past = [[(0.5, 2), (0.5, 1)], [(1, 3), (1, 2)], [(0.5, 2), (0.75, 2)]];
@@ -58,9 +58,9 @@ public static class DemoSeed
 
         var assignments = adaptations.Select(a =>
             new Assignment($"assignment-{a.StudentId}", a.StudentId, text.Id, Title, a.Words, a.Questions)).ToList();
-        assignments[0].RecordWordTap("kütüphane"); // Ali okuyor ve kelimeye dokundu
-        ali.WordFor("kütüphane").RecordTap();
-        assignments[2].Submit("q1", "kitap");      // Mert ilk soruyu cevapladı
+        assignments[0].RecordWordTap("hemşire"); // Ali okuyor ve kelimeye dokundu
+        ali.WordFor("hemşire").RecordTap();
+        assignments[2].Submit("q1", "baba");      // Mert ilk soruyu cevapladı
         assignments.ForEach(a => a.ClearDomainEvents());
         db.Assignments.AddRange(assignments);
 

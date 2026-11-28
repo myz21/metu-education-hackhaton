@@ -22,14 +22,15 @@ public class Student : AggregateRoot
     public IEnumerable<string> KnownRoots =>
         Words.Where(w => w.Status == WordStatus.Learned).Select(w => w.Root);
 
-    public WordMastery WordFor(string root, string? pictogramUrl = null)
+    public WordMastery WordFor(string root, string? pictogramUrl = null, string? signVideoUrl = null)
     {
         var word = Words.FirstOrDefault(w => w.Root == root);
         if (word is null)
         {
-            word = new WordMastery(Id, root, WordStatus.Unknown, pictogramUrl);
+            word = new WordMastery(Id, root, WordStatus.Unknown, pictogramUrl, signVideoUrl);
             Words.Add(word);
         }
+        else word.FillMedia(pictogramUrl, signVideoUrl);
         return word;
     }
 

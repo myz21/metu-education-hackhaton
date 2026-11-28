@@ -6,6 +6,7 @@ import { usePracticeSign, useWords } from "../../api/queries";
 import { Button, ButtonLink } from "../../design/components/Button";
 import { Pictogram } from "../../design/components/Pictogram";
 import { SignRecorder } from "../../sign/SignRecorder";
+import { SignVideo } from "../../sign/SignVideo";
 import type { SignRecording } from "../../sign/types";
 import styles from "./Practice.module.css";
 
@@ -39,9 +40,15 @@ export default function PracticeWord() {
             <p className={styles.instruction}>Bu kelimenin işaretini kameraya yap.</p>
           </div>
         </div>
-        <p className={styles.video}>
-          <Hand size={24} aria-hidden="true" /> Öğretmen videosu henüz eklenmedi. Bildiğin gibi dene.
-        </p>
+        {word?.signVideoUrl ? (
+          <div style={{ maxWidth: 480, marginInline: "auto" }}>
+            <SignVideo src={word.signVideoUrl} label={root} />
+          </div>
+        ) : (
+          <p className={styles.video}>
+            <Hand size={24} aria-hidden="true" /> Bu kelimenin videosu yok. Bildiğin gibi dene.
+          </p>
+        )}
       </section>
 
       {!result && <SignRecorder key={attempt} onRecorded={onRecorded} startLabel="Kamerayı aç" />}

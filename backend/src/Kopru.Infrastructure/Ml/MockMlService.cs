@@ -1,0 +1,30 @@
+using Kopru.Application.Abstractions;
+using Kopru.Infrastructure.Demo;
+using Microsoft.EntityFrameworkCore;
+
+namespace Kopru.Infrastructure.Ml;
+
+/// <summary>
+/// Python servisi hazır olana kadar kullanılan sahte ML servisi.
+/// Uyarlama: bilinen kelime sayısına göre hazır demo metni. Tanıma: sorunun doğru cevabı.
+/// </summary>
+public class MockMlService(IAppDbContext db) : IMlService
+{
+    public async Task<MlAdaptation> AdaptAsync(MlAdaptRequest request, CancellationToken ct = default)
+    {
+        await Task.Delay(800, ct);
+        var sentence = DemoContent.AdaptationForKnownCount(request.KnownWordCount);
+        return new MlAdaptation(DemoContent.Words(sentence), DemoContent.Questions());
+    }
+
+    public async Task<MlRecognition> RecognizeAsync(MlRecognizeRequest request, CancellationToken ct = default)
+    {
+        await Task.Delay(600, ct);
+        var assignments = await db.Assignments.AsNoTracking().ToListAsync(ct);
+        var question = assignments.SelectMany(a => a.Questions)
+            .FirstOrDefault(q => q.Options.Select(o => o.Sign).SequenceEqual(request.Candidates));
+        var prediction = question?.Answer ?? request.Candidates[0];
+        var scores = request.Candidates.ToDictionary(c => c, c => c == prediction ? 0.94 : 0.02);
+        return new MlRecognition(prediction, 0.94, scores);
+    }
+}

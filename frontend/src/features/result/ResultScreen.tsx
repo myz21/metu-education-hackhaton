@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import type { Word } from "../../api";
 import { ButtonLink } from "../../design/components/Button";
+import { Pill } from "../../design/components/Pill";
 import { WordChip } from "../../design/components/WordChip";
 import { Pictogram } from "../../design/components/Pictogram";
 import styles from "./ResultScreen.module.css";
@@ -26,7 +27,8 @@ export default function ResultScreen() {
       <section className={`card ${styles.scoreCard}`}>
         <span className={`${styles.score} ${correct === total ? "" : styles.partial}`}>{correct}/{total}</span>
         <h1 className={styles.title}>{correct === total ? "Hepsini bildin!" : "İyi çalıştın!"}</h1>
-        <p className={styles.sub}>{total} sorudan {correct} tanesi doğru</p>
+        <p className={styles.sub}>{total} sorudan {correct} tanesini ilk denemede bildin</p>
+        {correct > 0 && <Pill tone="blue">Doğru cevaplardan +{correct * 10} puan</Pill>}
       </section>
 
       {unique.length > 0 && (

@@ -13,16 +13,24 @@ export interface Word {
   surface: string; // metinde geçtiği hâli: "kütüphaneye"
   root: string; // "kütüphane"
   suffix?: string; // "-ye"
+  suffixMeaning?: string; // "bir yere doğru"
   isNew: boolean;
   pictogramUrl?: string;
   signVideoUrl?: string; // TİD videosu
 }
 
+/** Soru seçeneği. `sign` AUTSL listesindeki işaretin adı, `label` ekranda görünen hâli. */
+export interface AnswerOption {
+  sign: string; // "ogretmen"
+  label: string; // "öğretmen"
+  pictogramUrl?: string;
+}
+
 export interface Question {
   id: string;
   text: string;
-  options: string[]; // AUTSL kelimeleri: işaretle cevaplanabilir
-  answer: string;
+  options: AnswerOption[];
+  answer: string; // doğru seçeneğin `sign` değeri
 }
 
 export interface AdaptedText {
@@ -34,7 +42,9 @@ export interface AdaptedText {
 
 export interface AdaptationResult {
   textId: string;
+  title: string;
   original: string;
+  newWordLimit: number; // öğretmenin seçtiği üst sınır, ör. 0.10
   adaptations: AdaptedText[];
 }
 
@@ -47,4 +57,43 @@ export interface Assignment {
 export interface AnswerResult {
   correct: boolean;
   selected: string;
+}
+
+/** Öğrencinin şu anki durumu (öğretmen paneli). */
+export type StudentActivity =
+  | { kind: "idle" }
+  | { kind: "reading"; title: string }
+  | { kind: "answering"; title: string; question: number; total: number }
+  | { kind: "done"; title: string };
+
+export interface StudentSummary {
+  student: Student;
+  activity: StudentActivity;
+  lastComprehension?: number; // son ödevdeki doğru oranı, 0–1
+  struggleWord?: string; // en çok dokunulan yeni kelime
+  learnedThisWeek: number;
+}
+
+export interface WordMastery {
+  root: string;
+  status: WordStatus;
+  pictogramUrl?: string;
+}
+
+export interface AssignmentHistory {
+  title: string;
+  date: string; // ISO
+  comprehension: number; // 0–1
+  newWords: number;
+}
+
+export interface StudentDetail {
+  student: Student;
+  words: WordMastery[];
+  history: AssignmentHistory[];
+  suggestedWords: string[];
+}
+
+export interface StudentProgress {
+  learnedThisWeek: WordMastery[];
 }

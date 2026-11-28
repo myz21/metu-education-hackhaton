@@ -1,16 +1,39 @@
 // Ekranlar sadece `api` nesnesini kullanır, verinin nereden geldiğini bilmez.
 // .env.development içinde VITE_MOCK=true iken sahte veri, false iken .NET API kullanılır.
 
+import type { SignRecording } from "../sign/types";
 import { httpApi } from "./http";
 import { mockApi } from "./mock";
-import type { SignRecording } from "../sign/types";
-import type { AdaptationResult, AnswerResult, Assignment, Student } from "./types";
+import type {
+  AdaptationResult,
+  AnswerResult,
+  Assignment,
+  Student,
+  StudentDetail,
+  StudentProgress,
+  StudentSummary,
+} from "./types";
+
+export interface AdaptRequest {
+  title: string;
+  text: string;
+  studentIds: string[];
+  newWordLimit: number;
+}
 
 export interface Api {
   getStudents(): Promise<Student[]>;
-  adaptText(text: string, studentIds: string[]): Promise<AdaptationResult>;
+  getClassOverview(): Promise<StudentSummary[]>;
+  getStudentDetail(studentId: string): Promise<StudentDetail>;
+  adaptText(request: AdaptRequest): Promise<AdaptationResult>;
+  getAdaptation(textId: string): Promise<AdaptationResult>;
+  /** Öğretmen önizlemeyi onaylar, metin öğrencilere ödev olarak gider */
+  publishAdaptation(textId: string): Promise<void>;
   getAssignments(studentId: string): Promise<Assignment[]>;
   getAssignment(assignmentId: string): Promise<Assignment>;
+  getProgress(studentId: string): Promise<StudentProgress>;
+  /** Öğrenci bir kelimeye dokundu: "bu kelimeyi bilmiyorum" sinyali */
+  reportWordTap(assignmentId: string, root: string): Promise<void>;
   /** Dokunarak verilen cevap */
   submitAnswer(assignmentId: string, questionId: string, selected: string): Promise<AnswerResult>;
   /** İşaretle verilen cevap: kare başına 75 noktanın (x, y) koordinatları */

@@ -8,14 +8,21 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`${res.status} ${path}`);
+  if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
 
 export const httpApi: Api = {
   getStudents: () => request("/students"),
-  adaptText: (text, studentIds) => request("/texts", { text, studentIds }),
+  getClassOverview: () => request("/classes/current/overview"),
+  getStudentDetail: (studentId) => request(`/students/${studentId}`),
+  adaptText: (body) => request("/texts", body),
+  getAdaptation: (textId) => request(`/texts/${textId}`),
+  publishAdaptation: (textId) => request(`/texts/${textId}/publish`, {}),
   getAssignments: (studentId) => request(`/students/${studentId}/assignments`),
   getAssignment: (assignmentId) => request(`/assignments/${assignmentId}`),
+  getProgress: (studentId) => request(`/students/${studentId}/progress`),
+  reportWordTap: (assignmentId, root) => request(`/assignments/${assignmentId}/word-taps`, { root }),
   submitAnswer: (assignmentId, questionId, selected) =>
     request(`/assignments/${assignmentId}/answers`, { questionId, selected }),
   submitSignAnswer: (assignmentId, questionId, frames) =>

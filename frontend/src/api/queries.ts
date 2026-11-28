@@ -1,11 +1,18 @@
 // Ekranların kullandığı TanStack Query hook'ları.
 // Yükleniyor, hata ve önbellek durumları buradan gelir.
 
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { api } from "./index";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { SignRecording } from "../sign/types";
+import { api, type AdaptRequest } from "./index";
 
 export const useStudents = () =>
   useQuery({ queryKey: ["students"], queryFn: api.getStudents });
+
+export const useClassOverview = () =>
+  useQuery({ queryKey: ["class-overview"], queryFn: api.getClassOverview });
+
+export const useStudentDetail = (studentId: string) =>
+  useQuery({ queryKey: ["student", studentId], queryFn: () => api.getStudentDetail(studentId) });
 
 export const useAssignments = (studentId: string) =>
   useQuery({ queryKey: ["assignments", studentId], queryFn: () => api.getAssignments(studentId) });
@@ -13,14 +20,35 @@ export const useAssignments = (studentId: string) =>
 export const useAssignment = (assignmentId: string) =>
   useQuery({ queryKey: ["assignment", assignmentId], queryFn: () => api.getAssignment(assignmentId) });
 
-export const useAdaptText = () =>
-  useMutation({
-    mutationFn: ({ text, studentIds }: { text: string; studentIds: string[] }) =>
-      api.adaptText(text, studentIds),
+export const useProgress = (studentId: string) =>
+  useQuery({ queryKey: ["progress", studentId], queryFn: () => api.getProgress(studentId) });
+
+export const useAdaptText = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (request: AdaptRequest) => api.adaptText(request),
+    // Önizleme sayfası sonucu önbellekten okur, sayfa yenilenirse sunucudan ister.
+    onSuccess: (result) => client.setQueryData(["adaptation", result.textId], result),
   });
+};
+
+export const useAdaptation = (textId: string) =>
+  useQuery({ queryKey: ["adaptation", textId], queryFn: () => api.getAdaptation(textId) });
+
+export const usePublishAdaptation = () =>
+  useMutation({ mutationFn: (textId: string) => api.publishAdaptation(textId) });
+
+export const useReportWordTap = (assignmentId: string) =>
+  useMutation({ mutationFn: (root: string) => api.reportWordTap(assignmentId, root) });
 
 export const useSubmitAnswer = (assignmentId: string) =>
   useMutation({
     mutationFn: ({ questionId, selected }: { questionId: string; selected: string }) =>
       api.submitAnswer(assignmentId, questionId, selected),
+  });
+
+export const useSubmitSignAnswer = (assignmentId: string) =>
+  useMutation({
+    mutationFn: ({ questionId, frames }: { questionId: string; frames: SignRecording }) =>
+      api.submitSignAnswer(assignmentId, questionId, frames),
   });

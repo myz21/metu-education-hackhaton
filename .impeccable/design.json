@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T17:38:39.892154+00:00",
+  "generatedAt": "2026-11-28T17:49:49.121455+00:00",
   "title": "Design System: Köprü",
   "extensions": {
     "colorMeta": {
@@ -474,7 +474,7 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Arayüz metni ve açıklama."
+        "purpose": "Arayüz metni ve açıklama. Büyük yazı modunda kök boyut %118,75."
       },
       "label": {
         "displayName": "Label",
@@ -491,6 +491,11 @@
         "name": "shadow-lift",
         "value": "0 10px 25px -5px rgb(15 23 42 / 0.12)",
         "purpose": "Kelime kartı ve sabit gönder çubuğu gibi açılan katmanlar."
+      },
+      {
+        "name": "shadow-tabbar",
+        "value": "0 -4px 16px rgb(15 23 42 / 0.06)",
+        "purpose": "Öğrenci alt sekme çubuğu."
       },
       {
         "name": "ring-selected",
@@ -571,7 +576,7 @@
       "refersTo": "word-chip-new",
       "description": "İmza öğe. Kök kalın, ek ayrı parça, durum şekille kodlu.",
       "html": "<p class=\"ds-read\"><span class=\"ds-chip ds-plain\"><b>Ali</b></span> <button class=\"ds-chip ds-new\"><b>kütüphane</b><span class=\"ds-suf\">ye</span></button> <span class=\"ds-chip ds-learning\"><b>git</b><span class=\"ds-suf\">ti</span></span> <span class=\"ds-chip ds-learned\"><b>kitap</b><span class=\"ds-suf\">lar</span></span></p>",
-      "css": ".ds-read{font-family:Lexend,Inter,system-ui,sans-serif;font-size:1.5rem;line-height:1.35;display:flex;flex-wrap:wrap;gap:12px .3em}.ds-chip{display:inline-flex;gap:2px;padding:.08em .32em;border-radius:8px;border:1.5px solid transparent;font:inherit;line-height:1.35}.ds-chip b{font-weight:600}.ds-suf{font-weight:400;opacity:.85}.ds-suf::before{content:'\\00B7';margin:0 .06em;opacity:.5}.ds-new{background:#fef3c7;border-color:#fef3c7;border-bottom:2px solid #f59e0b;color:#78350f;cursor:pointer;transition:box-shadow .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}.ds-new .ds-suf{color:#9a3412}.ds-new:hover,.ds-new:focus-visible{box-shadow:0 0 0 3px #f59e0b;outline:none}.ds-new:active{transform:scale(.97)}.ds-learning{background:linear-gradient(90deg,#ffedd5 0 50%,#fff 50% 100%);border-color:#f97316;color:#9a3412}.ds-learned{background:#dcfce7;border-color:#dcfce7;color:#15803d}.ds-plain{color:#0f172a}.ds-plain b{color:#1e3a8a}"
+      "css": ".ds-read{font-family:Lexend,Inter,system-ui,sans-serif;font-size:1.5rem;line-height:1.35;display:flex;flex-wrap:wrap;gap:12px .3em}.ds-chip{display:inline-flex;gap:2px;padding:.08em .32em;border-radius:8px;border:1.5px solid transparent;font:inherit;line-height:1.35}.ds-chip b{font-weight:600}.ds-suf{font-weight:400;opacity:.85}.ds-suf::before{content:'\\00B7';margin:0 .06em;opacity:.5}.ds-new{background:#fef3c7;border-color:#fef3c7;border-bottom:2px solid #f59e0b;color:#78350f;cursor:pointer;transition:box-shadow .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}.ds-new .ds-suf{color:#9a3412}.ds-new:hover,.ds-new:focus-visible{box-shadow:0 0 0 3px #f59e0b;outline:none}.ds-new:active{transform:scale(.97)}.ds-learning{background:linear-gradient(90deg,#ffedd5 0 50%,#fff 50% 100%);border-color:#f97316;color:#9a3412}.ds-learned{background:#dcfce7;border-color:#dcfce7;color:#15803d}.ds-plain{background:#eef2ff;border-color:#eef2ff;color:#0f172a}.ds-plain b{color:#1e3a8a;font-weight:500}"
     },
     {
       "name": "Pill",
@@ -620,6 +625,54 @@
       "description": "Baş harf dairesi, öğrenci renginde. Fotoğraf yok.",
       "html": "<span class=\"ds-av\" style=\"background:#db2777\">A</span> <span class=\"ds-av\" style=\"background:#7c3aed\">E</span> <span class=\"ds-av\" style=\"background:#0e7490\">M</span>",
       "css": ".ds-av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:9999px;color:#fff;font-family:Lexend,Inter,sans-serif;font-weight:700;font-size:18px}"
+    },
+    {
+      "name": "Öğrenci Sekme Çubuğu",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Altta sabit üç sekme. Odaklı görev ekranlarında gizli.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg>Okuma</a><a href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg>Sözlüğüm</a><a href=\"#\" class=\"ds-tid\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 11V6a2 2 0 0 0-4 0v5\"/><path d=\"M14 10V4a2 2 0 0 0-4 0v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-4 0v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></svg>TİD Pratik</a></nav>",
+      "css": ".ds-tabs{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;padding:8px 12px;background:#fff;border-top:1px solid #cbd5e1;border-radius:16px 16px 0 0;box-shadow:0 -4px 16px rgb(15 23 42 / .06);font-family:Inter,system-ui,sans-serif}.ds-tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:12px;color:#475569;font-size:.875rem;font-weight:600;text-decoration:none}.ds-tabs a:hover{background:#f1f5f9}.ds-tabs a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.ds-tabs a[aria-current=page]{background:#eef2ff;color:#1e40af}.ds-tabs a.ds-tid:hover{background:#ccfbf1;color:#115e59}"
+    },
+    {
+      "name": "Filtre Hapları",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Sayılı filtre hapları, seçili olan kobalt dolgu.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-filter\" aria-pressed=\"true\">Hepsi <span>24</span></button><button class=\"ds-filter\" aria-pressed=\"false\">Öğreniliyor <span>6</span></button><button class=\"ds-filter\" aria-pressed=\"false\">Öğrenildi <span>11</span></button></div>",
+      "css": ".ds-filters{display:flex;gap:8px;font-family:Inter,system-ui,sans-serif}.ds-filter{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:9999px;background:#fff;color:#475569;font:inherit;font-weight:600;cursor:pointer}.ds-filter span{min-width:22px;padding:0 6px;border-radius:9999px;background:#f1f5f9;font-size:.75rem;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}.ds-filter:hover{border-color:#94a3b8}.ds-filter:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.ds-filter[aria-pressed=true]{background:#1e40af;border-color:#1e40af;color:#fff}.ds-filter[aria-pressed=true] span{background:rgb(255 255 255 / .2)}"
+    },
+    {
+      "name": "İşaret Kaydedici",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Turkuaz çerçeveli ortak kamera penceresi.",
+      "html": "<div class=\"ds-rec\"><span class=\"ds-live\"><i></i>Kamera açık</span><div class=\"ds-strip\">İşaretini yap<div class=\"ds-prog\"><span></span></div></div></div>",
+      "css": ".ds-rec{position:relative;aspect-ratio:4/3;max-width:360px;background:#0f172a;border:2px solid #14b8a6;border-radius:16px;overflow:hidden;font-family:Inter,system-ui,sans-serif}.ds-live{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:8px;padding:2px 12px;border-radius:9999px;background:#ccfbf1;color:#115e59;font-size:.875rem;font-weight:600}.ds-live i{width:8px;height:8px;border-radius:50%;background:#14b8a6;animation:ds-pulse 1.4s ease-in-out infinite}@keyframes ds-pulse{50%{opacity:.3}}.ds-strip{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:12px;background:rgb(15 23 42 / .85);color:#fff;font-size:.875rem;font-weight:600}.ds-prog{height:6px;margin-top:8px;border-radius:9999px;background:rgb(255 255 255 / .2);overflow:hidden}.ds-prog span{display:block;width:60%;height:100%;background:#14b8a6}@media (prefers-reduced-motion:reduce){.ds-live i{animation:none}}"
+    },
+    {
+      "name": "Erişilebilirlik Menüsü",
+      "kind": "custom",
+      "refersTo": "a11y-trigger",
+      "description": "Büyük yazı ve yüksek kontrast seçenekleri.",
+      "html": "<div class=\"ds-a11y\"><button class=\"ds-a11y-btn\" aria-expanded=\"true\" aria-label=\"Erişilebilirlik ayarları\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"16\" cy=\"4\" r=\"1\"/><path d=\"m18 19 1-7-6 1\"/><path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/><path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/><path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/></svg></button><div class=\"ds-a11y-menu\"><label>Büyük yazı<input type=\"checkbox\" checked></label><label>Yüksek kontrast<input type=\"checkbox\"></label></div></div>",
+      "css": ".ds-a11y{font-family:Inter,system-ui,sans-serif}.ds-a11y-btn{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:12px;background:#eef2ff;color:#1e40af;cursor:pointer}.ds-a11y-btn[aria-expanded=true]{background:#dbeafe}.ds-a11y-btn:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.ds-a11y-menu{width:240px;margin-top:8px;padding:8px;background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;box-shadow:0 10px 25px -5px rgb(15 23 42 / .12)}.ds-a11y-menu label{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;font-weight:600;cursor:pointer}.ds-a11y-menu label:hover{background:#f1f5f9}.ds-a11y-menu input{width:20px;height:20px;margin-left:auto;accent-color:#1e40af}"
+    },
+    {
+      "name": "Pratik Geri Bildirimi",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Doğru yeşil, tekrar dene mercan. Kırmızı yok.",
+      "html": "<div class=\"ds-fb ds-good\"><strong>Doğru!</strong><p>Bu işareti tanıdık.</p></div><div class=\"ds-fb ds-retry\"><strong>Tekrar dene</strong><p>Elini kılavuzun içinde tut.</p></div>",
+      "css": ".ds-fb{margin-bottom:12px;padding:16px 24px;border:1px solid;border-radius:16px;font-family:Inter,system-ui,sans-serif}.ds-fb strong{display:block;font-family:Lexend,Inter,sans-serif;font-size:1.25rem}.ds-fb p{margin:0;color:#475569}.ds-good{border-color:#15803d;background:#dcfce7}.ds-good strong{color:#15803d}.ds-retry{border-color:#f97316;background:#ffedd5}.ds-retry strong{color:#9a3412}"
+    },
+    {
+      "name": "Boş Pictogram Yuvası",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Resim yokken dürüst boş durum.",
+      "html": "<span class=\"ds-pict ds-empty\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"/><path d=\"M10.41 10.41a2 2 0 1 1-2.83-2.83\"/><line x1=\"13.5\" x2=\"6\" y1=\"13.5\" y2=\"21\"/><line x1=\"18\" x2=\"21\" y1=\"12\" y2=\"15\"/><path d=\"M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59\"/><path d=\"M21 15V5a2 2 0 0 0-2-2H9\"/></svg></span>",
+      "css": ".ds-pict{display:inline-grid;place-items:center;width:80px;height:80px;border-radius:12px}.ds-empty{background:#f1f5f9;border:1.5px dashed #cbd5e1;color:#94a3b8}.ds-empty svg{width:40%;height:40%}"
     }
   ],
   "narrative": {
@@ -632,7 +685,9 @@
       "Kelime durumu renkle birlikte şekille kodlanır (kesik çizgi, yarım dolu, dolu).",
       "Lexend okuma ve başlık, Inter arayüz.",
       "Rozet, filtre ve gezinme hap biçiminde.",
-      "Ses yok. Her işaret eyleminin dokunmatik karşılığı var."
+      "Ses yok. Her işaret eyleminin dokunmatik karşılığı var.",
+      "Her iki üst çubukta erişilebilirlik menüsü: büyük yazı ve yüksek kontrast.",
+      "Ekran yalnız doğru olanı söyler. Çocuğa güven yüzdesi gösterilmez, video yokken \"İzle\" yazılmaz."
     ],
     "rules": [
       {
@@ -642,7 +697,7 @@
       },
       {
         "name": "The Turkuaz Kapı Rule",
-        "body": "Turkuaz bir işaret dili kapısıdır. Bir eleman kamerayı, videoyu ya da işaret etmeyi göstermiyorsa turkuaz olamaz. Tek istisna kehribar \"yeni\" ile çift duran \"bilinen\" payıdır.",
+        "body": "Turkuaz bir işaret dili kapısıdır. Bir eleman kamerayı, videoyu ya da işaret etmeyi göstermiyorsa turkuaz olamaz. Tek istisna kehribar \"yeni\" ile çift duran \"bilinen\" payıdır (hap ve oran çubuğu). İlerleme, istatistik, bilgi notu ve yükleniyor göstergesi turkuaz değildir.",
         "section": "colors"
       },
       {
@@ -661,6 +716,11 @@
         "section": "typography"
       },
       {
+        "name": "The Tek İş Rule",
+        "body": "Okuma ve soru ekranları odaklı görevdir. Alt sekme çubuğu orada görünmez.",
+        "section": "layout"
+      },
+      {
         "name": "The Eşit Sütun Rule",
         "body": "Öğrenci karşılaştırması her zaman eşit genişlikte sütunlardır. Hiçbir öğrenci görsel olarak öne çıkarılmaz.",
         "section": "layout"
@@ -669,6 +729,11 @@
         "name": "The Kenarlık Önce Rule",
         "body": "Bir yüzeyi ayırmak için önce 1px kenarlık kullan. Gölge yalnız yüzeyin gerçekten diğerlerinin üstünde açıldığı yerde artar.",
         "section": "elevation"
+      },
+      {
+        "name": "The Doğruyu Söyle Rule",
+        "body": "Ekran yalnız gerçek olanı gösterir. Çocuğa güven yüzdesi gösterilmez, gerçek video yokken \"İzle\" yazılmaz, eksik içerik boş durum olarak açıkça söylenir.",
+        "section": "components"
       }
     ],
     "dos": [
@@ -679,10 +744,16 @@
       "**Do** yüzeyleri 1px `line` kenarlık ve 16px köşeli beyaz kartla ayır.",
       "**Do** rozet, filtre ve gezinmeyi hap biçiminde kur.",
       "**Do** dokunma hedeflerini en az 48px, çocuğun ana eylemini 56px yap.",
-      "**Do** öğrenciyi baş harf dairesiyle göster."
+      "**Do** öğrenciyi baş harf dairesiyle göster.",
+      "**Do** pictogram ya da video yoksa dürüst bir boş durum göster (kesik çizgili yuva, \"henüz eklenmedi\" notu).",
+      "**Do** pratikte yanlış denemeyi mercanla \"tekrar dene\" olarak göster.",
+      "**Do** her ölçüyü rem ile kur ki büyük yazı modu tüm ekranı orantılı büyütsün."
     ],
     "donts": [
       "**Don't** turkuazı işaret dili dışında bir şey için kullan. Tek istisna kehribar \"yeni\" ile çift duran \"bilinen\" payıdır.",
+      "**Don't** çocuğa güven yüzdesi ya da tanıma skoru göster. Kamera yalnız gördüğü işareti söyler.",
+      "**Don't** gerçek bir video yokken \"İzle\" düğmesi koy.",
+      "**Don't** okuma ve soru ekranında alt sekme çubuğunu göster.",
       "**Don't** kehribarı uyarı ya da genel vurgu rengi yap. O kök ve yeni kelimenin rengidir.",
       "**Don't** kelime durumunu yalnız renkle anlat.",
       "**Don't** ekranda teknik terim (DTW, BEP, Zeyrek, bimodal), hız düğmesi ya da doğrulanmamış iddia (müfredat uyumu, sahte yüzde) göster.",

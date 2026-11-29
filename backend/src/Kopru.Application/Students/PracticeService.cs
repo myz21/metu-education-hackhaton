@@ -27,7 +27,9 @@ public class PracticeService(IAppDbContext db, IMlService ml, ICurrentUser curre
         candidates.AddRange(distractors);
 
         var recognition = await ml.RecognizeAsync(new MlRecognizeRequest(request.Frames, candidates), ct);
-        var correct = recognition.Prediction == target;
+        // Soru cevabındaki gibi: düşük güvenli tahmin, aday kümesi dar olsa da doğru sayılmaz
+        var correct = recognition.Prediction == target
+            && recognition.Confidence >= Kopru.Application.Assignments.AssignmentService.MinSignConfidence;
         if (correct)
         {
             student.RecordCorrectSign();

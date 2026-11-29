@@ -20,7 +20,7 @@ import type {
 // Görsel: önce public/pictograms/ (Köprü sembolleri PNG; sembolü olmayan birkaç kelimede Noto Emoji SVG),
 // yoksa ARASAAC sitesinden (backend DemoContent.Picto ile aynı).
 const NOTO_PICTOS = new Set(["ates", "ilac", "para", "hediye"]);
-const LOCAL_PICTOS = new Set(["aile", "al", "anne", "arkadas", "baba", "bak", "doktor", "eczane", "ev", "gece", "gel", "getir", "git", "gorevli", "gotur", "hafta", "hastane", "hasta", "hemsire", "kalem", "kitap", "kutuphane", "muayene", "mutlu", "odunc", "ogretmen", "okul", "pazar", "raf", "sabah", "sehir", "uyu", "ver"]);
+const LOCAL_PICTOS = new Set(["aile", "al", "anne", "arkadas", "baba", "bak", "doktor", "eczane", "ev", "gece", "gel", "getir", "git", "gorevli", "gotur", "hafta", "hastane", "hasta", "hemsire", "kalem", "kitap", "kutuphane", "muayene", "mutlu", "odunc", "ogretmen", "okul", "pazar", "raf", "sabah", "sehir", "uyu", "ver", "park", "top", "kopek", "kedi", "elma", "ekmek", "otobus", "canta", "kos"]);
 const ARASAAC_PICTOS: Record<string, number> = {
   "ateş": 5470, "ilaç": 30116, "para": 4630, "hediye": 3149,
 };
@@ -40,6 +40,8 @@ export const SAMPLE_TEXT =
 // T.C. Aile ve Sosyal Hizmetler Bakanlığı, Güncel TİD Sözlüğü videoları (backend DemoContent.SignVideos ile aynı).
 const SIGN_VIDEOS: Record<string, string> = {
   "hemşire": "1565/degiske/1565-01_cr_0.5.mp4", "muayene": "1181/degiske/1181-01_cr_0.5.mp4", "ateş": "0746/degiske/746-01_cr_0.5.mp4", "hastane": "0318/degiske/318-01_cr_0.5.mp4", "doktor": "0157/degiske/157-01_cr_0.5.mp4", "ilaç": "0889/degiske/889-01_cr_0.5.mp4", "hasta": "0054/degiske/54-01_cr_0.5.mp4", "baba": "0025/degiske/25-01_cr_0.5.mp4", "anne": "0038/degiske/38-01_cr_0.5.mp4", "git": "0005/degiske/05-01_cr_0.5.mp4", "ev": "0073/degiske/73-01_cr_0.5.mp4", "gece": "0733/degiske/733-01_cr_0.5.mp4", "sabah": "0282/degiske/282-01_cr_0.5.mp4", "uyu": "0284/degiske/284-01_cr_0.5.mp4", "bak": "0013/degiske/13-01_cr_0.5.mp4", "ver": "0018/degiske/18-01_cr_0.5.mp4", "gel": "0020/degiske/20-01_cr_0.5.mp4", "arkadaş": "0055/degiske/55-01_cr_0.5.mp4", "öğretmen": "0094/degiske/94-01_cr_0.5.mp4", "kitap": "0061/degiske/61-01_cr_0.5.mp4", "okul": "0041/degiske/41-01_cr_0.5.mp4", "kalem": "0782/degiske/782-01_cr_0.5.mp4", "aile": "0074/degiske/74-01_cr_0.5.mp4", "al": "0044/degiske/44-01_cr_0.5.mp4", "mutlu": "0237/degiske/237-01_cr_0.5.mp4", "iyi": "0033/degiske/33-01_cr_0.5.mp4", "para": "0045/degiske/45-01_cr_0.5.mp4", "hediye": "0515/degiske/515-01_cr_0.5.mp4", "pazar": "1264/degiske/1264-03_cr_0.5.mp4",
+  // Yeni hikâyeler (ml/data/tid_sozluk.json)
+  "park": "1365/degiske/1365-01_cr_0.5.mp4", "top": "0439/degiske/439-01_cr_0.5.mp4", "köpek": "1175/degiske/1175-01_cr_0.5.mp4", "kedi": "0644/degiske/644-01_cr_0.5.mp4", "elma": "1323/degiske/1323-01_cr_0.5.mp4", "ekmek": "0529/degiske/529-01_cr_0.5.mp4", "otobüs": "0181/degiske/181-01_cr_0.5.mp4", "koş": "0380/degiske/380-01_cr_0.5.mp4", "çanta": "0976/degiske/976-01_cr_0.5.mp4", "araba": "0043/degiske/43-01_cr_0.5.mp4", "dede": "0188/degiske/188-01_cr_0.5.mp4", "oyna": "0156/degiske/156-01_cr_0.5.mp4", "koy": "0056/degiske/56-02_cr_0.5.mp4", "dön": "0495/degiske/495-02_cr_0.5.mp4", "öde": "0178/degiske/178-01_cr_0.5.mp4", "getir": "0514/degiske/514-01_cr_0.5.mp4",
 };
 const video = (root: string) =>
   SIGN_VIDEOS[root] ? `https://tidsozluk.aile.gov.tr/vidz_proc/${SIGN_VIDEOS[root]}` : undefined;
@@ -62,6 +64,33 @@ const lexicon: Record<string, Omit<Word, "surface" | "isNew">> = {
   verdi: { root: "ver", suffix: "-di", suffixMeaning: "geçmişte oldu" },
   eve: { root: "ev", suffix: "-e", suffixMeaning: "bir yere doğru" },
   uyudu: { root: "uyu", suffix: "-du", suffixMeaning: "geçmişte oldu" },
+  // Parkta top oyunu
+  arkadaşıyla: { root: "arkadaş", suffix: "-ıyla", suffixMeaning: "onunla birlikte" },
+  arkadaşı: { root: "arkadaş", suffix: "-ı", suffixMeaning: "onun" },
+  parka: { root: "park", suffix: "-a", suffixMeaning: "bir yere doğru" },
+  parkta: { root: "park", suffix: "-ta", suffixMeaning: "bir yerin içinde" },
+  topu: { root: "top", suffix: "-u", suffixMeaning: "o belli şeyi" },
+  topa: { root: "top", suffix: "-a", suffixMeaning: "ona doğru" },
+  topunu: { root: "top", suffix: "-unu", suffixMeaning: "onun o belli şeyini" },
+  aldı: { root: "al", suffix: "-dı", suffixMeaning: "geçmişte oldu" },
+  vurdu: { root: "vur", suffix: "-du", suffixMeaning: "geçmişte oldu" },
+  koştu: { root: "koş", suffix: "-tu", suffixMeaning: "geçmişte oldu" },
+  koştular: { root: "koş", suffix: "-tular", suffixMeaning: "geçmişte, onlar" },
+  getirdi: { root: "getir", suffix: "-di", suffixMeaning: "geçmişte oldu" },
+  köpeği: { root: "köpek", suffix: "-i", suffixMeaning: "o belli şeyi" },
+  sevdi: { root: "sev", suffix: "-di", suffixMeaning: "geçmişte oldu" },
+  oynadılar: { root: "oyna", suffix: "-dılar", suffixMeaning: "geçmişte, onlar" },
+  // Pazarda alışveriş
+  annesiyle: { root: "anne", suffix: "-siyle", suffixMeaning: "onunla birlikte" },
+  annesi: { root: "anne", suffix: "-si", suffixMeaning: "onun" },
+  pazara: { root: "pazar", suffix: "-a", suffixMeaning: "bir yere doğru" },
+  pazarda: { root: "pazar", suffix: "-da", suffixMeaning: "bir yerin içinde" },
+  elmaları: { root: "elma", suffix: "-ları", suffixMeaning: "birçok belli şeyi" },
+  çantasına: { root: "çanta", suffix: "-sına", suffixMeaning: "onun içine doğru" },
+  koydu: { root: "koy", suffix: "-du", suffixMeaning: "geçmişte oldu" },
+  otobüsle: { root: "otobüs", suffix: "-le", suffixMeaning: "onu kullanarak" },
+  döndüler: { root: "dön", suffix: "-düler", suffixMeaning: "geçmişte, onlar" },
+  ödedi: { root: "öde", suffix: "-di", suffixMeaning: "geçmişte oldu" },
 };
 
 /** "*kelime" yeni kelimeyi işaretler. Noktalama kelimeye yapışık kalır. */
@@ -122,7 +151,46 @@ const bayramQuestions: Question[] = [{
   answer: "dede",
 }];
 
+/** Bir hikâyenin Ali, Ece ve Mert için yazılmış üç seviyesi; "*kelime" yeni kelime. */
+function story(id: string, title: string, sentAgo: number, storyQuestions: Question[],
+  versions: Record<"ali" | "ece" | "mert", string>): Assignment[] {
+  return students.map((student) => {
+    const w = words(versions[student.id as "ali" | "ece" | "mert"]);
+    return {
+      id: `assignment-${student.id}-${id}`,
+      title,
+      text: { student, words: w, questions: storyQuestions, newWordRatio: w.filter((x) => x.isNew).length / w.length },
+      assignedAt: daysAgo(sentAgo),
+      completed: false,
+    };
+  });
+}
+
+const parkStory = story("park", "Parkta top oyunu", 0, [
+  { id: "q1", text: "Can nereye gitti?", answer: "park",
+    options: [option("park", "park"), option("okul", "okul"), option("hastane", "hastane"), option("pazar", "pazar")] },
+  { id: "q2", text: "Topu kim getirdi?", answer: "kopek",
+    options: [option("kedi", "kedi"), option("kopek", "köpek"), option("baba", "baba"), option("ogretmen", "öğretmen")] },
+], {
+  ali: "Can arkadaşıyla *parka gitti. Can *topu aldı. Arkadaşı topa vurdu. Top uzağa gitti. Bir köpek topu getirdi. Can çok mutlu oldu.",
+  mert: "Cumartesi sabahı Can arkadaşıyla *parka gitti. Can yeni *topunu yanına aldı. İki arkadaş çimenlerde koştular ve oynadılar. Arkadaşı topa çok sert vurdu. Top uzağa gitti. Küçük bir köpek topu ağzıyla getirdi. Can köpeği sevdi ve çok mutlu oldu.",
+  ece: "Cumartesi sabahı Can en yakın arkadaşıyla mahalledeki *parka gitti. Can doğum gününde aldığı yeni *topunu da yanına aldı. İki arkadaş yeşil çimenlerde uzun uzun koştular ve oynadılar. Bir ara arkadaşı topa çok sert vurdu. Top ağaçların arasına, uzağa gitti. Tam o sırada küçük, kahverengi bir *köpek topu ağzıyla getirdi. Can köpeği sevdi ve gün boyu çok mutlu oldu.",
+});
+
+const marketStory = story("pazar", "Pazarda alışveriş", 2, [
+  { id: "q1", text: "Annesi ne aldı?", answer: "elma",
+    options: [option("elma", "elma"), option("ekmek", "ekmek"), option("kitap", "kitap"), option("top", "top")] },
+  { id: "q2", text: "Eve neyle döndüler?", answer: "otobus",
+    options: [option("araba", "araba"), option("otobus", "otobüs"), option("kos", "koş"), option("git", "git")] },
+], {
+  ali: "Zeynep annesiyle *pazara gitti. Annesi kırmızı *elma aldı. Zeynep ekmek aldı. Eve otobüsle döndüler.",
+  mert: "Pazar sabahı Zeynep annesiyle *pazara gitti. Pazarda çok insan vardı. Annesi bir kilo kırmızı *elma aldı. Zeynep de sıcak bir ekmek aldı. Annesi parayı ödedi. Sonra eve otobüsle döndüler.",
+  ece: "Pazar sabahı Zeynep annesiyle birlikte mahalledeki *pazara gitti. Pazarda çok insan ve renkli tezgâhlar vardı. Annesi bir kilo kırmızı *elma aldı ve elmaları çantasına koydu. Zeynep de fırından sıcak bir ekmek aldı. Annesi parayı ödedi. Çanta ağırdı, bu yüzden eve *otobüsle döndüler.",
+});
+
 const assignments: Assignment[] = [
+  ...parkStory,
+  ...marketStory,
   ...adaptations.map((a) => ({
     id: `assignment-${a.student.id}`,
     title: SAMPLE_TITLE,
@@ -143,6 +211,10 @@ const assignments: Assignment[] = [
     };
   }),
 ];
+
+/** Sorular ödevin kendi metninden: her hikâyenin q1/q2'si farklı. */
+const questionOf = (assignmentId: string, questionId: string) =>
+  assignments.find((a) => a.id === assignmentId)?.text.questions.find((q) => q.id === questionId);
 
 const overview: StudentSummary[] = [
   { student: students[0], activity: { kind: "reading", title: SAMPLE_TITLE },
@@ -277,7 +349,9 @@ export const mockApi: Api = {
     }, 2400),
   getAdaptation: () => delay(lastAdaptation()),
   publishAdaptation: () => delay(undefined, 600),
-  getAssignments: (studentId) => delay(assignments.filter((a) => a.text.student.id === studentId)),
+  getAssignments: (studentId) => delay(assignments
+    .filter((a) => a.text.student.id === studentId)
+    .sort((a, b) => Number(a.completed) - Number(b.completed) || b.assignedAt.localeCompare(a.assignedAt))),
   getAssignment: async (assignmentId) => {
     const a = assignments.find((x) => x.id === assignmentId);
     if (!a) throw new Error(`Assignment not found: ${assignmentId}`);
@@ -293,11 +367,11 @@ export const mockApi: Api = {
   getProgress: (studentId) =>
     delay({ learnedThisWeek: wordMaps[studentId].filter((w) => w.status === "learned").slice(0, 5) }),
   reportWordTap: () => delay(undefined, 50),
-  submitAnswer: (_a, questionId, selected) =>
-    delay({ selected, correct: questions.find((q) => q.id === questionId)?.answer === selected }, 400),
+  submitAnswer: (assignmentId, questionId, selected) =>
+    delay({ selected, correct: questionOf(assignmentId, questionId)?.answer === selected }, 400),
   // Sahte tanıma: ML servisi bağlanana kadar her zaman doğru cevabı "tanır".
-  submitSignAnswer: (_a, questionId) => {
-    const answer = questions.find((q) => q.id === questionId)!.answer;
+  submitSignAnswer: (assignmentId, questionId) => {
+    const answer = questionOf(assignmentId, questionId)!.answer;
     return delay({ selected: answer, correct: true, confidence: 0.94 }, 1200);
   },
 

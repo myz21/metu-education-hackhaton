@@ -51,7 +51,10 @@ export default function StudentHome() {
         </p>
       )}
       {active?.map((a) => {
-        const pictos = [...new Map(a.text.words.filter((w) => w.pictogramUrl).map((w) => [w.root, w])).values()].slice(0, 3);
+        // Önce yeni kelimelerin resimleri: çocuk bu ödevde ne öğreneceğini görür
+        const withPicto = a.text.words.filter((w) => w.pictogramUrl);
+        const ordered = [...withPicto.filter((w) => w.isNew), ...withPicto.filter((w) => !w.isNew)];
+        const pictos = [...new Map(ordered.map((w) => [w.root, w])).values()].slice(0, 3);
         const newCount = new Set(a.text.words.filter((w) => w.isNew).map((w) => w.root)).size;
         return (
           <article key={a.id} className={`card ${styles.assignment}`}>

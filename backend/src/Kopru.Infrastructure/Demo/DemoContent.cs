@@ -13,7 +13,7 @@ public static class DemoContent
 
     /// <summary>frontend/public/pictograms/ içindeki Köprü sembolleri: PNG (ASCII adla).</summary>
     private static readonly HashSet<string> LocalPictos =
-        ["aile", "al", "anne", "arkadas", "baba", "bak", "doktor", "eczane", "ev", "gece", "gel", "getir", "git", "gorevli", "gotur", "hafta", "hastane", "hasta", "hemsire", "kalem", "kitap", "kutuphane", "muayene", "mutlu", "odunc", "ogretmen", "okul", "pazar", "raf", "sabah", "sehir", "uyu", "ver"];
+        ["aile", "al", "anne", "arkadas", "baba", "bak", "doktor", "eczane", "ev", "gece", "gel", "getir", "git", "gorevli", "gotur", "hafta", "hastane", "hasta", "hemsire", "kalem", "kitap", "kutuphane", "muayene", "mutlu", "odunc", "ogretmen", "okul", "pazar", "raf", "sabah", "sehir", "uyu", "ver", "park", "top", "kopek", "kedi", "elma", "ekmek", "otobus", "canta", "kos"];
 
     /// <summary>
     /// ARASAAC pictogram numaraları (arasaac.org, CC BY-NC-SA; indirilmez, oradan gösterilir).

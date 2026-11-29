@@ -1,5 +1,5 @@
 import { ArrowRight, Hand, Image, MessageCircleQuestion, SplitSquareHorizontal } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { Word } from "../../api";
 import { useAssignment, useReportWordTap, useSuffixes } from "../../api/queries";
@@ -11,7 +11,7 @@ import { WordChip } from "../../design/components/WordChip";
 import { splitWord } from "../../design/morph";
 import { CATEGORY_COLOR, hasTrackedSuffix } from "../../design/suffix";
 import styles from "./Reading.module.css";
-import { WordPanel } from "./WordPanel";
+import { WordSheet } from "./WordSheet";
 
 export default function Reading() {
   const { studentId = "", assignmentId = "" } = useParams();
@@ -20,12 +20,6 @@ export default function Reading() {
   const [showPictos, setShowPictos] = useState(true);
   const [showMorph, setShowMorph] = useState(true);
   const [openWord, setOpenWord] = useState<Word | null>(null);
-  const panelRef = useRef<HTMLElement>(null);
-
-  // Kelime açılınca analiz kartı görünür olsun (metnin altında kalmasın)
-  useEffect(() => {
-    if (openWord) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [openWord]);
   const { data: inventory } = useSuffixes();
 
   if (isPending) return <Loading />;
@@ -119,11 +113,8 @@ export default function Reading() {
         </div>
       </section>
 
-      {openWord && (
-        <section ref={panelRef} className={`card ${styles.analysis}`} aria-labelledby="reading-word-title">
-          <WordPanel word={openWord} studentId={studentId} onClose={() => setOpenWord(null)} headingId="reading-word-title" />
-        </section>
-      )}
+      {/* Kelime kartı açılır pencerede: okuma yeri kaybolmaz */}
+      <WordSheet word={openWord} onClose={() => setOpenWord(null)} />
 
       <Link to={`/student/${studentId}/questions/${assignmentId}`} className={styles.cta}>
         <span className={styles.ctaIcon} aria-hidden="true"><Hand size={26} /></span>

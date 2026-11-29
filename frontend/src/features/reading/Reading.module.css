@@ -56,11 +56,6 @@
   background: var(--yellow-tint);
 }
 
-.analysis {
-  padding: var(--space-5);
-  scroll-margin: 80px;
-}
-
 .title {
   font-size: var(--text-2xl);
 }

@@ -1,47 +1,23 @@
-import { Camera, Check, Circle, LoaderCircle, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Camera, FileText, Sparkles } from "lucide-react";
+import { useCallback, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import type { AdaptationResult } from "../../api";
 import { SAMPLE_TEXT, SAMPLE_TITLE } from "../../api/mock";
+import { sampleText } from "../../api/mockAdapt";
 import { useAdaptText, useStudents } from "../../api/queries";
 import { Button } from "../../design/components/Button";
 import { Avatar } from "../../design/components/Avatar";
 import { WordChip } from "../../design/components/WordChip";
+import { AdaptGeneration } from "./AdaptGeneration";
 import styles from "./UploadText.module.css";
 
 const LIMITS = [0.05, 0.1, 0.15];
 
-const STEPS = [
-  "Metin her öğrenci için sadeleştiriliyor",
-  "Kelimelerin kökleri çıkarılıyor",
-  "Yeni kelime oranı ölçülüyor",
-  "Sorular hazırlanıyor",
-];
-
-function AdaptProgress() {
-  const [step, setStep] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setStep((s) => Math.min(s + 1, STEPS.length - 1)), 600);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <ol className={styles.steps} aria-live="polite">
-      {STEPS.map((label, i) => {
-        const state = i < step ? "done" : i === step ? "active" : "waiting";
-        return (
-          <li key={label} className={styles.step} data-state={state}>
-            <span className={styles.stepIcon} aria-hidden="true">
-              {state === "done" && <Check size={22} />}
-              {state === "active" && <LoaderCircle size={22} className={styles.spin} />}
-              {state === "waiting" && <Circle size={14} />}
-            </span>
-            {label}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
+/** "ders_kitabi-sayfa-12.txt" → "Ders kitabi sayfa 12" */
+const titleFromFile = (name: string) => {
+  const base = name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+  return base.charAt(0).toLocaleUpperCase("tr") + base.slice(1);
+};
 
 export default function UploadText() {
   const { data: students = [] } = useStudents();
@@ -49,7 +25,10 @@ export default function UploadText() {
   const [text, setText] = useState("");
   const [selected, setSelected] = useState<string[] | null>(null);
   const [limit, setLimit] = useState(0.1);
-  const [ocrState, setOcrState] = useState<"idle" | "reading" | "done">("idle");
+  const [ocrState, setOcrState] = useState<"idle" | "reading">("idle");
+  const [note, setNote] = useState<string | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [result, setResult] = useState<AdaptationResult | null>(null);
   const adapt = useAdaptText();
   const navigate = useNavigate();
   // Öğretmen panelinden "Bu kelimelerle metin hazırla" ile gelindiyse
@@ -68,14 +47,42 @@ export default function UploadText() {
     setTimeout(() => {
       setTitle(SAMPLE_TITLE);
       setText(SAMPLE_TEXT);
-      setOcrState("done");
+      setOcrState("idle");
+      setNote("Fotoğraftaki metin okundu. Yanlış okunan kelimeleri düzeltebilirsiniz.");
     }, 1200);
   }
 
+  // Düz metin dosyası okunur. PDF ve Word'den metin çıkarma henüz yok: demo için örnek metin yüklenir.
+  async function readFile(file: File) {
+    if (/\.(txt|md)$/i.test(file.name) || file.type === "text/plain") {
+      setText((await file.text()).trim());
+      if (!title.trim()) setTitle(titleFromFile(file.name));
+      setNote(`"${file.name}" dosyasındaki metin alındı.`);
+      return;
+    }
+    const sample = sampleText();
+    setTitle(sample.title);
+    setText(sample.text);
+    setNote(`Bu demo sürümü PDF ve Word dosyalarından metin çıkarmıyor. "${file.name}" yerine örnek bir metin yüklendi.`);
+  }
+
   function submit() {
+    setGenerating(true);
+    setResult(null);
     adapt.mutate(
       { title, text, studentIds: chosen, newWordLimit: limit, targetWords },
-      { onSuccess: (result) => navigate(`/teacher/preview/${result.textId}`) },
+      { onSuccess: setResult, onError: () => setGenerating(false) },
+    );
+  }
+
+  const finish = useCallback(() => {
+    if (result) navigate(`/teacher/preview/${result.textId}`);
+  }, [result, navigate]);
+
+  if (generating) {
+    return (
+      <AdaptGeneration title={title} wordCount={wordCount} students={students.filter((s) => chosen.includes(s.id))}
+        done={!!result} onFinished={finish} />
     );
   }
 
@@ -85,7 +92,7 @@ export default function UploadText() {
     <>
       <div className={styles.head}>
         <h1>Yeni metin</h1>
-        <p>Ders kitabındaki metni yapıştırın ya da fotoğrafını çekin. Köprü her öğrenci için ayrı bir okuma metni hazırlar.</p>
+        <p>Ders kitabındaki metni yapıştırın, dosyadan alın ya da fotoğrafını çekin. Köprü her öğrenci için ayrı bir okuma metni hazırlar.</p>
       </div>
 
       <div className={styles.layout}>
@@ -110,6 +117,13 @@ export default function UploadText() {
               <input type="file" accept="image/*" capture="environment" aria-label="Fotoğraftan al"
                 onChange={(e) => e.target.files?.length && readPhoto()} />
             </span>
+            <span className={styles.photo}>
+              <Button variant="secondary" tabIndex={-1}>
+                <FileText size={20} aria-hidden="true" /> Dosyadan al
+              </Button>
+              <input type="file" accept=".txt,.md,.pdf,.doc,.docx,text/plain" aria-label="Dosyadan al"
+                onChange={(e) => { const f = e.target.files?.[0]; if (f) void readFile(f); e.target.value = ""; }} />
+            </span>
             <span className={styles.wordCount}>{wordCount} kelime</span>
           </div>
           {targetWords.length > 0 && (
@@ -120,51 +134,45 @@ export default function UploadText() {
               ))}
             </div>
           )}
-          {ocrState === "done" && (
+          {note && (
             <p className={styles.ocrNote} role="status">
               <Sparkles size={18} aria-hidden="true" />
-              Fotoğraftaki metin okundu. Yanlış okunan kelimeleri düzeltebilirsiniz.
+              {note}
             </p>
           )}
         </section>
 
         <section className={`card ${styles.panel}`} aria-labelledby="who-heading">
           <h2 id="who-heading">Kimler için?</h2>
-          {adapt.isPending ? (
-            <AdaptProgress />
-          ) : (
-            <>
-              <fieldset className={styles.students}>
-                <legend className="visually-hidden">Öğrenciler</legend>
-                {students.map((s) => (
-                  <label key={s.id} className={styles.check}>
-                    <input type="checkbox" checked={chosen.includes(s.id)} onChange={() => toggle(s.id)} />
-                    <Avatar studentId={s.id} name={s.name} size={32} />
-                    <span className={styles.name}>{s.name}</span>
-                    <span className={styles.known}>{s.knownWordCount} kelime</span>
-                  </label>
-                ))}
-              </fieldset>
+          <fieldset className={styles.students}>
+            <legend className="visually-hidden">Öğrenciler</legend>
+            {students.map((s) => (
+              <label key={s.id} className={styles.check}>
+                <input type="checkbox" checked={chosen.includes(s.id)} onChange={() => toggle(s.id)} />
+                <Avatar studentId={s.id} name={s.name} size={32} />
+                <span className={styles.name}>{s.name}</span>
+                <span className={styles.known}>{s.knownWordCount} kelime</span>
+              </label>
+            ))}
+          </fieldset>
 
-              <fieldset className={styles.limit}>
-                <legend>Yeni kelime sınırı</legend>
-                <div className={styles.segments}>
-                  {LIMITS.map((l) => (
-                    <label key={l}>
-                      <input type="radio" name="limit" checked={limit === l} onChange={() => setLimit(l)} />
-                      %{Math.round(l * 100)}
-                    </label>
-                  ))}
-                </div>
-                <p className={styles.hint}>
-                  Her {Math.round(1 / limit)} kelimeden en çok 1'i öğrencinin bilmediği bir kelime olur.
-                </p>
-              </fieldset>
-            </>
-          )}
+          <fieldset className={styles.limit}>
+            <legend>Yeni kelime sınırı</legend>
+            <div className={styles.segments}>
+              {LIMITS.map((l) => (
+                <label key={l}>
+                  <input type="radio" name="limit" checked={limit === l} onChange={() => setLimit(l)} />
+                  %{Math.round(l * 100)}
+                </label>
+              ))}
+            </div>
+            <p className={styles.hint}>
+              Her {Math.round(1 / limit)} kelimeden en çok 1'i öğrencinin bilmediği bir kelime olur.
+            </p>
+          </fieldset>
 
           <Button size="large" block disabled={!canSubmit} onClick={submit}>
-            {adapt.isPending ? "Uyarlanıyor" : `${chosen.length} öğrenci için uyarla`}
+            <Sparkles size={20} aria-hidden="true" /> {chosen.length} öğrenci için yapay zekâ ile uyarla
           </Button>
           {adapt.isError && <p className={styles.error} role="alert">Uyarlama yapılamadı. Tekrar deneyin.</p>}
         </section>

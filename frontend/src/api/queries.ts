@@ -56,8 +56,17 @@ export const useAdaptText = () => {
 export const useAdaptation = (textId: string) =>
   useQuery({ queryKey: ["adaptation", textId], queryFn: () => api.getAdaptation(textId) });
 
-export const usePublishAdaptation = () =>
-  useMutation({ mutationFn: (textId: string) => api.publishAdaptation(textId) });
+export const usePublishAdaptation = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (textId: string) => api.publishAdaptation(textId),
+    // Yeni ödev öğrenci anasayfalarında ve sınıf panelinde hemen görünsün
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["assignments"] });
+      client.invalidateQueries({ queryKey: ["class-overview"] });
+    },
+  });
+};
 
 export const useReportWordTap = (assignmentId: string) =>
   useMutation({ mutationFn: (root: string) => api.reportWordTap(assignmentId, root) });

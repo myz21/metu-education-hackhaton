@@ -16,6 +16,9 @@ import type {
   WordMastery,
   WordStatus,
 } from "./types";
+import { students as demoStudents } from "../../../data/seed/demo_texts.json";
+import * as sfx from "./mockSuffixes";
+import * as adapter from "./mockAdapt";
 
 // Görsel: önce public/pictograms/ (Köprü sembolleri PNG; sembolü olmayan birkaç kelimede Noto Emoji SVG),
 // yoksa ARASAAC sitesinden (backend DemoContent.Picto ile aynı).
@@ -166,7 +169,7 @@ function story(id: string, title: string, sentAgo: number, storyQuestions: Quest
   });
 }
 
-const parkStory = story("park", "Parkta top oyunu", 0, [
+const parkStory = story("park", "Parkta top oyunu", 0.25, [
   { id: "q1", text: "Can nereye gitti?", answer: "park",
     options: [option("park", "park"), option("okul", "okul"), option("hastane", "hastane"), option("pazar", "pazar")] },
   { id: "q2", text: "Topu kim getirdi?", answer: "kopek",
@@ -212,9 +215,16 @@ const assignments: Assignment[] = [
   }),
 ];
 
+/** Sahte uyarlamada kök bulmak için: TİD videosu ya da sözlük girdisi olan bütün kökler */
+const mockRoots = [...new Set([...Object.keys(SIGN_VIDEOS), ...Object.values(lexicon).map((e) => e.root),
+  "kedi", "süt", "bahçe", "küçük", "büyük", "akşam", "sabah", "okul", "ev", "top"])];
+
+/** Hazır ödevler ve öğretmenin bu tarayıcıda gönderdiği ödevler */
+const allAssignments = () => [...adapter.publishedAssignments(), ...assignments];
+
 /** Sorular ödevin kendi metninden: her hikâyenin q1/q2'si farklı. */
 const questionOf = (assignmentId: string, questionId: string) =>
-  assignments.find((a) => a.id === assignmentId)?.text.questions.find((q) => q.id === questionId);
+  allAssignments().find((a) => a.id === assignmentId)?.text.questions.find((q) => q.id === questionId);
 
 const overview: StudentSummary[] = [
   { student: students[0], activity: { kind: "reading", title: SAMPLE_TITLE },
@@ -225,25 +235,21 @@ const overview: StudentSummary[] = [
     lastComprehension: 0.75, struggleWord: "ateş", learnedThisWeek: 4, level: 4, streakDays: 1 },
 ];
 
-const m = (root: string, status: WordStatus): WordMastery => ({
-  root, status, pictogramUrl: picto(root), signVideoUrl: video(root),
-});
+/** Depo içi resim adresi ("/pictograms/x.png") Pages alt yolunda da çalışsın. */
+export const asset = (url?: string | null) =>
+  url?.startsWith("/") ? `${import.meta.env.BASE_URL}${url.slice(1)}` : url ?? undefined;
 
-// Backend DemoSeed ile aynı.
-const wordMaps: Record<string, WordMastery[]> = {
-  ali: [m("kitap", "learned"), m("ev", "learned"), m("okul", "learned"),
-    m("anne", "learned"), m("git", "learned"), m("baba", "learned"),
-    m("kalem", "learned"), m("doktor", "learning"), m("hastane", "learning"),
-    m("hemşire", "unknown"), m("muayene", "learning"), m("öğretmen", "learned"), m("arkadaş", "learning")],
-  ece: [m("kitap", "learned"), m("aile", "learned"), m("baba", "learned"),
-    m("doktor", "learned"), m("hastane", "learned"), m("ilaç", "learned"),
-    m("hasta", "learned"), m("hemşire", "learning"), m("muayene", "learning"),
-    m("ateş", "learning"), m("arkadaş", "learned"), m("pazar", "unknown")],
-  mert: [m("kitap", "learned"), m("ev", "learned"), m("aile", "learned"),
-    m("git", "learned"), m("baba", "learned"), m("doktor", "learned"),
-    m("hasta", "learned"), m("hastane", "learning"), m("hemşire", "learning"), m("okul", "learned"),
-    m("muayene", "learning"), m("ateş", "learning")],
-};
+// Öğrenci kelime haritaları: data/seed/demo_texts.json (backend DemoSeed ile aynı kaynak).
+// Hepsi tanıma modelinin bildiği kelimeler (sign dolu): TİD pratik ve Yakala oyunu bunlarla çalışır.
+const wordMaps: Record<string, WordMastery[]> = Object.fromEntries(
+  Object.entries(demoStudents).map(([id, s]) => [id, s.words.map((w) => ({
+    root: w.root,
+    status: w.status as WordStatus,
+    sign: w.sign,
+    pictogramUrl: picto(w.root) ?? asset(w.pictogram_url),
+    signVideoUrl: w.sign_video_url ?? video(w.root),
+  }))]),
+);
 
 const details: Record<string, StudentDetail> = Object.fromEntries(
   students.map((s, i) => [s.id, {
@@ -339,21 +345,14 @@ export const mockApi: Api = {
   getStudents: () => delay(students),
   getClassOverview: () => delay(overview),
   getStudentDetail: (studentId) => delay(details[studentId]),
-  adaptText: ({ title, text, studentIds, newWordLimit }) =>
-    delay({
-      textId: "text-1",
-      title: title || SAMPLE_TITLE,
-      original: text || SAMPLE_TEXT,
-      newWordLimit,
-      adaptations: adaptations.filter((a) => studentIds.includes(a.student.id)),
-    }, 2400),
-  getAdaptation: () => delay(lastAdaptation()),
-  publishAdaptation: () => delay(undefined, 600),
-  getAssignments: (studentId) => delay(assignments
+  adaptText: (req) => run(() => adapter.adapt(req, students, { roots: mockRoots, picto, video, asset }), 2400),
+  getAdaptation: (textId) => delay(adapter.findResult(textId) ?? lastAdaptation()),
+  publishAdaptation: (textId) => run(() => adapter.publish(textId), 600),
+  getAssignments: (studentId) => delay(allAssignments()
     .filter((a) => a.text.student.id === studentId)
     .sort((a, b) => Number(a.completed) - Number(b.completed) || b.assignedAt.localeCompare(a.assignedAt))),
   getAssignment: async (assignmentId) => {
-    const a = assignments.find((x) => x.id === assignmentId);
+    const a = allAssignments().find((x) => x.id === assignmentId);
     if (!a) throw new Error(`Assignment not found: ${assignmentId}`);
     return delay(a);
   },
@@ -375,20 +374,26 @@ export const mockApi: Api = {
     return delay({ selected: answer, correct: true, confidence: 0.94 }, 1200);
   },
 
-  // Ek Köprüsü sahte veride yok: içerik ML'in doğruladığı alıştırma bankasından (backend) geliyor.
-  getSuffixes: () => delay([]),
-  updateBridge: () => backendOnly(),
-  getStudentSuffixes: () => delay([]),
-  unlockSuffix: () => backendOnly(),
-  introduceSuffix: () => backendOnly(),
-  reorderSuffixes: () => backendOnly(),
-  generateSuffixExercise: () => backendOnly(),
-  answerSuffixExercise: () => backendOnly(),
-  recognizeSuffixSigns: () => backendOnly(),
-  getSuffixReport: () => backendOnly(),
-  getClassSuffixReport: () => delay([]),
+  // Ek Köprüsü: backend kurallarının tarayıcı kopyası (mockSuffixes.ts), içerik data/seed/ dosyalarından
+  getSuffixes: () => run(() => sfx.getSuffixes()),
+  updateBridge: (code, bridge) => run(() => sfx.updateBridge(code, bridge)),
+  getStudentSuffixes: (studentId) => run(() => sfx.getStudentSuffixes(studentId)),
+  unlockSuffix: (studentId, code) => run(() => sfx.unlockSuffix(studentId, code)),
+  introduceSuffix: (studentId, code) => run(() => sfx.introduceSuffix(studentId, code)),
+  reorderSuffixes: (studentId, codes) => run(() => sfx.reorderSuffixes(studentId, codes)),
+  generateSuffixExercise: (studentId, type, code) => run(() => sfx.generateExercise(studentId, type, code)),
+  answerSuffixExercise: (exerciseId, answer) => run(() => sfx.answerExercise(exerciseId, answer), 500),
+  recognizeSuffixSigns: (exerciseId) => run(() => sfx.recognizeSigns(exerciseId), 1500),
+  getSuffixReport: (studentId) => run(() => sfx.getSuffixReport(studentId)),
+  getClassSuffixReport: () => run(() => sfx.getClassSuffixReport()),
 };
 
-function backendOnly(): Promise<never> {
-  return Promise.reject(new Error("Ek Köprüsü için backend gerekli (VITE_MOCK=false)."));
+/** Senkron sahte işlemi gecikmeli Promise'e çevirir; hata fırlatırsa Promise reddedilir. */
+function run<T>(fn: () => T, ms?: number): Promise<T> {
+  try {
+    return delay(fn(), ms);
+  } catch (err) {
+    return Promise.reject(err);
+  }
 }
+

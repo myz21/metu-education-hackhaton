@@ -345,9 +345,9 @@ export const mockApi: Api = {
   getStudents: () => delay(students),
   getClassOverview: () => delay(overview),
   getStudentDetail: (studentId) => delay(details[studentId]),
-  adaptText: (req) => run(() => adapter.adapt(req, students, { roots: mockRoots, picto, video, asset }), 2400),
+  adaptText: (req) => run(() => adapter.adapt(req, students, { roots: mockRoots, picto, video, asset }), 1200),
   getAdaptation: (textId) => delay(adapter.findResult(textId) ?? lastAdaptation()),
-  publishAdaptation: (textId) => run(() => adapter.publish(textId), 600),
+  publishAdaptation: (textId) => run(() => adapter.publish(textId), 300),
   getAssignments: (studentId) => delay(allAssignments()
     .filter((a) => a.text.student.id === studentId)
     .sort((a, b) => Number(a.completed) - Number(b.completed) || b.assignedAt.localeCompare(a.assignedAt))),
@@ -361,7 +361,7 @@ export const mockApi: Api = {
   // Sahte tanıma: çoğunlukla doğru, bazen yanlış (oyunda kaçırma da görülsün)
   practiceSign: (_s, root) => {
     const correct = Math.random() < 0.8;
-    return delay({ recognized: correct ? toSign(root) : "kalem", correct, confidence: correct ? 0.91 : 0.4 }, 900);
+    return delay({ recognized: correct ? toSign(root) : "kalem", correct, confidence: correct ? 0.91 : 0.4 }, 600);
   },
   getProgress: (studentId) =>
     delay({ learnedThisWeek: wordMaps[studentId].filter((w) => w.status === "learned").slice(0, 5) }),
@@ -371,7 +371,7 @@ export const mockApi: Api = {
   // Sahte tanıma: ML servisi bağlanana kadar her zaman doğru cevabı "tanır".
   submitSignAnswer: (assignmentId, questionId) => {
     const answer = questionOf(assignmentId, questionId)!.answer;
-    return delay({ selected: answer, correct: true, confidence: 0.94 }, 1200);
+    return delay({ selected: answer, correct: true, confidence: 0.94 }, 700);
   },
 
   // Ek Köprüsü: backend kurallarının tarayıcı kopyası (mockSuffixes.ts), içerik data/seed/ dosyalarından

@@ -4,7 +4,7 @@ import type { Student } from "../../api";
 import { Avatar } from "../../design/components/Avatar";
 import styles from "./AdaptGeneration.module.css";
 
-const TICK_MS = 650;
+const TICK_MS = 300;
 
 interface Props {
   title: string;

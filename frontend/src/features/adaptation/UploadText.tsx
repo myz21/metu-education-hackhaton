@@ -50,7 +50,7 @@ export default function UploadText() {
       setText(SAMPLE_TEXT);
       setOcrState("idle");
       setNote("Fotoğraftaki metin okundu. Yanlış okunan kelimeleri düzeltebilirsiniz.");
-    }, 1200);
+    }, 800);
   }
 
   // Düz metin dosyası okunur. PDF ve Word'den metin çıkarma henüz yok: demo için örnek metin yüklenir.
@@ -67,7 +67,7 @@ export default function UploadText() {
       try {
         const { pdfToText } = await import("./pdfText"); // pdf.js sadece gerektiğinde yüklenir
         // Tarama en az birkaç saniye görünsün: öğretmen metnin okunduğunu fark etsin
-        const [pdf] = await Promise.all([pdfToText(file), new Promise((r) => setTimeout(r, 2600))]);
+        const [pdf] = await Promise.all([pdfToText(file), new Promise((r) => setTimeout(r, 1000))]);
         if (!pdf.text) {
           setNote(`"${file.name}" taranmış bir sayfa gibi, içinde seçilebilir metin yok. "Fotoğraftan al" ile deneyin.`);
           return;

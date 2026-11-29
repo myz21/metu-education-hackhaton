@@ -15,7 +15,29 @@ public static class DemoContent
     public const string Original =
         "Ayşe bir gece çok hasta oldu. Ateşi yükseldi ve başı ağrıdı. Sabah babasıyla birlikte hastaneye gitti. Önce bir hemşire Ayşe'nin ateşine baktı. Sonra doktor onu dikkatle muayene etti ve ona bir ilaç verdi. Ayşe eve dönünce ilacını içti ve erken uyudu.";
 
-    public static string Picto(string name) => $"/pictograms/{name}.png";
+    /// <summary>frontend/public/pictograms/ içinde elle seçilmiş görseller (ASCII adla).</summary>
+    private static readonly HashSet<string> LocalPictos =
+        ["aile", "al", "arkadas", "doktor", "ev", "git", "gorevli", "kalem", "kitap", "kutuphane", "ogretmen", "okul", "raf"];
+
+    /// <summary>
+    /// ARASAAC pictogram numaraları (arasaac.org, CC BY-NC-SA; indirilmez, oradan gösterilir).
+    /// Canlı uyarlamada ML servisinden gelir; burası sadece seed için. Kaynak: ml/data/arasaac.json
+    /// </summary>
+    private static readonly Dictionary<string, int> ArasaacPictos = new()
+    {
+        ["hemşire"] = 2375, ["muayene"] = 27142, ["ateş"] = 5470, ["hastane"] = 3116, ["ilaç"] = 30116,
+        ["hasta"] = 3308, ["baba"] = 2497, ["anne"] = 2458, ["gece"] = 7181, ["sabah"] = 25704, ["uyu"] = 2369,
+        ["bak"] = 2474, ["ver"] = 17038, ["para"] = 4630, ["hediye"] = 3149, ["pazar"] = 32942,
+    };
+
+    /// <summary>Kökün görseli: önce yerel dosya, yoksa ARASAAC (ML servisindeki kok._picto ile aynı kural).</summary>
+    public static string? Picto(string root)
+    {
+        var ascii = root.ToLower(new System.Globalization.CultureInfo("tr-TR"))
+            .Replace('ç', 'c').Replace('ğ', 'g').Replace('ı', 'i').Replace('ö', 'o').Replace('ş', 's').Replace('ü', 'u');
+        if (LocalPictos.Contains(ascii)) return $"/pictograms/{ascii}.png";
+        return ArasaacPictos.TryGetValue(root, out var id) ? $"https://static.arasaac.org/pictograms/{id}/{id}_300.png" : null;
+    }
 
     /// <summary>
     /// T.C. Aile ve Sosyal Hizmetler Bakanlığı, Güncel TİD Sözlüğü videoları (indirilmez, oradan oynatılır).
@@ -57,24 +79,24 @@ public static class DemoContent
     public static string? Video(string root) =>
         SignVideos.TryGetValue(root, out var path) ? $"https://tidsozluk.aile.gov.tr/vidz_proc/{path}" : null;
 
-    private static readonly Dictionary<string, (string Root, string? Suffix, string? Meaning, string? Picto)> Lexicon = new()
+    private static readonly Dictionary<string, (string Root, string? Suffix, string? Meaning)> Lexicon = new()
     {
-        ["hasta"] = ("hasta", null, null, null),
-        ["ateşi"] = ("ateş", "-i", "onun", null),
-        ["babasıyla"] = ("baba", "-sıyla", "onunla birlikte", null),
-        ["hastaneye"] = ("hastane", "-ye", "bir yere doğru", null),
-        ["gitti"] = ("git", "-ti", "geçmişte oldu", "git"),
-        ["hemşire"] = ("hemşire", null, null, null),
-        ["ayşe'ye"] = ("ayşe", "-ye", "ona doğru", null),
-        ["baktı"] = ("bak", "-tı", "geçmişte oldu", null),
-        ["doktor"] = ("doktor", null, null, "doktor"),
-        ["muayene"] = ("muayene", null, null, null),
-        ["ilaç"] = ("ilaç", null, null, null),
-        ["verdi"] = ("ver", "-di", "geçmişte oldu", null),
-        ["eve"] = ("ev", "-e", "bir yere doğru", "ev"),
-        ["gece"] = ("gece", null, null, null),
-        ["sabah"] = ("sabah", null, null, null),
-        ["uyudu"] = ("uyu", "-du", "geçmişte oldu", null),
+        ["hasta"] = ("hasta", null, null),
+        ["ateşi"] = ("ateş", "-i", "onun"),
+        ["babasıyla"] = ("baba", "-sıyla", "onunla birlikte"),
+        ["hastaneye"] = ("hastane", "-ye", "bir yere doğru"),
+        ["gitti"] = ("git", "-ti", "geçmişte oldu"),
+        ["hemşire"] = ("hemşire", null, null),
+        ["ayşe'ye"] = ("ayşe", "-ye", "ona doğru"),
+        ["baktı"] = ("bak", "-tı", "geçmişte oldu"),
+        ["doktor"] = ("doktor", null, null),
+        ["muayene"] = ("muayene", null, null),
+        ["ilaç"] = ("ilaç", null, null),
+        ["verdi"] = ("ver", "-di", "geçmişte oldu"),
+        ["eve"] = ("ev", "-e", "bir yere doğru"),
+        ["gece"] = ("gece", null, null),
+        ["sabah"] = ("sabah", null, null),
+        ["uyudu"] = ("uyu", "-du", "geçmişte oldu"),
     };
 
     /// <summary>"*kelime" yeni kelimeyi işaretler.</summary>
@@ -85,20 +107,19 @@ public static class DemoContent
             var surface = isNew ? token[1..] : token;
             var key = surface.ToLower(new System.Globalization.CultureInfo("tr-TR")).TrimEnd('.', ',', '!', '?');
             return Lexicon.TryGetValue(key, out var x)
-                ? new Word(surface, x.Root, isNew, x.Suffix, x.Meaning, x.Picto is null ? null : Picto(x.Picto), Video(x.Root))
-                : new Word(surface, key, isNew, SignVideoUrl: Video(key));
+                ? new Word(surface, x.Root, isNew, x.Suffix, x.Meaning, Picto(x.Root), Video(x.Root))
+                : new Word(surface, key, isNew, PictogramUrl: Picto(key), SignVideoUrl: Video(key));
         }).ToList();
 
-    private static AnswerOption Option(string sign, string label, bool hasPicto = false) =>
-        new(sign, label, hasPicto ? Picto(sign) : null);
+    private static AnswerOption Option(string sign, string label) => new(sign, label, Picto(label));
 
     public static List<Question> Questions() =>
     [
         new("q1", "Ayşe kiminle hastaneye gitti?",
-            [Option("baba", "baba"), Option("anne", "anne"), Option("arkadas", "arkadaş", true), Option("ogretmen", "öğretmen", true)],
+            [Option("baba", "baba"), Option("anne", "anne"), Option("arkadas", "arkadaş"), Option("ogretmen", "öğretmen")],
             "baba", "baba"),
         new("q2", "Doktor Ayşe'ye ne verdi?",
-            [Option("ilac", "ilaç"), Option("kitap", "kitap", true), Option("para", "para"), Option("hediye", "hediye")],
+            [Option("ilac", "ilaç"), Option("kitap", "kitap"), Option("para", "para"), Option("hediye", "hediye")],
             "ilac", "ilaç"),
     ];
 

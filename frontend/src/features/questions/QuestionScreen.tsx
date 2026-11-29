@@ -82,7 +82,7 @@ export default function QuestionScreen() {
                   {state === "correct" ? <Check size={22} /> : <X size={22} />}
                 </span>
               )}
-              <Pictogram src={o.pictogramUrl} alt="" size={96} />
+              <Pictogram src={o.pictogramUrl} alt="" label={o.label} size={96} />
               {o.label}
             </button>
           );

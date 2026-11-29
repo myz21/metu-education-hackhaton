@@ -49,19 +49,21 @@ Her videonun altında kaynak notu var: *"Kaynak: T.C. Aile ve Sosyal Hizmetler B
 | `backend/src/Kopru.Domain/Students/Student.cs` | `WordFor(root, pictogramUrl, signVideoUrl)`. Kelime zaten varsa eksik görselini tamamlar |
 | `backend/src/Kopru.Application/EventHandlers/WordMasteryHandlers.cs` | Yayınlanınca yeni kelimeler videosuyla eklenir. Zaten bilinen kelimelerin eksik videosu da tamamlanır |
 | `backend/src/Kopru.Application/Contracts/Dtos.cs` | `WordMasteryDto`'ya `SignVideoUrl` eklendi. Frontend tipinde bu alan zaten vardı |
-| `backend/src/Kopru.Infrastructure/Demo/DemoContent.cs` | "Ayşe hastanede": metin, sözcük tablosu, sorular, uyarlamalar ve `SignVideos` tablosu ile `Video(root)` |
+| `backend/src/Kopru.Infrastructure/Demo/DemoContent.cs` | "Ayşe hastanede": metin, sözcük tablosu, sorular, uyarlamalar; `SignVideos` ile `Video(root)`, `ArasaacPictos` ile `Picto(root)` |
 | `backend/src/Kopru.Infrastructure/Persistence/DemoSeed.cs` | Öğrenci kelimeleri hastane temasına göre güncellendi, videoları eklendi. Dokunma ve cevap örnekleri hemşire/baba oldu |
 | `frontend/src/api/mock.ts` | Mock modu için backend seed'iyle aynı içerik ve videolar |
 | `frontend/src/features/reading/WordSheet.tsx` | `<video>` yerine `<SignVideo>` (kaynak notuyla) |
 | `frontend/src/features/practice/PracticeWord.tsx` | Kelimenin videosu varsa `<SignVideo>`, yoksa "Bu kelimenin videosu yok" |
 | `frontend/src/features/adaptation/UploadText.tsx` | Başlık örneği "Ör. Ayşe hastanede" |
+| `frontend/src/design/components/Pictogram.tsx`, `Pictogram.module.css` | Resim yoksa ya da yüklenemezse kırık resim simgesi yerine kelimenin baş harfi |
+| `StudentDetail`, `Dictionary`, `PracticeList`, `QuestionScreen`, `Reading`, `ResultScreen`, `StudentHome` | `<Pictogram>`'a `label` (kelime) verildi, baş harf buradan geliyor |
 
-**B'nin dosyaları:** `frontend/src/sign/SignVideo.tsx` (yeni), `ml/tid_sozluk.py`, `ml/data/tid_sozluk.json`, `ml/kok.py`, `ml/tests/test_tid_sozluk.py`.
+**B'nin dosyaları:** `frontend/src/sign/SignVideo.tsx` (yeni), `ml/arasaac.py` ve `ml/data/arasaac.json` (yeni), `ml/tid_sozluk.py`, `ml/data/tid_sozluk.json`, `ml/kok.py`, `ml/tests/test_tid_sozluk.py`, `ml/tests/test_arasaac.py`.
 
 - `ml/tests/test_tid_sozluk.py`, `DemoContent.cs` ve `mock.ts` içindeki elle yazılmış video adreslerinin `ml/data/tid_sozluk.json` ile aynı olduğunu kontrol eder. Yeni bir seed kelimesinin adresi: `python -c "from ml.tid_sozluk import video_url; print(video_url('anne'))"`.
 
 ## Notlar
 
 - **Veritabanı:** Postgres'te veritabanı `EnsureCreated` ile kuruluyor ve sütun ekleyen bir migration yok. `WordMastery.SignVideoUrl` sütununun oluşması için mevcut Postgres veritabanını silip yeniden oluşturmak gerekir: `docker compose down -v`. In-memory modda bir şey yapmaya gerek yok.
-- **Pictogram:** hemşire, muayene, ateş, hastane, ilaç ve baba için `frontend/public/pictograms/` altında görsel yok. Bu kelimelerin kartında "resim yok" simgesi çıkıyor, video var.
+- **Pictogram:** canlı uyarlamada (`/ml/adapt`, `/ml/roots`) bütün somut kelimeler ARASAAC görseli alıyor ([ml/README.md](README.md#pictogramlar-arasaac)). Seed (`DemoContent.Picto(root)`) ve mock (`picto(root)`) aynı kuralı kullanıyor: önce `frontend/public/pictograms/` içindeki dosya, yoksa elle yazılmış ARASAAC numarası. `ml/tests/test_arasaac.py` bu numaraların `ml/data/arasaac.json` ile aynı olduğunu kontrol eder. Yeni bir seed kelimesinin görseli: `python -c "from ml.kok import _picto; print(_picto('anne'))"`.
 - **Lisans:** sitede bir lisans bilgisi yok. Videolar indirilmiyor, bakanlığın sunucusundan oynatılıyor ve kaynak gösteriliyor.

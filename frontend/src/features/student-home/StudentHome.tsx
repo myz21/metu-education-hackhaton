@@ -52,7 +52,7 @@ export default function StudentHome() {
               <Pill tone="teal"><Hand size={14} aria-hidden="true" /> TİD ile cevap</Pill>
             </div>
             <div className={styles.pictos} aria-hidden="true">
-              {pictos.map((w) => <Pictogram key={w.root} src={w.pictogramUrl} alt="" size={72} />)}
+              {pictos.map((w) => <Pictogram key={w.root} src={w.pictogramUrl} alt="" label={w.root} size={72} />)}
             </div>
             <h2>{a.title}</h2>
             <p><Pill tone="neutral"><MessageCircleQuestion size={14} aria-hidden="true" /> {a.text.questions.length} soru</Pill></p>
@@ -72,7 +72,7 @@ export default function StudentHome() {
           <ul className={styles.learned}>
             {progress.learnedThisWeek.map((w) => (
               <li key={w.root}>
-                {w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" size={40} />}
+                {w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" label={w.root} size={40} />}
                 <WordChip tone="learned">{w.root}</WordChip>
               </li>
             ))}

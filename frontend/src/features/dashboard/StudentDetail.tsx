@@ -62,7 +62,7 @@ export default function StudentDetail() {
                       <ul className={styles.words}>
                         {words.map((w) => (
                           <li key={w.root}>
-                            <Pictogram src={w.pictogramUrl} alt="" size={36} />
+                            <Pictogram src={w.pictogramUrl} alt="" label={w.root} size={36} />
                             {status === "unknown" ? (
                               <span className={styles.unknownWord}>{w.root}</span>
                             ) : (

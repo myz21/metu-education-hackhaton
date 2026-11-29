@@ -13,6 +13,7 @@
 - B'nin yerel dosyaları: `ml/.venv`, `ml/.env`, `ml/sonuclar/` ve `_local/ornek_videolar/`. `_local/` kök `.gitignore`'da zaten var.
 - Kök dosyada bir değişiklik gerekirse (ör. `docker-compose.yml`'a `ml` servisi eklemek) A'ya söylenir, A ekler.
 - **TİD videoları (A'nın dosyalarında, kullanıcının isteğiyle):** sözlük ve pratik ekranında video gösterilmesi, backend'de `WordMastery.SignVideoUrl` alanı ve yeni demo metni "Ayşe hastanede". Değişen dosyaların tam listesi: [demo_onerisi.md](demo_onerisi.md#değişen-dosyalar).
+- **Pictogramlar (A'nın dosyalarında, kullanıcının isteğiyle):** resmi olmayan kelimede kırık resim simgesi yerine kelimenin baş harfi gösteriliyor. Bunun için `frontend/src/design/components/Pictogram.tsx` ve `Pictogram.module.css` değişti, kullanan ekranlara `label={w.root}` eklendi. Ayrıntı: [Pictogramlar (ARASAAC)](#pictogramlar-arasaac).
 - **B2 bağlantısı:** kamera kaydı A'nın `frontend/src/sign/SignRecorder.tsx` bileşeninde. B2 bağlantısı bu dosyada birkaç satır; görünüm A'nın. Ayrıntı: [frontend/src/sign/README.md](../frontend/src/sign/README.md). A'nın ekran dosyalarına (`SignAnswer.tsx`, `PracticeWord.tsx`) dokunulmuyor.
 
 ## Kurulum ve çalıştırma
@@ -130,7 +131,7 @@ Varsayımlar:
 ## TİD videoları (Bakanlığın TİD Sözlüğü)
 
 - **Kaynak:** T.C. Aile ve Sosyal Hizmetler Bakanlığı, Güncel Türk İşaret Dili Sözlüğü: ~2.000 kelime, anadili TİD olan kişiler işaretliyor.
-- **Liste:** `ml/data/tid_sozluk.json` dosyasında 1.989 kayıt ve 2.377 arama anahtarı var (kök → başlık, video, sözlük sayfası).
+- **Liste:** `ml/data/tid_sozluk.json` dosyasında 1.989 kayıt ve 2.377 arama anahtarı var (kök → başlık, İngilizce karşılık, video, sözlük sayfası).
   - Fiiller hem mastarlı hem kök hâliyle aranabilir: `gitmek` / `git`.
   - Fiil kökü sadece İngilizce karşılık "To ..." ise eklenir. Bu yüzden "ekmek" kelimesinden "ek" kökü üretilmez.
 - **Kalite:** her kayıt için ilk işaret varyantının 810×540, 25 fps, ~3 sn'lik hâli kullanılır (~100 KB). Sitede daha büyük boyut yok.
@@ -144,10 +145,22 @@ Varsayımlar:
 - **Yenileme:** `python -m ml.tid_sozluk` (~4 dk). İstekler arasında bekler, sunucu yoğunsa tekrar dener.
 - **Demo metni:** eski metnin yeni kelimelerinin videosu olmadığı için, öğrettiği her kelimenin videosu olan "Ayşe hastanede" metnine geçildi: [demo_onerisi.md](demo_onerisi.md).
 
+## Pictogramlar (ARASAAC)
+
+- **Kaynak:** ARASAAC (arasaac.org), CC BY-NC-SA. Görseller indirilmez; `ml/data/arasaac.json` sadece kök → ARASAAC numarası tutuyor (3.967 kelime). Görsel `https://static.arasaac.org/pictograms/<n>/<n>_300.png` adresinden gelir, demo sırasında internet gerekir.
+- **Öncelik:** `frontend/public/pictograms/` içinde elle seçilmiş dosya varsa o kullanılır, yoksa ARASAAC eşlemesi (`kok._picto`).
+- **Eşleme:** ARASAAC'ın Türkçe çevirisi eksik (gel, çocuk, gece yok). Bu yüzden önce kelimenin TİD Sözlüğü'ndeki İngilizce karşılığı ("Ateş" → "Fever") ARASAAC'ın İngilizce anahtarlarında aranır, bulunamazsa Türkçe anahtarlarda. Böylece resim TİD videosuyla aynı anlamı gösterir.
+  - Temel listenin 310 içerik kelimesinden 289'unun resmi var. Bulunamayanlar çoğunlukla soyut kelimeler (erken, bekle, kork...).
+  - Yanlış anlama giden kelimeler `ml/arasaac.py` içindeki `ELLE` listesinde düzeltilir: ateş → fever, baş → head, hediye → gift, muayene → medical exam, pazar → market. Yeni bir yanlışlık görürsen buraya ekleyip `python -m ml.arasaac` çalıştır.
+  - Durak kelimelere ve özel isimlere resim verilmez.
+- **Seed ve mock:** `DemoContent.Picto(root)` ve `mock.ts` içindeki `picto(root)` aynı kuralı elle yazılmış bir tabloyla uyguluyor. Test, tablonun bu eşlemeyle aynı olduğunu kontrol eder.
+- **Resim yoksa:** arayüz kelimenin baş harfini yumuşak mavi bir karede gösterir (`Pictogram.tsx`). Görsel yüklenemezse de aynı kare çıkar.
+- **Yenileme:** `python -m ml.arasaac` (~1 dk). Önce `ml/data/tid_sozluk.json` güncel olmalı, çünkü İngilizce karşılıklar oradan geliyor.
+
 ## Test
 
 ```powershell
-python -m pytest ml/tests -q                         # 68 test: tanıma, kök analizi, uyarlama, Gemini istemcisi, TİD sözlüğü (internetsiz, sahte LLM)
+python -m pytest ml/tests -q                         # 78 test: tanıma, kök analizi, uyarlama, Gemini istemcisi, TİD sözlüğü, ARASAAC (internetsiz, sahte LLM)
 python -m ml.video_ile_test _local/ornek_videolar    # çalışan servise videoları HTTP ile gönderir
 python -m tid.predict_video _local/ornek_videolar --json ml/sonuclar/sonuc.json   # servissiz, doğrudan model
 python -m ml.backend_ile_test                        # A'nın backend'i üzerinden uçtan uca (ön koşullar dosyanın başında)

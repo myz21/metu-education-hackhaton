@@ -132,7 +132,8 @@ def tara() -> dict:
         for k in kayitlar:
             tam, fiil = _anahtarlar(k["baslik"], k["ingilizce"])
             for a in (fiil if fiil_turu else tam):
-                kelimeler.setdefault(a, {"baslik": k["baslik"], "video": k["video"], "sayfa": k["sayfa"]})
+                kelimeler.setdefault(a, {"baslik": k["baslik"], "ingilizce": k["ingilizce"],
+                                         "video": k["video"], "sayfa": k["sayfa"]})
     return {
         "kaynak": KAYNAK,
         "not": "Videolar indirilmez, bakanlığın sunucusundan oynatılır. Yenilemek için: python -m ml.tid_sozluk",

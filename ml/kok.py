@@ -192,8 +192,11 @@ def _ek_anlami(etiketler: list[str]) -> str | None:
 
 
 def _picto(kok: str) -> str | None:
+    """Önce frontend/public/pictograms/ (elle seçilmiş), yoksa ARASAAC eşlemesi (ml/data/arasaac.json)."""
+    from .arasaac import picto_url  # döngüsel import olmasın diye
+
     ad = ascii_kok(kok)
-    return f"/pictograms/{ad}.png" if (PICTO_DIR / f"{ad}.png").exists() else None
+    return f"/pictograms/{ad}.png" if (PICTO_DIR / f"{ad}.png").exists() else picto_url(kok)
 
 
 _NOKTALAMA = re.compile(r"^(?P<on>[^\w']*)(?P<cekirdek>[\w'’]*?)(?P<son>[^\w]*)$", re.UNICODE)

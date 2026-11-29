@@ -19,26 +19,26 @@ public static class DemoSeed
         var mert = new Student("mert", "Mert", 250);
         var now = DateTimeOffset.UtcNow;
 
-        void Words(Student s, params (string Root, WordStatus Status, string? Picto)[] words)
+        void Words(Student s, params (string Root, WordStatus Status)[] words)
         {
-            foreach (var (root, status, p) in words)
+            foreach (var (root, status) in words)
             {
-                var w = new WordMastery(s.Id, root, status, p is null ? null : Picto(p), Video(root));
+                var w = new WordMastery(s.Id, root, status, Picto(root), Video(root));
                 if (status == WordStatus.Learned) w.SetLearnedAt(now.AddDays(-Random.Shared.Next(0, 5)));
                 s.Words.Add(w);
             }
         }
 
         const WordStatus U = WordStatus.Unknown, L = WordStatus.Learning, D = WordStatus.Learned;
-        Words(ali, ("kitap", D, "kitap"), ("ev", D, "ev"), ("okul", D, "okul"), ("anne", D, null), ("git", D, "git"),
-            ("baba", D, null), ("kalem", D, "kalem"), ("doktor", L, "doktor"), ("hastane", L, null),
-            ("hemşire", L, null), ("muayene", L, null), ("öğretmen", D, "ogretmen"), ("arkadaş", L, "arkadas"));
-        Words(ece, ("kitap", D, "kitap"), ("aile", D, "aile"), ("baba", D, null), ("doktor", D, "doktor"),
-            ("hastane", D, null), ("ilaç", D, null), ("hasta", D, null), ("hemşire", L, null),
-            ("muayene", L, null), ("ateş", L, null), ("arkadaş", D, "arkadas"), ("pazar", U, null));
-        Words(mert, ("kitap", D, "kitap"), ("ev", D, "ev"), ("aile", D, "aile"), ("git", D, "git"), ("baba", D, null),
-            ("doktor", D, "doktor"), ("hasta", D, null), ("hastane", L, null), ("hemşire", L, null), ("okul", D, "okul"),
-            ("muayene", L, null), ("ateş", L, null));
+        Words(ali, ("kitap", D), ("ev", D), ("okul", D), ("anne", D), ("git", D),
+            ("baba", D), ("kalem", D), ("doktor", L), ("hastane", L),
+            ("hemşire", L), ("muayene", L), ("öğretmen", D), ("arkadaş", L));
+        Words(ece, ("kitap", D), ("aile", D), ("baba", D), ("doktor", D),
+            ("hastane", D), ("ilaç", D), ("hasta", D), ("hemşire", L),
+            ("muayene", L), ("ateş", L), ("arkadaş", D), ("pazar", U));
+        Words(mert, ("kitap", D), ("ev", D), ("aile", D), ("git", D), ("baba", D),
+            ("doktor", D), ("hasta", D), ("hastane", L), ("hemşire", L), ("okul", D),
+            ("muayene", L), ("ateş", L));
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         (double, int)[][] past = [[(0.5, 2), (0.5, 1)], [(1, 3), (1, 2)], [(0.5, 2), (0.75, 2)]];

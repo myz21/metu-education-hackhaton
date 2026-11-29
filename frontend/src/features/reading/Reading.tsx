@@ -60,7 +60,7 @@ export default function Reading() {
         <p className={styles.text}>
           {words.map((w, i) => (
             <span key={i} className={styles.unit}>
-              {showPictos && w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" size="1.9em" />}
+              {showPictos && w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" label={w.root} size="1.9em" />}
               {w.isNew ? (
                 <WordChip parts={part(w)} selected={openWord?.root === w.root} onClick={() => open(w)}
                   ariaLabel={`${w.surface}: yeni kelime, kartı aç`} />

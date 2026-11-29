@@ -15,7 +15,18 @@ import type {
   WordStatus,
 } from "./types";
 
-const picto = (name: string) => `/pictograms/${name}.png`;
+// Görsel: önce public/pictograms/ (elle seçilmiş), yoksa ARASAAC (backend DemoContent.Picto ile aynı).
+const LOCAL_PICTOS = new Set(["aile", "al", "arkadas", "doktor", "ev", "git", "gorevli", "kalem", "kitap", "kutuphane", "ogretmen", "okul", "raf"]);
+const ARASAAC_PICTOS: Record<string, number> = {
+  "hemşire": 2375, "muayene": 27142, "ateş": 5470, "hastane": 3116, "ilaç": 30116, "hasta": 3308, "baba": 2497, "anne": 2458, "gece": 7181, "sabah": 25704, "uyu": 2369, "bak": 2474, "ver": 17038, "para": 4630, "hediye": 3149, "pazar": 32942,
+};
+const ASCII: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
+const picto = (root: string) => {
+  const ascii = root.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, (c) => ASCII[c]);
+  if (LOCAL_PICTOS.has(ascii)) return `/pictograms/${ascii}.png`;
+  const id = ARASAAC_PICTOS[root];
+  return id ? `https://static.arasaac.org/pictograms/${id}/${id}_300.png` : undefined;
+};
 
 export const SAMPLE_TITLE = "Ayşe hastanede";
 export const SAMPLE_TEXT =
@@ -39,12 +50,12 @@ const lexicon: Record<string, Omit<Word, "surface" | "isNew">> = {
   ateşi: { root: "ateş", suffix: "-i", suffixMeaning: "onun" },
   babasıyla: { root: "baba", suffix: "-sıyla", suffixMeaning: "onunla birlikte" },
   hastaneye: { root: "hastane", suffix: "-ye", suffixMeaning: "bir yere doğru" },
-  gitti: { root: "git", suffix: "-ti", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("git") },
+  gitti: { root: "git", suffix: "-ti", suffixMeaning: "geçmişte oldu" },
   "ayşe'ye": { root: "ayşe", suffix: "-ye", suffixMeaning: "ona doğru" },
   baktı: { root: "bak", suffix: "-tı", suffixMeaning: "geçmişte oldu" },
-  doktor: { root: "doktor", pictogramUrl: picto("doktor") },
+  doktor: { root: "doktor" },
   verdi: { root: "ver", suffix: "-di", suffixMeaning: "geçmişte oldu" },
-  eve: { root: "ev", suffix: "-e", suffixMeaning: "bir yere doğru", pictogramUrl: picto("ev") },
+  eve: { root: "ev", suffix: "-e", suffixMeaning: "bir yere doğru" },
   uyudu: { root: "uyu", suffix: "-du", suffixMeaning: "geçmişte oldu" },
 };
 
@@ -55,28 +66,24 @@ function words(sentence: string): Word[] {
     const surface = isNew ? token.slice(1) : token;
     const key = surface.toLocaleLowerCase("tr").replace(/[.,!?]/g, "");
     const entry = lexicon[key] ?? { root: key };
-    return { surface, isNew, ...entry, signVideoUrl: video(entry.root) };
+    return { surface, isNew, ...entry, pictogramUrl: picto(entry.root), signVideoUrl: video(entry.root) };
   });
 }
 
-const option = (sign: string, label: string, pictogram?: string): AnswerOption => ({
-  sign,
-  label,
-  pictogramUrl: pictogram ? picto(pictogram) : undefined,
-});
+const option = (sign: string, label: string): AnswerOption => ({ sign, label, pictogramUrl: picto(label) });
 
 const questions: Question[] = [
   {
     id: "q1",
     text: "Ayşe kiminle hastaneye gitti?",
     options: [option("baba", "baba"), option("anne", "anne"),
-      option("arkadas", "arkadaş", "arkadas"), option("ogretmen", "öğretmen", "ogretmen")],
+      option("arkadas", "arkadaş"), option("ogretmen", "öğretmen")],
     answer: "baba",
   },
   {
     id: "q2",
     text: "Doktor Ayşe'ye ne verdi?",
-    options: [option("ilac", "ilaç"), option("kitap", "kitap", "kitap"),
+    options: [option("ilac", "ilaç"), option("kitap", "kitap"),
       option("para", "para"), option("hediye", "hediye")],
     answer: "ilac",
   },
@@ -111,23 +118,23 @@ const overview: StudentSummary[] = [
     lastComprehension: 0.75, struggleWord: "ateş", learnedThisWeek: 4 },
 ];
 
-const m = (root: string, status: WordStatus, pictogram?: string): WordMastery => ({
-  root, status, pictogramUrl: pictogram ? picto(pictogram) : undefined, signVideoUrl: video(root),
+const m = (root: string, status: WordStatus): WordMastery => ({
+  root, status, pictogramUrl: picto(root), signVideoUrl: video(root),
 });
 
 // Backend DemoSeed ile aynı.
 const wordMaps: Record<string, WordMastery[]> = {
-  ali: [m("kitap", "learned", "kitap"), m("ev", "learned", "ev"), m("okul", "learned", "okul"),
-    m("anne", "learned"), m("git", "learned", "git"), m("baba", "learned"),
-    m("kalem", "learned", "kalem"), m("doktor", "learning", "doktor"), m("hastane", "learning"),
-    m("hemşire", "unknown"), m("muayene", "learning"), m("öğretmen", "learned", "ogretmen"), m("arkadaş", "learning", "arkadas")],
-  ece: [m("kitap", "learned", "kitap"), m("aile", "learned", "aile"), m("baba", "learned"),
-    m("doktor", "learned", "doktor"), m("hastane", "learned"), m("ilaç", "learned"),
+  ali: [m("kitap", "learned"), m("ev", "learned"), m("okul", "learned"),
+    m("anne", "learned"), m("git", "learned"), m("baba", "learned"),
+    m("kalem", "learned"), m("doktor", "learning"), m("hastane", "learning"),
+    m("hemşire", "unknown"), m("muayene", "learning"), m("öğretmen", "learned"), m("arkadaş", "learning")],
+  ece: [m("kitap", "learned"), m("aile", "learned"), m("baba", "learned"),
+    m("doktor", "learned"), m("hastane", "learned"), m("ilaç", "learned"),
     m("hasta", "learned"), m("hemşire", "learning"), m("muayene", "learning"),
-    m("ateş", "learning"), m("arkadaş", "learned", "arkadas"), m("pazar", "unknown")],
-  mert: [m("kitap", "learned", "kitap"), m("ev", "learned", "ev"), m("aile", "learned", "aile"),
-    m("git", "learned", "git"), m("baba", "learned"), m("doktor", "learned", "doktor"),
-    m("hasta", "learned"), m("hastane", "learning"), m("hemşire", "learning"), m("okul", "learned", "okul"),
+    m("ateş", "learning"), m("arkadaş", "learned"), m("pazar", "unknown")],
+  mert: [m("kitap", "learned"), m("ev", "learned"), m("aile", "learned"),
+    m("git", "learned"), m("baba", "learned"), m("doktor", "learned"),
+    m("hasta", "learned"), m("hastane", "learning"), m("hemşire", "learning"), m("okul", "learned"),
     m("muayene", "learning"), m("ateş", "learning")],
 };
 

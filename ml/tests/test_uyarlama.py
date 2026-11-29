@@ -88,6 +88,8 @@ def test_anahtar_kelime_llm_yoksa_resimli_isim_once(monkeypatch):
     def patla(*_, **__):
         raise llm.LlmHatasi("ağ yok")
     monkeypatch.setattr(llm, "json_uret", patla)
+    from ml import kok
+    monkeypatch.setattr(kok, "_picto", lambda k: "/pictograms/kutuphane.png" if k == "kütüphane" else None)
     # "son" (hafta sonu) metinde önce geçiyor ama resmi yok; kütüphanenin resmi var
     assert uyarlama.anahtar_kelimeler(ORIJINAL, bilinen_kume(ALI, 150), 150) == ["kütüphane"]
 

@@ -2,7 +2,7 @@
   display: grid;
   place-items: center;
   background: var(--sheet);
-  border: 1px solid var(--line-soft);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-md);
   aspect-ratio: 1;
   flex: none;

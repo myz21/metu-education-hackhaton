@@ -1,59 +1,28 @@
 # Pictogramlar
 
-İki kaynak kullanılıyor. Somut nesneler için emoji, fiiller ve özel kavramlar için ARASAAC.
+Köprü'nün kendi sembolleri: logo renklerinde (mürekkep `#16121c`, turkuaz `#3fb9b1`,
+mercan `#ff5f6d`, sarı `#f5d33a`), kalın mürekkep çerçeveli çizimler.
 
-## Google Noto Emoji (SVG)
+- `<ad>.svg` kaynak, `<ad>.png` 300×300 şeffaf PNG. Backend, ml ve mock `/pictograms/<ad>.png` kullanır.
+- Dosya adı kökün ASCII hâlidir: kütüphane → `kutuphane`, öğretmen → `ogretmen` (bkz. `ml/kok.py` `ascii_kok`).
+- `extra/` henüz kullanılmayan hazır semboller (anne, baba, hastane, su, araba, kedi, uyu, koş …).
+  Kullanmak için dosyayı bu klasöre taşı; ml otomatik bulur, seed'de adı yaz.
 
-Kaynak: https://github.com/googlefonts/noto-emoji. Lisans: Apache 2.0.
+Yeniden üretmek / yeni sembol eklemek: `frontend/scripts/pictograms.py` içine çizimi ekle, sonra
 
-| Dosya | Kod noktası |
-|---|---|
-| kitap.svg | 1f4d5 |
-| ev.svg | 1f3e0 |
-| okul.svg | 1f3eb |
-| kalem.svg | 270f_fe0f |
-| anne.svg | 1f469 |
-| ogretmen.svg | 1f9d1_200d_1f3eb |
-| doktor.svg | 1f9d1_200d_2695_fe0f |
-| arkadas.svg | 1f9d1_200d_1f91d_200d_1f9d1 |
-| sehir.svg | 1f3d9_fe0f |
-| hafta.svg | 1f5d3_fe0f |
-| mutlu.svg | 1f60a |
-| pazar.svg | 1f6d2 |
-| eczane.svg | 1f48a |
-| hemsire.svg | 1f469_200d_2695_fe0f |
-| hastane.svg | 1f3e5 |
-| ilac.svg | 1f48a |
-| ates.svg | 1f321_fe0f |
-| hasta.svg | 1f912 |
-| baba.svg | 1f468 |
-| gece.svg | 1f319 |
-| sabah.svg | 1f305 |
-| uyu.svg | 1f634 |
-| para.svg | 1f4b5 |
-| hediye.svg | 1f381 |
-| muayene.svg | 1fa7a |
+```bash
+python3 frontend/scripts/pictograms.py frontend/public/pictograms
+for f in frontend/public/pictograms/*.svg frontend/public/pictograms/extra/*.svg; do
+  rsvg-convert -w 300 -h 300 "$f" -o "${f%.svg}.png"
+done
+```
 
-İndirme adresi: `https://fonts.gstatic.com/s/e/notoemoji/latest/<kod>/emoji.svg`
+Önceki sürümde kullanılan ARASAAC pictogramlarının (CC BY-NC-SA 4.0, Sergio Palao) yerini bu çizimler aldı.
 
-## ARASAAC (PNG)
+## Henüz sembolü olmayanlar
 
-Kaynak: ARASAAC (https://arasaac.org), Aragon Hükümeti. Yazar: Sergio Palao.
-Lisans: CC BY-NC-SA 4.0. Ticari olmayan kullanım, atıf zorunlu.
+- `bak.png`, `getir.png`, `gotur.png`: ARASAAC (CC BY-NC-SA 4.0, Sergio Palao), id 8718, 7279, 6139.
+- `ates.svg`, `ilac.svg`, `para.svg`, `hediye.svg`: Google Noto Emoji (Apache 2.0).
+- Burada dosyası olmayan kelimelerin resmi ARASAAC sitesinden gelir (`ml/data/arasaac.json`).
 
-| Dosya | ARASAAC id |
-|---|---|
-| aile.png | 38351 |
-| kutuphane.png | 6063 |
-| gorevli.png | 27499 |
-| raf.png | 2386 |
-| git.png | 2432 |
-| al.png | 10148 |
-| bak.png | 8718 |
-| getir.png | 7279 |
-| gotur.png | 6139 |
-| odunc.png | 34790 |
-
-İndirme adresi: `https://static.arasaac.org/pictograms/<id>/<id>_300.png`
-
-Noto'nun aile emojisi gri siluet olduğu için aile ARASAAC'tan kalıyor.
+Bunlara sembol çizilince aynı adla PNG koymak yeter.

@@ -55,9 +55,16 @@
   border: var(--border);
   border-radius: var(--radius-full);
   background: var(--sheet);
-  color: var(--ink-soft);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.filter:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .filter span {
@@ -78,7 +85,8 @@
 }
 
 .filter[aria-pressed="true"] span {
-  background: rgb(255 255 255 / 0.2);
+  background: var(--yellow);
+  color: var(--ink);
 }
 
 .list {

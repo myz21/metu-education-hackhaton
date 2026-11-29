@@ -79,9 +79,10 @@
   border-radius: var(--radius-full);
   border: var(--border);
   background: var(--sheet);
-  font-weight: 600;
+  font-weight: 800;
   font-size: var(--text-sm);
-  color: var(--ink-soft);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
 }
 

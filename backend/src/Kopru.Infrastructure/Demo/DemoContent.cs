@@ -15,13 +15,12 @@ public static class DemoContent
     public const string Original =
         "Ayşe bir gece çok hasta oldu. Ateşi yükseldi ve başı ağrıdı. Sabah babasıyla birlikte hastaneye gitti. Önce bir hemşire Ayşe'nin ateşine baktı. Sonra doktor onu dikkatle muayene etti ve ona bir ilaç verdi. Ayşe eve dönünce ilacını içti ve erken uyudu.";
 
-/// <summary>frontend/public/pictograms/ içindeki somut nesneler: Google Noto Emoji SVG (ASCII adla).</summary>
-    private static readonly HashSet<string> NotoPictos =
-        ["kitap", "ev", "okul", "kalem", "anne", "ogretmen", "doktor", "arkadas", "sehir", "hafta", "mutlu", "pazar", "eczane", "hemsire", "hastane", "ilac", "ates", "hasta", "baba", "gece", "sabah", "uyu", "para", "hediye", "muayene"];
+/// <summary>Sembolü olmayan birkaç kelime: Google Noto Emoji SVG (ASCII adla).</summary>
+    private static readonly HashSet<string> NotoPictos = ["ates", "ilac", "para", "hediye"];
 
-    /// <summary>frontend/public/pictograms/ içindeki fiiller ve özel kavramlar: ARASAAC PNG (ASCII adla).</summary>
+    /// <summary>frontend/public/pictograms/ içindeki Köprü sembolleri: PNG (ASCII adla).</summary>
     private static readonly HashSet<string> LocalPictos =
-        ["aile", "al", "git", "gorevli", "kutuphane", "raf", "bak", "getir", "gotur", "odunc"];
+        ["aile", "al", "anne", "arkadas", "baba", "bak", "doktor", "eczane", "ev", "gece", "gel", "getir", "git", "gorevli", "gotur", "hafta", "hastane", "hasta", "hemsire", "kalem", "kitap", "kutuphane", "muayene", "mutlu", "odunc", "ogretmen", "okul", "pazar", "raf", "sabah", "sehir", "uyu", "ver"];
 
     /// <summary>
     /// ARASAAC pictogram numaraları (arasaac.org, CC BY-NC-SA; indirilmez, oradan gösterilir).
@@ -29,9 +28,7 @@ public static class DemoContent
     /// </summary>
     private static readonly Dictionary<string, int> ArasaacPictos = new()
     {
-        ["hemşire"] = 2375, ["muayene"] = 27142, ["ateş"] = 5470, ["hastane"] = 3116, ["ilaç"] = 30116,
-        ["hasta"] = 3308, ["baba"] = 2497, ["anne"] = 2458, ["gece"] = 7181, ["sabah"] = 25704, ["uyu"] = 2369,
-        ["bak"] = 2474, ["ver"] = 17038, ["para"] = 4630, ["hediye"] = 3149, ["pazar"] = 32942,
+        ["ateş"] = 5470, ["ilaç"] = 30116, ["para"] = 4630, ["hediye"] = 3149,
     };
 
     /// <summary>Kökün görseli: önce yerel dosya, yoksa ARASAAC (ML servisindeki kok._picto ile aynı kural).</summary>

@@ -17,12 +17,12 @@ import type {
   WordStatus,
 } from "./types";
 
-// Görsel: önce public/pictograms/ (somut nesneler Noto Emoji SVG, fiiller ARASAAC PNG),
+// Görsel: önce public/pictograms/ (Köprü sembolleri PNG; sembolü olmayan birkaç kelimede Noto Emoji SVG),
 // yoksa ARASAAC sitesinden (backend DemoContent.Picto ile aynı).
-const NOTO_PICTOS = new Set(["kitap", "ev", "okul", "kalem", "anne", "ogretmen", "doktor", "arkadas", "sehir", "hafta", "mutlu", "pazar", "eczane", "hemsire", "hastane", "ilac", "ates", "hasta", "baba", "gece", "sabah", "uyu", "para", "hediye", "muayene"]);
-const LOCAL_PICTOS = new Set(["aile", "al", "git", "gorevli", "kutuphane", "raf", "bak", "getir", "gotur", "odunc"]);
+const NOTO_PICTOS = new Set(["ates", "ilac", "para", "hediye"]);
+const LOCAL_PICTOS = new Set(["aile", "al", "anne", "arkadas", "baba", "bak", "doktor", "eczane", "ev", "gece", "gel", "getir", "git", "gorevli", "gotur", "hafta", "hastane", "hasta", "hemsire", "kalem", "kitap", "kutuphane", "muayene", "mutlu", "odunc", "ogretmen", "okul", "pazar", "raf", "sabah", "sehir", "uyu", "ver"]);
 const ARASAAC_PICTOS: Record<string, number> = {
-  "hemşire": 2375, "muayene": 27142, "ateş": 5470, "hastane": 3116, "ilaç": 30116, "hasta": 3308, "baba": 2497, "anne": 2458, "gece": 7181, "sabah": 25704, "uyu": 2369, "bak": 2474, "ver": 17038, "para": 4630, "hediye": 3149, "pazar": 32942,
+  "ateş": 5470, "ilaç": 30116, "para": 4630, "hediye": 3149,
 };
 const ASCII: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
 const picto = (root: string) => {

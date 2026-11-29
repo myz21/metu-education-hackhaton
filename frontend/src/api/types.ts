@@ -140,6 +140,8 @@ export interface WordMastery {
   status: WordStatus;
   pictogramUrl?: string;
   signVideoUrl?: string; // TİD videosu, kaynak bulununca
+  /** Tanıma modelindeki (226 işaret) işaret adı. Yoksa model bu kelimeyi tanıyamaz: pratik ve oyunda çıkmaz. */
+  sign?: string | null;
 }
 
 export interface AssignmentHistory {

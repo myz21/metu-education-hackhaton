@@ -158,6 +158,24 @@ Varsayımlar:
 - **Resim yoksa:** arayüz kelimenin baş harfini yumuşak mavi bir karede gösterir (`Pictogram.tsx`). Görsel yüklenemezse de aynı kare çıkar.
 - **Yenileme:** `python -m ml.arasaac` (~1 dk). Önce `ml/data/tid_sozluk.json` güncel olmalı, çünkü İngilizce karşılıklar oradan geliyor.
 
+## Demo metinleri (LLM'siz, elle yazılmış uyarlamalar)
+
+- **Dosya:** `python -m ml.demo_metinleri` → `data/seed/demo_texts.json`. İçerik `ml/demo_metinleri.py` içinde:
+  - 3 metin: "Bahçede kaza" (yayınlanmış ödev), "Ormanda piknik", "Bayram ziyareti". Orijinaller 87–120 kelime.
+  - Her metnin Ali (150), Mert (250) ve Ece (400) için elle yazılmış uyarlaması.
+  - Öğrenci kelime haritaları: Ali 50, Mert 68, Ece 77 kelime.
+- **Doğrulama:** betik Zeyrek ile şunları kontrol eder; biri bozulursa hata verir:
+  - yeni kelime oranı %10'un altında,
+  - öğretilen her yeni kelime tanıma modelinde (AUTSL) var ve TİD videosu var,
+  - sorular geçerli,
+  - cümleler seviyeye uygun uzunlukta.
+- **Uyarlama:** öğretmen bu metinlerden birini yüklerse `/ml/adapt` LLM'e gitmez. Öğrencinin seviyesine en yakın uyarlamayı öğrencinin gerçek bildiği kelimelerle yeniden analiz edip döndürür (cevapta `attempts: 0`).
+- **İşaret adı:** her kelimenin cevabında `sign` alanı var: tanıma modelindeki işaret adı ("baktı" → `bakmak`), yoksa null. Durak kelimelerde (var, yok, ben...) null.
+  - Backend bunu öğrencinin sözlüğüne taşır.
+  - TİD pratik ve Yakala oyunu sadece işaret adı olan kelimeleri gösterir; model diğerlerini tanıyamaz.
+- **Temel liste:** ilkokul düzeyinde yaygın birkaç kelime eklendi (yat, hemen, bin, öp, herkes, ekmek...).
+  - Liste artık mastar kısaltması yapmıyor: "ekmek" "ek", "yemek" "ye" olmuyor.
+
 ## Ek Köprüsü (morfoloji katmanı)
 
 Ekleri kelimeler gibi takip edilen öğrenme birimleri olarak öğretir; her ek TİD'deki karşılık stratejisine bağlanır. Plan: [docs/ek-koprusu-plan.md](../docs/ek-koprusu-plan.md).
@@ -177,7 +195,7 @@ Ekleri kelimeler gibi takip edilen öğrenme birimleri olarak öğretir; her ek 
 ## Test
 
 ```powershell
-python -m pytest ml/tests -q                         # 238 test: tanıma, kök analizi, uyarlama, Gemini istemcisi, TİD sözlüğü, ARASAAC, Ek Köprüsü (internetsiz, sahte LLM)
+python -m pytest ml/tests -q                         # 246 test: tanıma, kök analizi, uyarlama, Gemini istemcisi, TİD sözlüğü, ARASAAC, Ek Köprüsü (internetsiz, sahte LLM)
 python -m ml.video_ile_test _local/ornek_videolar    # çalışan servise videoları HTTP ile gönderir
 python -m tid.predict_video _local/ornek_videolar --json ml/sonuclar/sonuc.json   # servissiz, doğrudan model
 python -m ml.backend_ile_test                        # A'nın backend'i üzerinden uçtan uca (ön koşullar dosyanın başında)

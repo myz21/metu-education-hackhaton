@@ -1,6 +1,9 @@
 namespace Kopru.Domain.Texts;
 
-/// <summary>Uyarlanmış metindeki bir kelime. Kök analizi ML servisinden gelir.</summary>
+/// <summary>
+/// Uyarlanmış metindeki bir kelime. Kök analizi ML servisinden gelir.
+/// Sign: tanıma modelindeki (AUTSL, 226 işaret) işaret adı; model bu kelimeyi tanıyamıyorsa null.
+/// </summary>
 public record Word(
     string Surface,
     string Root,
@@ -9,7 +12,8 @@ public record Word(
     string? SuffixMeaning = null,
     string? PictogramUrl = null,
     string? SignVideoUrl = null,
-    List<WordSuffix>? Suffixes = null);
+    List<WordSuffix>? Suffixes = null,
+    string? Sign = null);
 
 /// <summary>
 /// Ek Köprüsü: kelimedeki bir ek. Code envanterdeki kod (DAT, PAST...), envanterde yoksa null (nötr renk).

@@ -27,7 +27,7 @@
      "errorType": "WRONG_FUNCTION"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+   "pictogramUrl": "/pictograms/hastane.png"
   },
   {
    "id": "m2",
@@ -83,7 +83,7 @@
      "errorType": "WRONG_FUNCTION"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/3308/3308_300.png"
+   "pictogramUrl": "/pictograms/hasta.png"
   },
   {
    "id": "m4",
@@ -139,7 +139,7 @@
      "errorType": "WRONG_FUNCTION"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+   "pictogramUrl": "/pictograms/hastane.png"
   },
   {
    "id": "m6",
@@ -223,7 +223,7 @@
      "errorType": "WRONG_FUNCTION"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+   "pictogramUrl": "/pictograms/hastane.png"
   },
   {
    "id": "m9",
@@ -307,7 +307,7 @@
      "errorType": "WRONG_FUNCTION"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/2474/2474_300.png"
+   "pictogramUrl": "/pictograms/bak.png"
   },
   {
    "id": "m12",
@@ -335,7 +335,7 @@
      "errorType": "WRONG_FUNCTION"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/2474/2474_300.png"
+   "pictogramUrl": "/pictograms/bak.png"
   },
   {
    "id": "m13",
@@ -363,7 +363,7 @@
      "errorType": "WRONG_FUNCTION"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/2369/2369_300.png"
+   "pictogramUrl": "/pictograms/uyu.png"
   },
   {
    "id": "m14",
@@ -391,7 +391,7 @@
      "errorType": "WRONG_FUNCTION"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/11708/11708_300.png"
+   "pictogramUrl": "/pictograms/gel.png"
   },
   {
    "id": "m15",
@@ -481,7 +481,7 @@
      "errorType": "WRONG_FORM"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/3308/3308_300.png"
+   "pictogramUrl": "/pictograms/hasta.png"
   },
   {
    "id": "h4",
@@ -501,7 +501,7 @@
      "errorType": "WRONG_FORM"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+   "pictogramUrl": "/pictograms/hastane.png"
   },
   {
    "id": "h5",
@@ -621,7 +621,7 @@
      "errorType": "WRONG_FORM"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+   "pictogramUrl": "/pictograms/hastane.png"
   },
   {
    "id": "h11",
@@ -661,7 +661,7 @@
      "errorType": "WRONG_FORM"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/2474/2474_300.png"
+   "pictogramUrl": "/pictograms/bak.png"
   },
   {
    "id": "h13",
@@ -681,7 +681,7 @@
      "errorType": "WRONG_FORM"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/11708/11708_300.png"
+   "pictogramUrl": "/pictograms/gel.png"
   },
   {
    "id": "h14",
@@ -741,7 +741,7 @@
      "errorType": "WRONG_FORM"
     }
    ],
-   "pictogramUrl": "https://static.arasaac.org/pictograms/2458/2458_300.png"
+   "pictogramUrl": "/pictograms/anne.png"
   },
   {
    "id": "h17",
@@ -832,7 +832,7 @@
      },
      "hint": "Doktor kime baktı?",
      "isTime": false,
-     "pictogramUrl": "https://static.arasaac.org/pictograms/3308/3308_300.png"
+     "pictogramUrl": "/pictograms/hasta.png"
     },
     {
      "root": "bak",
@@ -845,7 +845,7 @@
      },
      "hint": "Ne zaman baktı? Cümlenin başına bak.",
      "isTime": false,
-     "pictogramUrl": "https://static.arasaac.org/pictograms/2474/2474_300.png"
+     "pictogramUrl": "/pictograms/bak.png"
     }
    ],
    "palette": [
@@ -915,7 +915,7 @@
      "expected": null,
      "hint": null,
      "isTime": false,
-     "pictogramUrl": "https://static.arasaac.org/pictograms/2458/2458_300.png"
+     "pictogramUrl": "/pictograms/anne.png"
     },
     {
      "root": "hastane",
@@ -928,7 +928,7 @@
      },
      "hint": "Anne nerede bekledi?",
      "isTime": false,
-     "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+     "pictogramUrl": "/pictograms/hastane.png"
     },
     {
      "root": "bekle",
@@ -1120,7 +1120,7 @@
      "expected": null,
      "hint": null,
      "isTime": false,
-     "pictogramUrl": "https://static.arasaac.org/pictograms/2497/2497_300.png"
+     "pictogramUrl": "/pictograms/baba.png"
     },
     {
      "root": "ilaç",
@@ -1143,7 +1143,7 @@
      },
      "hint": "Ne zaman getirdi? Cümlenin başına bak.",
      "isTime": false,
-     "pictogramUrl": "https://static.arasaac.org/pictograms/7279/7279_300.png"
+     "pictogramUrl": "/pictograms/getir.png"
     }
    ],
    "palette": [

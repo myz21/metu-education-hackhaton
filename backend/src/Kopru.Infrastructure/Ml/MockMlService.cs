@@ -6,15 +6,17 @@ namespace Kopru.Infrastructure.Ml;
 
 /// <summary>
 /// Python servisi hazır olana kadar kullanılan sahte ML servisi.
-/// Uyarlama: bilinen kelime sayısına göre hazır demo metni. Tanıma: sorunun doğru cevabı.
+/// Uyarlama: demo metinlerinden (data/seed/demo_texts.json) öğrencinin seviyesine en yakın uyarlama; bilinmeyen
+/// metinde yayınlanmış demo metni. Tanıma: sorunun doğru cevabı.
 /// </summary>
 public class MockMlService(IAppDbContext db) : IMlService
 {
     public async Task<MlAdaptation> AdaptAsync(MlAdaptRequest request, CancellationToken ct = default)
     {
         await Task.Delay(800, ct);
-        var sentence = DemoContent.AdaptationForKnownCount(request.KnownWordCount);
-        return new MlAdaptation(DemoContent.Words(sentence), DemoContent.Questions());
+        var adaptation = DemoTexts.Find(request.Text, request.KnownWordCount)
+            ?? DemoTexts.Nearest(DemoTexts.Published, request.KnownWordCount);
+        return new MlAdaptation(DemoTexts.WordsOf(adaptation), DemoTexts.QuestionsOf(adaptation));
     }
 
     public async Task<MlRecognition> RecognizeAsync(MlRecognizeRequest request, CancellationToken ct = default)

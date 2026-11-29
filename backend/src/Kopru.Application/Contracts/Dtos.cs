@@ -29,7 +29,8 @@ public record StudentSummaryDto(
     int Level,
     int StreakDays);
 
-public record WordMasteryDto(string Root, WordStatus Status, string? PictogramUrl, string? SignVideoUrl);
+/// <param name="Sign">Tanıma modelindeki işaret adı; null ise pratik ve oyunda gösterilmez</param>
+public record WordMasteryDto(string Root, WordStatus Status, string? PictogramUrl, string? SignVideoUrl, string? Sign);
 
 public record AssignmentHistoryDto(string Title, string Date, double Comprehension, int NewWords);
 
@@ -66,5 +67,5 @@ internal static class Mapping
 {
     public static StudentDto ToDto(this Student s) => new(s.Id, s.Name, s.KnownWordCount);
 
-    public static WordMasteryDto ToDto(this WordMastery w) => new(w.Root, w.Status, w.PictogramUrl, w.SignVideoUrl);
+    public static WordMasteryDto ToDto(this WordMastery w) => new(w.Root, w.Status, w.PictogramUrl, w.SignVideoUrl, w.Sign);
 }

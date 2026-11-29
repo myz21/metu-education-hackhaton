@@ -73,7 +73,8 @@ def _liste(dosya: str) -> list[str]:
     for s in satirlar:
         s = s.split("#", 1)[0].strip()
         if s:
-            kelimeler.extend(normalize_kok(k) for k in s.split())
+            # Liste zaten kök biçiminde: mastar kısaltması yapılmaz ("ekmek" "ek" olmasın, "yemek" "ye" olmasın)
+            kelimeler.extend(sapkasiz(tr_lower(k)) for k in s.split())
     return list(dict.fromkeys(kelimeler))
 
 
@@ -124,6 +125,7 @@ class Kelime:
     tur: str | None = None  # Zeyrek'in sözcük türü: Noun, Verb, Adj... (sözleşmede yok)
     sign_video_url: str | None = None  # Bakanlığın TİD Sözlüğü'ndeki video (ml/tid_sozluk.py)
     suffixes: list[dict] | None = None  # Ek Köprüsü: [{surface, tag, code, start, end}] (ml/ekler.py)
+    sign: str | None = None  # tanıma modelinin (AUTSL, 226 işaret) bu kelime için işaret adı; yoksa None
 
     def sozlesme(self) -> dict:
         """Backend'in Word kaydı (snake_case)."""
@@ -136,6 +138,7 @@ class Kelime:
             "pictogram_url": self.pictogram_url,
             "sign_video_url": self.sign_video_url,
             "suffixes": self.suffixes or [],
+            "sign": self.sign,
         }
 
 
@@ -216,7 +219,9 @@ def analiz_et(metin: str, bilinen: frozenset[str]) -> list[Kelime]:
             sonuc.append(Kelime(token, cekirdek or token, False))
             cumle_basi = cumle_basi or token[-1:] in ".!?"
             continue
-        sonuc.append(_kelime(token, cekirdek, bilinen, cumle_basi))
+        k = _kelime(token, cekirdek, bilinen, cumle_basi)
+        k.sign = None if k.ozel_isim else isaret_adi(k.root)
+        sonuc.append(k)
         cumle_basi = token[-1] in ".!?…"
     return sonuc
 
@@ -267,6 +272,32 @@ def _ekler(cekirdek: str, kok: str) -> list[dict]:
         return [e.sozlesme() for e in ek_dizisi(cekirdek).ekler]
     es = next((a for a in cozumler(cekirdek) if a.kok == kok), None)
     return [e.sozlesme() for e in es.ekler] if es else []
+
+
+AUTSL_CSV = Path(__file__).resolve().parent.parent / "tid" / "data" / "SignList_ClassId_TR_EN.csv"
+
+
+@lru_cache(maxsize=1)
+def _autsl() -> frozenset[str]:
+    import csv
+
+    with open(AUTSL_CSV, encoding="utf-8") as f:
+        return frozenset(r["TR"] for r in csv.DictReader(f))
+
+
+def isaret_adi(kok: str) -> str | None:
+    """Kökün tanıma modelindeki (AUTSL) işaret adı: "öğretmen" -> "ogretmen", fiilde mastar: "bak" -> "bakmak".
+
+    Durak kelimeler (var, yok, ben, nasıl...) AUTSL'de olsa da pratik edilmez: None. Pratik ve oyun ekranı
+    sadece işaret adı olan kelimeleri gösterir (model diğerlerini tanıyamaz).
+    """
+    if not kok or kok in durak_kelimeler():
+        return None
+    a = ascii_kok(kok).replace(" ", "_")
+    for ad in (a, a + "mek", a + "mak"):
+        if ad in _autsl():
+            return ad
+    return None
 
 
 def _isaret_videosu(kok: str) -> str | None:

@@ -43,26 +43,15 @@ public static class DemoSeed
         var mert = new Student("mert", "Mert", 250);
         var now = DateTimeOffset.UtcNow;
 
-        void Words(Student s, params (string Root, WordStatus Status)[] words)
-        {
-            foreach (var (root, status) in words)
+        // Kelime haritaları: data/seed/demo_texts.json (hepsi tanıma modelinin bildiği kelimeler)
+        foreach (var s in new[] { ali, ece, mert })
+            foreach (var d in DemoTexts.Data.Students[s.Id].Words)
             {
-                var w = new WordMastery(s.Id, root, status, Picto(root), Video(root));
+                var status = Enum.Parse<WordStatus>(d.Status, ignoreCase: true);
+                var w = new WordMastery(s.Id, d.Root, status, ResolvePicto(d.Root, d.PictogramUrl), d.SignVideoUrl, d.Sign);
                 if (status == WordStatus.Learned) w.SetLearnedAt(now.AddDays(-Random.Shared.Next(0, 5)));
                 s.Words.Add(w);
             }
-        }
-
-        const WordStatus U = WordStatus.Unknown, L = WordStatus.Learning, D = WordStatus.Learned;
-        Words(ali, ("kitap", D), ("ev", D), ("okul", D), ("anne", D), ("git", D),
-            ("baba", D), ("kalem", D), ("doktor", L), ("hastane", L),
-            ("hemşire", L), ("muayene", L), ("öğretmen", D), ("arkadaş", L));
-        Words(ece, ("kitap", D), ("aile", D), ("baba", D), ("doktor", D),
-            ("hastane", D), ("ilaç", D), ("hasta", D), ("hemşire", L),
-            ("muayene", L), ("ateş", L), ("arkadaş", D), ("pazar", U));
-        Words(mert, ("kitap", D), ("ev", D), ("aile", D), ("git", D), ("baba", D),
-            ("doktor", D), ("hasta", D), ("hastane", L), ("hemşire", L), ("okul", D),
-            ("muayene", L), ("ateş", L));
 
         var today = Clock.Today;
         (double, int)[][] past = [[(0.5, 2), (0.5, 1)], [(1, 3), (1, 2)], [(0.5, 2), (0.75, 2)]];
@@ -84,17 +73,21 @@ public static class DemoSeed
         mert.EarnBadge(BadgeCatalog.Words5, today.AddDays(-4));
         db.Students.AddRange(all);
 
-        var adaptations = all.Select(s => new Adaptation(s.Id, DemoContent.Words(AdaptedFor[s.Id]), Questions())).ToList();
-        var text = new Text("text-1", Title, Original, 0.1, adaptations);
+        // Yayınlanmış ödev: demo metinlerinden biri, her öğrenciye elle yazılmış ve doğrulanmış uyarlamasıyla
+        var published = DemoTexts.Published;
+        var adaptations = all.Select(s => new Adaptation(s.Id, DemoTexts.WordsOf(published.Adaptations[s.Id]),
+            DemoTexts.QuestionsOf(published.Adaptations[s.Id]))).ToList();
+        var text = new Text("text-1", published.Title, published.Original, published.NewWordLimit, adaptations);
         text.Publish();
         text.ClearDomainEvents();
         db.Texts.Add(text);
 
         var assignments = adaptations.Select(a =>
-            new Assignment($"assignment-{a.StudentId}", a.StudentId, text.Id, Title, a.Words, a.Questions)).ToList();
-        assignments[0].RecordWordTap("hemşire"); // Ali okuyor ve kelimeye dokundu
-        ali.WordFor("hemşire").RecordTap();
-        assignments[2].Submit("q1", "baba");      // Mert ilk soruyu cevapladı
+            new Assignment($"assignment-{a.StudentId}", a.StudentId, text.Id, published.Title, a.Words, a.Questions)).ToList();
+        var tapped = adaptations[0].Words.First(w => w.IsNew).Root;
+        assignments[0].RecordWordTap(tapped); // Ali okuyor ve yeni bir kelimeye dokundu
+        ali.WordFor(tapped).RecordTap();
+        assignments[2].Submit("q1", adaptations[2].Questions[0].Answer); // Mert ilk soruyu doğru cevapladı
         assignments.ForEach(a => a.ClearDomainEvents());
         db.Assignments.AddRange(assignments);
 

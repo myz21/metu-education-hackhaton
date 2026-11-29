@@ -25,6 +25,7 @@ kırmızı mavi sarı yeşil beyaz siyah
 uzun kısa hızlı yavaş açık kapalı
 aç kapa koy getir götür bekle başla bitir yardım
 hafta pazar okul market
+yat hemen bin öp herkes yer hazırla başka erken dön düş  # demo metinleri (ilkokul düzeyinde çok yaygın)
 
 # 151–200
 doktor hastane hasta ilaç
@@ -48,6 +49,7 @@ taşı tut at çek it düş
 sinema tiyatro müze
 masal hikaye
 sayfa
+pazartesi cumartesi ertesi yarım renkli dikkat sür  # demo metinleri
 
 # 251–300
 doğum gün parti hediye pasta

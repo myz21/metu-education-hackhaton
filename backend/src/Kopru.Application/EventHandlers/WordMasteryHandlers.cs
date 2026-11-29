@@ -22,8 +22,8 @@ public class IntroduceNewWords(IAppDbContext db) : IDomainEventHandler<TextPubli
             var student = students.First(s => s.Id == a.StudentId);
             foreach (var w in a.Words)
             {
-                if (w.IsNew) student.WordFor(w.Root, w.PictogramUrl, w.SignVideoUrl).IntroduceAsNew();
-                else student.Words.FirstOrDefault(x => x.Root == w.Root)?.FillMedia(w.PictogramUrl, w.SignVideoUrl);
+                if (w.IsNew) student.WordFor(w.Root, w.PictogramUrl, w.SignVideoUrl, w.Sign).IntroduceAsNew();
+                else student.Words.FirstOrDefault(x => x.Root == w.Root)?.FillMedia(w.PictogramUrl, w.SignVideoUrl, w.Sign);
             }
         }
         await db.SaveChangesAsync(ct);

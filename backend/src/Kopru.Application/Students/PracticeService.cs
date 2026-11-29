@@ -17,9 +17,12 @@ public class PracticeService(IAppDbContext db, IMlService ml, ICurrentUser curre
         var student = await db.Students.Include(s => s.Words).FirstOrDefaultAsync(s => s.Id == studentId, ct)
             ?? throw new NotFoundException($"Öğrenci bulunamadı: {studentId}");
 
-        var target = ToSign(request.Root);
-        var distractors = student.Words.Where(w => w.Status == WordStatus.Learned && w.Root != request.Root)
-            .Select(w => ToSign(w.Root)).Distinct().Take(3);
+        // Kelimenin tanıma modelindeki işaret adı (ML'den gelir: "bak" -> "bakmak"); yoksa kökten tahmin
+        var target = student.Words.FirstOrDefault(w => w.Root == request.Root)?.Sign ?? ToSign(request.Root);
+        // Çeldiriciler de modelin tanıdığı, öğrencinin öğrendiği kelimelerden
+        var distractors = student.Words
+            .Where(w => w.Status == WordStatus.Learned && w.Root != request.Root && w.Sign is not null && w.Sign != target)
+            .Select(w => w.Sign!).Distinct().Take(3);
         var candidates = new List<string> { target };
         candidates.AddRange(distractors);
 

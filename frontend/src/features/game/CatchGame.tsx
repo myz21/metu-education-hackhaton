@@ -10,6 +10,7 @@ import { useCamera } from "../../sign/useCamera";
 import { SKELETON_CANVAS_STYLE, useSignRecorder } from "../../sign/useSignRecorder";
 import { BadgeTile } from "../rewards/BadgeTile";
 import styles from "./CatchGame.module.css";
+import { isSignable } from "../practice/deck";
 
 const ROUNDS = 10;
 const HEARTS = 3;
@@ -32,11 +33,11 @@ interface Round {
   points?: number;
 }
 
-/** Önce öğrenilmekte olan kelimeler, sonra diğerleri. Sadece resmi olanlar düşebilir. */
+/** Önce öğrenilmekte olan kelimeler, sonra diğerleri. Sadece resmi olan ve modelin tanıyabildiği kelimeler düşer. */
 function deckFrom(words: WordMastery[]): WordMastery[] {
   const order = { learning: 0, unknown: 1, learned: 2 } as const;
   return words
-    .filter((w) => w.pictogramUrl)
+    .filter((w) => w.pictogramUrl && isSignable(w))
     .map((w) => ({ w, r: Math.random() }))
     .sort((a, b) => order[a.w.status] - order[b.w.status] || a.r - b.r)
     .map(({ w }) => w);

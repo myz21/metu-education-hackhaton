@@ -196,7 +196,7 @@ def test_adapt_endpoint_backend_sozlesmesi(client, monkeypatch):
     w = next(w for w in body["words"] if w["surface"] == "kütüphaneye")
     assert w == {"surface": "kütüphaneye", "root": "kütüphane", "is_new": True, "suffix": "-ye",
                  "suffix_meaning": "bir yere doğru", "pictogram_url": w["pictogram_url"], "sign_video_url": None,
-                 "suffixes": [{"surface": "ye", "tag": "Dat", "code": "DAT", "start": 9, "end": 11}]}
+                 "suffixes": [{"surface": "ye", "tag": "Dat", "code": "DAT", "start": 9, "end": 11}], "sign": None}
     assert body["new_word_ratio"] <= 0.1
 
 

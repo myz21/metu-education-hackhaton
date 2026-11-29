@@ -30,15 +30,15 @@ public class Student : AggregateRoot
     public IEnumerable<string> KnownRoots =>
         Words.Where(w => w.Status == WordStatus.Learned).Select(w => w.Root);
 
-    public WordMastery WordFor(string root, string? pictogramUrl = null, string? signVideoUrl = null)
+    public WordMastery WordFor(string root, string? pictogramUrl = null, string? signVideoUrl = null, string? sign = null)
     {
         var word = Words.FirstOrDefault(w => w.Root == root);
         if (word is null)
         {
-            word = new WordMastery(Id, root, WordStatus.Unknown, pictogramUrl, signVideoUrl);
+            word = new WordMastery(Id, root, WordStatus.Unknown, pictogramUrl, signVideoUrl, sign);
             Words.Add(word);
         }
-        else word.FillMedia(pictogramUrl, signVideoUrl);
+        else word.FillMedia(pictogramUrl, signVideoUrl, sign);
         return word;
     }
 

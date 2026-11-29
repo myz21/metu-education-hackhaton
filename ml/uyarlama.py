@@ -27,6 +27,7 @@ from .kok import (Kelime, _picto, analiz_et, ascii_kok, bilinen_kume, durak_keli
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = Path(__file__).resolve().parent / "prompts" / "uyarlama_sistem.txt"
 AUTSL_CSV = ROOT / "tid" / "data" / "SignList_ClassId_TR_EN.csv"
+DEMO_METINLERI = ROOT / "data" / "seed" / "demo_texts.json"  # python -m ml.demo_metinleri
 MAKS_DENEME = 3
 HEDEF_EK_TEKRAR = 3
 KILITLI_EK_TUR_SINIRI = 1
@@ -230,11 +231,47 @@ def _geri_bildirim(d: Deneme, sinir: float, anahtarlar: list[str], min_kelime: i
     return "\n".join(parcalar)
 
 
+@lru_cache(maxsize=1)
+def _demo_metinleri() -> dict:
+    import json
+
+    return json.loads(DEMO_METINLERI.read_text(encoding="utf-8")) if DEMO_METINLERI.exists() else {"texts": []}
+
+
+def hazir_uyarlama(metin: str, bilinen_kokler: list[str] | None, bilinen_sayisi: int) -> UyarlamaSonucu | None:
+    """Demo metinlerinden biriyse (data/seed/demo_texts.json) elle yazılmış uyarlamayı döndürür, LLM çağrılmaz.
+
+    Öğrencinin seviyesine en yakın uyarlama seçilir (Ali 150, Mert 250, Ece 400) ve öğrencinin gerçek bildiği
+    kelimelerle yeniden analiz edilir: oran, yeni kelimeler, ekler ve işaret adları canlı hesaplanır.
+    """
+    veri = _demo_metinleri()
+    hedef = _sade(metin)
+    bulunan = next((m for m in veri["texts"] if _sade(m["original"]) == hedef), None)
+    if not bulunan:
+        return None
+    seviyeler = {o: s["known_word_count"] for o, s in veri["students"].items() if o in bulunan["adaptations"]}
+    ogrenci = min(seviyeler, key=lambda o: abs(seviyeler[o] - bilinen_sayisi))
+    u = bulunan["adaptations"][ogrenci]
+    kelimeler = analiz_et(u["text"], bilinen_kume(bilinen_kokler, bilinen_sayisi))
+    oran = yeni_oran(kelimeler)
+    return UyarlamaSonucu(
+        kelimeler=kelimeler,
+        sorular=u["questions"],
+        oran=oran,
+        gecti=True,
+        deneme_sayisi=0,  # LLM'e gidilmedi
+        yeni_kokler=list(dict.fromkeys(k.root for k in kelimeler if k.is_new)),
+        ek_sayimi=ek_sayimi(kelimeler),
+    )
+
+
 def uyarla(metin: str, bilinen_kokler: list[str] | None, sinir: float,
            bilinen_sayisi: int | None = None, hedefler: list[str] | None = None,
            ek_durumu: EkDurumlari | None = None) -> UyarlamaSonucu:
     """`hedefler`: öğretmenin metinde geçmesini istediği kelimeler (backend target_words, ör. zorlanılan kelimeler)."""
     bilinen_sayisi = bilinen_sayisi if bilinen_sayisi is not None else 150
+    if hazir := hazir_uyarlama(metin, bilinen_kokler, bilinen_sayisi):
+        return hazir
     bilinen = bilinen_kume(bilinen_kokler, bilinen_sayisi)
     hedef = hedef_kokleri(hedefler)
     anahtarlar = list(dict.fromkeys([*hedef, *anahtar_kelimeler(metin, bilinen, bilinen_sayisi)]))

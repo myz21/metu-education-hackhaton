@@ -23,6 +23,8 @@ public class HttpMlService(HttpClient http) : IMlService
         {
             text = request.Text,
             known_roots = request.KnownRoots,
+            // Bildiği kelime sayısı: temel listenin ilk N'i biliniyor sayılır; gönderilmezse ML 150 varsayar
+            known_word_count = request.KnownWordCount,
             new_word_limit = request.NewWordLimit,
             target_words = request.TargetWords ?? [],
             suffix_states = request.SuffixStates is null ? null : new

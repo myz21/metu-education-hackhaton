@@ -1,3 +1,5 @@
+> **Eski.** "Ayşe hastanede" demo metni yerini modelin tanıdığı kelimelerle yazılmış üç metne bıraktı: `ml/demo_metinleri.py` → `data/seed/demo_texts.json` ([ml/README.md](README.md#demo-metinleri-llmsiz-elle-yazılmış-uyarlamalar)). Aşağısı geçmiş kayıt olarak duruyor.
+
 # Demo metni "Ayşe hastanede" ve TİD videoları
 
 Eski demo metni "Ayşe kütüphanede" yeni kelime olarak kütüphane, raf, ödünç ve görevli öğretiyordu. Bakanlığın TİD Sözlüğü'nde bunların hiçbirinin videosu yok. Yeni metinde **öğretilen her yeni kelimenin videosu var**. Soruların cevapları AUTSL'de olduğu için öğrenci işaretle cevap verebiliyor.

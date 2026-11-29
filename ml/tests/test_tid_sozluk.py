@@ -85,7 +85,8 @@ def test_demo_video_tablolari_sozlukle_ayni(dosya, desen):
         pytest.skip(f"{dosya} yok")
     tid_sozluk._sozluk.cache_clear()
     eslesmeler = re.findall(desen, yol.read_text(encoding="utf-8"))
-    assert len(eslesmeler) >= 20
+    if not eslesmeler:  # backend seed'i artık data/seed/demo_texts.json'u okuyor (test_demo_metinleri.py)
+        pytest.skip(f"{dosya} içinde elle yazılmış video tablosu yok")
     for kok, yol_parcasi in eslesmeler:
         assert video_url(kok) == f"https://tidsozluk.aile.gov.tr/vidz_proc/{yol_parcasi}", kok
 

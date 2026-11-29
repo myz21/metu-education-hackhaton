@@ -13,13 +13,15 @@ public class WordMastery
 
     private WordMastery() { }
 
-    public WordMastery(string studentId, string root, WordStatus status, string? pictogramUrl = null, string? signVideoUrl = null)
+    public WordMastery(string studentId, string root, WordStatus status, string? pictogramUrl = null, string? signVideoUrl = null,
+        string? sign = null)
     {
         StudentId = studentId;
         Root = root;
         Status = status;
         PictogramUrl = pictogramUrl;
         SignVideoUrl = signVideoUrl;
+        Sign = sign;
         if (status == WordStatus.Learned) LearnedAt = DateTimeOffset.UtcNow;
     }
 
@@ -31,13 +33,16 @@ public class WordMastery
     public string? PictogramUrl { get; private set; }
     /// <summary>TİD Sözlüğü (Aile ve Sosyal Hizmetler Bakanlığı) videosu; ML servisinden gelir.</summary>
     public string? SignVideoUrl { get; private set; }
+    /// <summary>Tanıma modelindeki işaret adı (AUTSL). Null ise model bu kelimeyi tanıyamaz: pratik ve oyunda çıkmaz.</summary>
+    public string? Sign { get; private set; }
     public DateTimeOffset? LearnedAt { get; private set; }
 
     /// <summary>Eksik görselleri tamamlar (kelime sözlüğe görselsiz girmiş olabilir); var olanı değiştirmez.</summary>
-    public void FillMedia(string? pictogramUrl, string? signVideoUrl)
+    public void FillMedia(string? pictogramUrl, string? signVideoUrl, string? sign = null)
     {
         PictogramUrl ??= pictogramUrl;
         SignVideoUrl ??= signVideoUrl;
+        Sign ??= sign;
     }
 
     public void IntroduceAsNew()

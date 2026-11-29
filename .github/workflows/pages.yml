@@ -28,9 +28,9 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npm run build
+      # GitHub Pages serves the app under /<repo>/
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
         env:
-          VITE_BASE: /${{ github.event.repository.name }}/
           VITE_MOCK: "true"
       # SPA fallback: deep links / refresh on sub-routes
       - run: cp dist/index.html dist/404.html

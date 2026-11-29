@@ -26,6 +26,7 @@ export default function UploadText() {
   const [selected, setSelected] = useState<string[] | null>(null);
   const [limit, setLimit] = useState(0.1);
   const [ocrState, setOcrState] = useState<"idle" | "reading">("idle");
+  const [fileState, setFileState] = useState<"idle" | "reading">("idle");
   const [note, setNote] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
   const [result, setResult] = useState<AdaptationResult | null>(null);
@@ -60,10 +61,31 @@ export default function UploadText() {
       setNote(`"${file.name}" dosyasındaki metin alındı.`);
       return;
     }
+    if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") {
+      setFileState("reading");
+      setNote(null);
+      try {
+        const { pdfToText } = await import("./pdfText"); // pdf.js sadece gerektiğinde yüklenir
+        const pdf = await pdfToText(file);
+        if (!pdf.text) {
+          setNote(`"${file.name}" taranmış bir sayfa gibi, içinde seçilebilir metin yok. "Fotoğraftan al" ile deneyin.`);
+          return;
+        }
+        setText(pdf.text);
+        setTitle(pdf.title ?? (title.trim() || titleFromFile(file.name)));
+        setNote(`"${file.name}" dosyasındaki metin alındı. Yanlış okunan yerleri düzeltebilirsiniz.`);
+      } catch {
+        setNote(`"${file.name}" açılamadı. Dosya bozuk ya da şifreli olabilir.`);
+      } finally {
+        setFileState("idle");
+      }
+      return;
+    }
+    // Word'den metin çıkarma henüz yok: demo için örnek metin yüklenir
     const sample = sampleText();
     setTitle(sample.title);
     setText(sample.text);
-    setNote(`Bu demo sürümü PDF ve Word dosyalarından metin çıkarmıyor. "${file.name}" yerine örnek bir metin yüklendi.`);
+    setNote(`Bu demo sürümü Word dosyalarından metin çıkarmıyor. "${file.name}" yerine örnek bir metin yüklendi.`);
   }
 
   function submit() {
@@ -109,21 +131,25 @@ export default function UploadText() {
               placeholder="Metni buraya yapıştırın" />
           </div>
           <div className={styles.textTools}>
-            <span className={styles.photo}>
-              <Button variant="secondary" tabIndex={-1}>
-                <Camera size={20} aria-hidden="true" />
-                {ocrState === "reading" ? "Fotoğraf okunuyor" : "Fotoğraftan al"}
-              </Button>
-              <input type="file" accept="image/*" capture="environment" aria-label="Fotoğraftan al"
-                onChange={(e) => e.target.files?.length && readPhoto()} />
-            </span>
-            <span className={styles.photo}>
-              <Button variant="secondary" tabIndex={-1}>
-                <FileText size={20} aria-hidden="true" /> Dosyadan al
-              </Button>
-              <input type="file" accept=".txt,.md,.pdf,.doc,.docx,text/plain" aria-label="Dosyadan al"
-                onChange={(e) => { const f = e.target.files?.[0]; if (f) void readFile(f); e.target.value = ""; }} />
-            </span>
+            <div className={styles.importButtons}>
+              <span className={styles.photo}>
+                <Button variant="secondary" tabIndex={-1}>
+                  <Camera size={20} aria-hidden="true" />
+                  {ocrState === "reading" ? "Fotoğraf okunuyor" : "Fotoğraftan al"}
+                </Button>
+                <input type="file" accept="image/*" capture="environment" aria-label="Fotoğraftan al"
+                  onChange={(e) => e.target.files?.length && readPhoto()} />
+              </span>
+              <span className={styles.photo}>
+                <Button variant="secondary" tabIndex={-1}>
+                  <FileText size={20} aria-hidden="true" />
+                  {fileState === "reading" ? "Dosya okunuyor" : "Dosyadan al"}
+                </Button>
+                <input type="file" accept=".txt,.md,.pdf,.doc,.docx,text/plain,application/pdf" aria-label="Dosyadan al"
+                  disabled={fileState === "reading"}
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) void readFile(f); e.target.value = ""; }} />
+              </span>
+            </div>
             <span className={styles.wordCount}>{wordCount} kelime</span>
           </div>
           {targetWords.length > 0 && (

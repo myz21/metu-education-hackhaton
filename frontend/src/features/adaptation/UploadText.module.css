@@ -83,6 +83,13 @@
   flex-wrap: wrap;
 }
 
+/* Fotoğraftan al ve Dosyadan al yan yana */
+.importButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 .wordCount {
   color: var(--ink-soft);
   font-size: var(--text-sm);

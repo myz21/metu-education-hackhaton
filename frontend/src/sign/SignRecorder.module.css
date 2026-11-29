@@ -6,8 +6,9 @@
   position: relative;
   aspect-ratio: 4 / 3;
   background: var(--ink);
-  border: 2px solid var(--teal-bright);
+  border: var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-teal);
   overflow: hidden;
 }
 
@@ -34,28 +35,29 @@
   align-items: center;
   gap: var(--space-2);
   padding: 2px var(--space-3);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-full);
-  background: var(--teal-tint);
-  color: var(--teal-ink);
+  background: var(--teal);
+  color: var(--ink);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--teal-bright);
+  background: var(--ink);
   animation: pulse 1.4s ease-in-out infinite;
 }
 
 .rec .dot {
-  background: var(--red);
+  background: var(--ink);
 }
 
 .rec {
-  background: var(--red-tint);
-  color: var(--red);
+  background: var(--orange);
+  color: var(--ink);
 }
 
 @keyframes pulse {
@@ -85,9 +87,9 @@
 }
 
 .count {
-  font-family: var(--font-read);
+  font-family: var(--font-display);
   font-size: 6rem;
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1;
   text-shadow: 0 4px 16px rgb(0 0 0 / 0.4);
   animation: pop 1s var(--ease-out);
@@ -105,10 +107,10 @@
   bottom: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  background: rgb(15 23 42 / 0.85);
+  background: rgb(22 18 28 / 0.88);
   color: #fff;
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .stripTop {

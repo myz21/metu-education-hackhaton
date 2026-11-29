@@ -5,22 +5,25 @@
   gap: var(--space-2);
   min-height: var(--touch);
   padding: 0 var(--space-5);
-  border: 1.5px solid transparent;
+  border: var(--border);
   border-radius: var(--radius-md);
   font-family: var(--font);
-  font-weight: 600;
+  font-weight: 800;
   font-size: var(--text-md);
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.15s,
     border-color 0.15s,
+    box-shadow 0.1s,
     transform 0.1s;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Basınca gölgeye "oturur" */
 .button:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .button:disabled {
@@ -29,8 +32,9 @@
 }
 
 .primary {
-  background: var(--blue);
+  background: var(--ink);
   color: #fff;
+  box-shadow: var(--shadow-sm);
 }
 
 .primary:hover:not(:disabled) {
@@ -40,30 +44,36 @@
 /* TİD işlemleri: turkuaz */
 .tid {
   background: var(--teal);
-  color: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
 }
 
 .tid:hover:not(:disabled) {
-  background: var(--teal-ink);
+  background: var(--teal-bright);
 }
 
 .secondary {
-  background: var(--blue-wash);
-  color: var(--blue-deep);
+  background: var(--sheet);
+  color: var(--ink);
 }
 
 .secondary:hover:not(:disabled) {
-  background: var(--blue-tint);
+  background: var(--tray);
 }
 
 .quiet {
   background: transparent;
-  color: var(--blue);
+  border-color: transparent;
+  color: var(--ink);
   padding: 0 var(--space-3);
 }
 
 .quiet:hover:not(:disabled) {
-  background: var(--blue-wash);
+  background: var(--tray);
+}
+
+.quiet:active:not(:disabled) {
+  box-shadow: none;
 }
 
 .large {

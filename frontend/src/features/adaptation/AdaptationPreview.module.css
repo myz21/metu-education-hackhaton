@@ -237,7 +237,7 @@
   margin-top: var(--space-6);
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
   background: var(--sheet);
-  border: 1.5px solid var(--line);
+  border: var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-lift);
 }

@@ -28,15 +28,16 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-read);
-  font-weight: 600;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 h1 {
-  font-weight: 700;
+  font-weight: 900;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -57,7 +58,7 @@ select {
 }
 
 a {
-  color: var(--blue);
+  color: var(--teal-ink);
   text-underline-offset: 0.2em;
 }
 
@@ -67,8 +68,8 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue-hover);
-  outline-offset: 2px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .visually-hidden {
@@ -80,10 +81,10 @@ a {
   white-space: nowrap;
 }
 
-/* Kart: beyaz yüzey, ince kenarlık, 16px köşe */
+/* Kart: beyaz yüzey, kalın mürekkep çerçeve, sert gölge (logo çıkartması gibi) */
 .card {
   background: var(--sheet);
-  border: 1px solid var(--line);
+  border: var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-flat);
 }
@@ -91,12 +92,14 @@ a {
 /* Seçilebilir kutucuk (seçenekler, öğrenci seçimi) */
 .tile {
   background: var(--sheet);
-  border: 1.5px solid var(--line);
+  border: var(--border);
   border-radius: var(--radius);
   transition:
     border-color 0.15s,
     background-color 0.15s,
-    box-shadow var(--dur) var(--ease-out);
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+  box-shadow: var(--shadow-sm);
 }
 
 
@@ -107,9 +110,9 @@ html[data-text="large"] {
 
 html[data-contrast="high"] {
   --ground: #ffffff;
-  --ink-soft: #1e293b;
-  --line: #475569;
-  --line-soft: #94a3b8;
-  --tray: #e2e8f0;
-  --blue-wash: #dbeafe;
+  --ink-soft: #16121c;
+  --line-soft: #6b6575;
+  --tray: #e8ecec;
+  --blue-wash: #e4e7ff;
+  --teal-ink: #0a4f4b;
 }

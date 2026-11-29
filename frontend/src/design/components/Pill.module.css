@@ -3,18 +3,19 @@
   align-items: center;
   gap: var(--space-1);
   padding: 2px var(--space-3);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-full);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.6;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.blue { background: var(--blue-tint); color: var(--blue-deep); }
-.teal { background: var(--teal-tint); color: var(--teal-ink); }
-.amber { background: var(--yellow-tint); color: var(--yellow-ink); }
-.coral { background: var(--orange-tint); color: var(--orange-ink); }
+.blue { background: var(--blue-tint); color: var(--ink); }
+.teal { background: var(--teal-tint); color: var(--ink); }
+.amber { background: var(--yellow-tint); color: var(--ink); }
+.coral { background: var(--orange-tint); color: var(--ink); }
 .green { background: var(--green-tint); color: var(--green); }
 .red { background: var(--red-tint); color: var(--red); }
-.neutral { background: var(--tray); color: var(--ink-soft); }
+.neutral { background: var(--sheet); color: var(--ink); }

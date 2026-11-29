@@ -1,3 +1,4 @@
+using Kopru.Infrastructure.Demo;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Kopru.Application.Abstractions;
@@ -35,7 +36,13 @@ public class HttpMlService(HttpClient http) : IMlService
         response.EnsureSuccessStatusCode();
         var result = await response.Content.ReadFromJsonAsync<AdaptResponse>(Json, ct)
             ?? throw new InvalidOperationException("ML servisi boş cevap döndü.");
-        return new MlAdaptation(result.Words, result.Questions);
+        // Resimler frontend'deki dosyalarla aynı sırada olsun (Noto SVG, yerel ARASAAC PNG, ARASAAC sitesi).
+        var words = result.Words.Select(w => w with { PictogramUrl = DemoContent.ResolvePicto(w.Root, w.PictogramUrl) }).ToList();
+        var questions = result.Questions.Select(q => q with
+        {
+            Options = q.Options.Select(o => o with { PictogramUrl = DemoContent.ResolvePicto(o.Label, o.PictogramUrl) }).ToList(),
+        }).ToList();
+        return new MlAdaptation(words, questions);
     }
 
     public async Task<MlRecognition> RecognizeAsync(MlRecognizeRequest request, CancellationToken ct = default)

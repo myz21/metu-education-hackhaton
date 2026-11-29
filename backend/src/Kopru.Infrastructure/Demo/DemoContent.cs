@@ -45,6 +45,17 @@ public static class DemoContent
     }
 
     /// <summary>
+    /// ML servisinden ya da alıştırma bankasından gelen resim adresini bizim sıramıza çevirir:
+    /// Noto SVG ya da yerel ARASAAC PNG varsa o, yoksa gelen adres. Silinmiş yerel PNG adresi kalmaz.
+    /// </summary>
+    public static string? ResolvePicto(string root, string? fromSource)
+    {
+        var ours = Picto(root);
+        if (ours is not null && ours.StartsWith('/')) return ours;
+        return fromSource is not null && fromSource.StartsWith("/pictograms/") ? ours : fromSource ?? ours;
+    }
+
+    /// <summary>
     /// T.C. Aile ve Sosyal Hizmetler Bakanlığı, Güncel TİD Sözlüğü videoları (indirilmez, oradan oynatılır).
     /// Canlı uyarlamada adresler ML servisinden gelir; burası sadece seed için. Kaynak: ml/data/tid_sozluk.json
     /// </summary>

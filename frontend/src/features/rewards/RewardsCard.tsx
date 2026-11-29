@@ -1,4 +1,4 @@
-import { Award, Flame, Trophy } from "lucide-react";
+import { Award, ChevronDown, Flame, Trophy } from "lucide-react";
 import type { Rewards } from "../../api";
 import { Pill } from "../../design/components/Pill";
 import { BadgeTile } from "./BadgeTile";
@@ -33,7 +33,7 @@ export function RewardsCard({ rewards }: { rewards: Rewards }) {
       </div>
 
       <details className={styles.badges}>
-        <summary>Rozetlerim</summary>
+        <summary>Rozetlerim <ChevronDown size={22} className={styles.chevron} aria-hidden="true" /></summary>
         <div className={styles.badgeList}>
           {[...earned, ...rewards.badges.filter((b) => !b.earned)].map((b) => <BadgeTile key={b.id} badge={b} />)}
         </div>

@@ -84,6 +84,27 @@
   font-family: var(--font-read);
   font-weight: 600;
   font-size: var(--text-lg);
+  justify-content: space-between;
+  list-style: none;
+}
+
+.badges summary::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  color: var(--ink-soft);
+  transition: transform 160ms ease-out;
+}
+
+.badges[open] .chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
 }
 
 .badgeList {

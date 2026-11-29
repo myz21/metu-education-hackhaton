@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Kopru.Application.Abstractions;
 using Kopru.Domain.Suffixes;
+using Kopru.Infrastructure.Demo;
 
 namespace Kopru.Infrastructure.Suffixes;
 
@@ -34,7 +35,14 @@ public static class SeedFiles
     {
         var file = JsonSerializer.Deserialize<BankFile>(File.ReadAllText(PathOf("suffix_exercises.json")), Json)
             ?? throw new InvalidOperationException("suffix_exercises.json okunamadı.");
-        return new SuffixBank(file.Meaning, file.Harmony, file.Production);
+        // Resimler bizim sıramızla: Noto SVG, yerel ARASAAC PNG, yoksa bankadaki adres.
+        return new SuffixBank(
+            file.Meaning.Select(m => m with { PictogramUrl = DemoContent.ResolvePicto(m.Root, m.PictogramUrl) }).ToList(),
+            file.Harmony.Select(h => h with { PictogramUrl = DemoContent.ResolvePicto(h.Root, h.PictogramUrl) }).ToList(),
+            file.Production.Select(p => p with
+            {
+                Tokens = p.Tokens.Select(t => t with { PictogramUrl = DemoContent.ResolvePicto(t.Root, t.PictogramUrl) }).ToList(),
+            }).ToList());
     }
 
     private sealed record SuffixBank(

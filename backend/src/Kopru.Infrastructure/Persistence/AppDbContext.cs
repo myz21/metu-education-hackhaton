@@ -4,6 +4,7 @@ using Kopru.Domain.Common;
 using Kopru.Domain.Students;
 using Kopru.Domain.Suffixes;
 using Kopru.Domain.Texts;
+using Kopru.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,6 +18,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IServiceProvid
     public DbSet<Assignment> Assignments => Set<Assignment>();
     public DbSet<Suffix> Suffixes => Set<Suffix>();
     public DbSet<SuffixExercise> SuffixExercises => Set<SuffixExercise>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -25,6 +27,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IServiceProvid
             e.HasKey(x => x.Id);
             e.Ignore(x => x.DomainEvents);
             e.Property(x => x.History).AsJson();
+            e.Property(x => x.Badges).AsJson();
             e.HasMany(x => x.Words).WithOne().HasForeignKey(w => w.StudentId);
             e.HasMany(x => x.Suffixes).WithOne().HasForeignKey(s => s.StudentId);
             e.Property(x => x.SuffixAttempts).AsJson();
@@ -66,6 +69,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IServiceProvid
             e.HasKey(x => x.Id);
             e.Ignore(x => x.DomainEvents);
             e.Property(x => x.Adaptations).AsJson();
+        });
+
+        b.Entity<User>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => x.Username).IsUnique();
+            e.Property(x => x.Role).HasConversion<string>();
         });
 
         b.Entity<Assignment>(e =>

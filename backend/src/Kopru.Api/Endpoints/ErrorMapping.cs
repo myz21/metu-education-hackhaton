@@ -15,6 +15,14 @@ public class ErrorMapping(RequestDelegate next)
         {
             await Results.Problem(ex.Message, statusCode: StatusCodes.Status404NotFound).ExecuteAsync(context);
         }
+        catch (UnauthorizedException ex)
+        {
+            await Results.Problem(ex.Message, statusCode: StatusCodes.Status401Unauthorized).ExecuteAsync(context);
+        }
+        catch (ForbiddenException ex)
+        {
+            await Results.Problem(ex.Message, statusCode: StatusCodes.Status403Forbidden).ExecuteAsync(context);
+        }
         catch (UnprocessableException ex)
         {
             await Results.Problem(ex.Message, statusCode: StatusCodes.Status422UnprocessableEntity).ExecuteAsync(context);

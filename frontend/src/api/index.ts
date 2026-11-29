@@ -26,6 +26,10 @@ import type {
   StudentSummary,
   PracticeResult,
   WordMastery,
+  Session,
+  Rewards,
+  GameResult,
+  GameResultResponse,
 } from "./types";
 
 export interface AdaptRequest {
@@ -38,6 +42,11 @@ export interface AdaptRequest {
 }
 
 export interface Api {
+  /** Kullanıcı adı ve şifreyle giriş */
+  login(username: string, password: string): Promise<Session>;
+  getRewards(studentId: string): Promise<Rewards>;
+  /** Yakala oyunu bitti */
+  recordGame(studentId: string, result: GameResult): Promise<GameResultResponse>;
   getStudents(): Promise<Student[]>;
   getClassOverview(): Promise<StudentSummary[]>;
   getStudentDetail(studentId: string): Promise<StudentDetail>;

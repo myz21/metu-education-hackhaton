@@ -2,6 +2,7 @@ using Kopru.Domain.Assignments;
 using Kopru.Domain.Students;
 using Kopru.Domain.Suffixes;
 using Kopru.Domain.Texts;
+using Kopru.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace Kopru.Application.Abstractions;
@@ -14,6 +15,7 @@ public interface IAppDbContext
     DbSet<Assignment> Assignments { get; }
     DbSet<Suffix> Suffixes { get; }
     DbSet<SuffixExercise> SuffixExercises { get; }
+    DbSet<User> Users { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 }

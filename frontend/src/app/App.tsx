@@ -7,6 +7,7 @@ import StudentDetail from "../features/dashboard/StudentDetail";
 import TeacherDashboard from "../features/dashboard/TeacherDashboard";
 import QuestionScreen from "../features/questions/QuestionScreen";
 import Dictionary from "../features/dictionary/Dictionary";
+import CatchGame from "../features/game/CatchGame";
 import PracticeList from "../features/practice/PracticeList";
 import PracticeWord from "../features/practice/PracticeWord";
 import Reading from "../features/reading/Reading";
@@ -15,6 +16,7 @@ import StudentHome from "../features/student-home/StudentHome";
 import ChoiceExercise from "../features/suffixes/ChoiceExercise";
 import MySuffixes from "../features/suffixes/MySuffixes";
 import ProductionExercise from "../features/suffixes/ProductionExercise";
+import { AuthProvider, RequireStudent, RequireTeacher } from "./AuthProvider";
 import StudentLayout from "./StudentLayout";
 import TeacherLayout from "./TeacherLayout";
 
@@ -24,17 +26,18 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <AuthProvider>
         <Routes>
           <Route path="/" element={<Login />} />
 
-          <Route path="/teacher" element={<TeacherLayout />}>
+          <Route path="/teacher" element={<RequireTeacher><TeacherLayout /></RequireTeacher>}>
             <Route index element={<TeacherDashboard />} />
             <Route path="upload" element={<UploadText />} />
             <Route path="preview/:textId" element={<AdaptationPreview />} />
             <Route path="students/:studentId" element={<StudentDetail />} />
           </Route>
 
-          <Route path="/student/:studentId" element={<StudentLayout />}>
+          <Route path="/student/:studentId" element={<RequireStudent><StudentLayout /></RequireStudent>}>
             <Route index element={<StudentHome />} />
             <Route path="read/:assignmentId" element={<Reading />} />
             <Route path="questions/:assignmentId" element={<QuestionScreen />} />
@@ -45,8 +48,10 @@ export default function App() {
             <Route path="suffixes" element={<MySuffixes />} />
             <Route path="suffixes/production" element={<ProductionExercise />} />
             <Route path="suffixes/:code/:type" element={<ChoiceExercise />} />
+            <Route path="game" element={<CatchGame />} />
           </Route>
         </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
   );

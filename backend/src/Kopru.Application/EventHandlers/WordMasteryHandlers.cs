@@ -35,8 +35,12 @@ public class UpdateMasteryOnAnswer(IAppDbContext db) : IDomainEventHandler<Answe
 {
     public async Task HandleAsync(AnswerSubmitted e, CancellationToken ct)
     {
+        // Tekrar denemeler kelime takibini ve puanı etkilemez
+        if (!e.IsFirstAttempt) return;
         var student = await db.Students.Include(s => s.Words).FirstAsync(s => s.Id == e.StudentId, ct);
-        student.RecordAnswer(e.TargetRoot, e.Correct);
+        var learned = student.RecordAnswer(e.TargetRoot, e.Correct);
+        var xp = (e.Correct ? XpRules.CorrectAnswer : 0) + (learned ? XpRules.WordLearned : 0);
+        student.AddXp(xp, Clock.Today);
         await db.SaveChangesAsync(ct);
     }
 }
@@ -59,8 +63,9 @@ public class RecordReadingOnCompletion(IAppDbContext db) : IDomainEventHandler<A
     {
         var a = await db.Assignments.FirstAsync(x => x.Id == e.AssignmentId, ct);
         var student = await db.Students.FirstAsync(s => s.Id == e.StudentId, ct);
-        var comprehension = a.Answers.Count == 0 ? 0 : (double)a.Answers.Count(x => x.Correct) / a.Answers.Count;
-        student.AddReading(new ReadingRecord(a.Title, DateOnly.FromDateTime(DateTime.UtcNow), comprehension, a.Words.Count(w => w.IsNew)));
+        student.AddReading(new ReadingRecord(a.Title, Clock.Today, a.Comprehension, a.Words.Count(w => w.IsNew)));
+        if (a.Comprehension >= 1 && student.EarnBadge(BadgeCatalog.Perfect, Clock.Today))
+            student.AddXp(XpRules.PerfectAssignment, Clock.Today);
         await db.SaveChangesAsync(ct);
     }
 }

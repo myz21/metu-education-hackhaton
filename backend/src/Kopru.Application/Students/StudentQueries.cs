@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Kopru.Application.Students;
 
 /// <summary>Öğretmen paneli ve öğrenci sayfası için okuma senaryoları.</summary>
-public class StudentQueries(IAppDbContext db)
+public class StudentQueries(IAppDbContext db, ICurrentUser currentUser)
 {
     private static readonly TimeSpan Week = TimeSpan.FromDays(7);
 
@@ -28,7 +28,9 @@ public class StudentQueries(IAppDbContext db)
                 ActivityOf(latest),
                 s.History.Count > 0 ? s.History[^1].Comprehension : null,
                 s.StruggleWord,
-                s.Words.Count(w => w.LearnedAt >= weekAgo));
+                s.Words.Count(w => w.LearnedAt >= weekAgo),
+                s.Level,
+                s.StreakDays);
         }).ToList();
     }
 
@@ -57,9 +59,12 @@ public class StudentQueries(IAppDbContext db)
             .OrderByDescending(w => w.LearnedAt).Take(5).Select(w => w.ToDto()).ToList());
     }
 
-    private async Task<Student> LoadAsync(string studentId, CancellationToken ct) =>
-        await db.Students.Include(s => s.Words).FirstOrDefaultAsync(s => s.Id == studentId, ct)
+    private async Task<Student> LoadAsync(string studentId, CancellationToken ct)
+    {
+        currentUser.EnsureCanAccessStudent(studentId);
+        return await db.Students.Include(s => s.Words).FirstOrDefaultAsync(s => s.Id == studentId, ct)
         ?? throw new NotFoundException($"Öğrenci bulunamadı: {studentId}");
+    }
 
     private static StudentActivityDto ActivityOf(Assignment? a)
     {

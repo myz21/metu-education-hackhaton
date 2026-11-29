@@ -1,4 +1,4 @@
-import { BookOpen, ChevronRight, CircleCheck, FilePlus2, MessageCircleQuestion, Moon } from "lucide-react";
+import { BookOpen, ChevronRight, CircleCheck, FilePlus2, Flame, MessageCircleQuestion, Moon } from "lucide-react";
 import { useState } from "react";
 import type { StudentActivity, StudentSummary } from "../../api";
 import { useClassOverview } from "../../api/queries";
@@ -35,6 +35,11 @@ function StudentCard({ s }: { s: StudentSummary }) {
           <p>{s.student.knownWordCount} kelime biliyor</p>
         </div>
         <Activity activity={s.activity} />
+      </div>
+
+      <div className={styles.meta}>
+        <Pill tone="blue">Seviye {s.level}</Pill>
+        <Pill tone="neutral"><Flame size={14} aria-hidden="true" /> {s.streakDays} gün seri</Pill>
       </div>
 
       <div className={styles.tray}>

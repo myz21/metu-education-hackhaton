@@ -1,0 +1,65 @@
+.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--blue-wash);
+  text-align: left;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--blue);
+  color: #fff;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.text strong {
+  font-family: var(--font-read);
+  font-weight: 600;
+}
+
+.text span {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* Henüz kazanılmadı: kesik çizgili, soluk */
+.locked {
+  background: transparent;
+  border: 1.5px dashed var(--line);
+}
+
+.locked .icon {
+  background: var(--tray);
+  color: var(--line-strong);
+}
+
+.fresh {
+  animation: arrive 0.6s var(--ease-out);
+  box-shadow: 0 0 0 3px var(--blue-tint);
+}
+
+@keyframes arrive {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh {
+    animation: none;
+  }
+}

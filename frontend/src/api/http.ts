@@ -1,18 +1,32 @@
 import type { Api } from "./index";
+import { loadSession, signalLogout } from "./session";
 
 // Geliştirmede /api istekleri vite.config.ts içindeki proxy ile .NET'e gider.
+// Hata mesajı "durum kodu + açıklama" biçiminde: "409 Bu soru zaten cevaplandı."
 async function request<T>(path: string, body?: unknown, method?: "PUT"): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const token = loadSession()?.token;
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   const res = await fetch(`/api${path}`, {
     method: method ?? (body === undefined ? "GET" : "POST"),
-    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`${res.status} ${path}`);
+  if (!res.ok) {
+    if (res.status === 401 && path !== "/auth/login") signalLogout();
+    const detail = await res.json().then((p: { detail?: string }) => p.detail).catch(() => undefined);
+    throw new Error(`${res.status} ${detail ?? path}`);
+  }
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
 
 export const httpApi: Api = {
+  login: (username, password) => request("/auth/login", { username, password }),
+  getRewards: (studentId) => request(`/students/${studentId}/rewards`),
+  recordGame: (studentId, result) => request(`/students/${studentId}/games`, result),
   getStudents: () => request("/students"),
   getClassOverview: () => request("/classes/current/overview"),
   getStudentDetail: (studentId) => request(`/students/${studentId}`),

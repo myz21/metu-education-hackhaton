@@ -25,7 +25,9 @@ public record StudentSummaryDto(
     StudentActivityDto Activity,
     double? LastComprehension,
     string? StruggleWord,
-    int LearnedThisWeek);
+    int LearnedThisWeek,
+    int Level,
+    int StreakDays);
 
 public record WordMasteryDto(string Root, WordStatus Status, string? PictogramUrl, string? SignVideoUrl);
 
@@ -35,7 +37,20 @@ public record StudentDetailDto(StudentDto Student, List<WordMasteryDto> Words, L
 
 public record StudentProgressDto(List<WordMasteryDto> LearnedThisWeek);
 
+public record BadgeDto(string Id, string Title, string Description, bool Earned, string? EarnedOn);
+
+public record RewardsDto(int Xp, int Level, int LevelXp, int LevelGoal, int StreakDays, int BestGameScore, List<BadgeDto> Badges);
+
+public record GameResultDto(int XpGained, List<BadgeDto> NewBadges, RewardsDto Rewards);
+
+/// <param name="Role">teacher ya da student</param>
+public record SessionDto(string Token, string Role, string Name, string? StudentId);
+
 // İstekler
+public record LoginRequest(string Username, string Password);
+
+public record GameResultRequest(int Score, int Hits, int Misses);
+
 /// <param name="TargetWords">Öğretmenin metinde geçmesini istediği kelimeler (zorlanılan kelimeler)</param>
 public record AdaptTextRequest(string Title, string Text, List<string> StudentIds, double NewWordLimit, List<string>? TargetWords = null);
 

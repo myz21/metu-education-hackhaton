@@ -42,9 +42,80 @@ public class Student : AggregateRoot
         return word;
     }
 
-    public void RecordAnswer(string root, bool correct)
+    /// <returns>Kelime bu cevapla öğrenildiyse true.</returns>
+    public bool RecordAnswer(string root, bool correct)
     {
-        if (WordFor(root).RecordAnswer(correct)) KnownWordCount++;
+        if (!WordFor(root).RecordAnswer(correct)) return false;
+        KnownWordCount++;
+        return true;
+    }
+
+    // ---- Oyunlaştırma: puan, seviye, günlük seri, rozetler ----
+
+    public const int XpPerLevel = 100;
+
+    public int Xp { get; private set; }
+    public int StreakDays { get; private set; }
+    public DateOnly? LastActiveOn { get; private set; }
+    public int BestGameScore { get; private set; }
+    public int CorrectSigns { get; private set; }
+    public List<EarnedBadge> Badges { get; private set; } = [];
+
+    public int Level => Xp / XpPerLevel + 1;
+
+    /// <summary>Puan ekler, günlük seriyi günceller, kazanılan rozetleri verir.</summary>
+    /// <returns>Bu işlemle yeni kazanılan rozetler.</returns>
+    public List<string> AddXp(int amount, DateOnly today)
+    {
+        if (amount > 0) Xp += amount;
+        if (LastActiveOn != today)
+        {
+            StreakDays = LastActiveOn == today.AddDays(-1) ? StreakDays + 1 : 1;
+            LastActiveOn = today;
+        }
+        return EvaluateBadges(today);
+    }
+
+    public void RecordCorrectSign() => CorrectSigns++;
+
+    public List<string> RecordGame(int score, DateOnly today)
+    {
+        BestGameScore = Math.Max(BestGameScore, score);
+        return AddXp(score / 5, today);
+    }
+
+    public bool EarnBadge(string id, DateOnly today)
+    {
+        if (Badges.Any(b => b.Id == id)) return false;
+        Badges.Add(new EarnedBadge(id, today));
+        return true;
+    }
+
+    private List<string> EvaluateBadges(DateOnly today)
+    {
+        var learned = Words.Count(w => w.Status == WordStatus.Learned);
+        var earned = new List<string>();
+        void Check(string id, bool condition)
+        {
+            if (condition && EarnBadge(id, today)) earned.Add(id);
+        }
+        Check(BadgeCatalog.FirstStep, Xp > 0);
+        Check(BadgeCatalog.Words5, learned >= 5);
+        Check(BadgeCatalog.Words10, learned >= 10);
+        Check(BadgeCatalog.Streak3, StreakDays >= 3);
+        Check(BadgeCatalog.Game100, BestGameScore >= 100);
+        Check(BadgeCatalog.Signs10, CorrectSigns >= 10);
+        return earned;
+    }
+
+    // Seed verisi için
+    public void SetProgress(int xp, int streakDays, DateOnly lastActiveOn, int bestGameScore, int correctSigns)
+    {
+        Xp = xp;
+        StreakDays = streakDays;
+        LastActiveOn = lastActiveOn;
+        BestGameScore = bestGameScore;
+        CorrectSigns = correctSigns;
     }
 
     public void AddReading(ReadingRecord record) => History.Add(record);

@@ -1,5 +1,7 @@
 using Kopru.Application.Abstractions;
 using Kopru.Application.Assignments;
+using Kopru.Application.Auth;
+using Kopru.Application.Rewards;
 using Kopru.Application.EventHandlers;
 using Kopru.Application.Students;
 using Kopru.Application.Suffixes;
@@ -20,6 +22,8 @@ public static class DependencyInjection
         services.AddScoped<PracticeService>();
         services.AddScoped<SuffixService>();
         services.AddScoped<SuffixExerciseService>();
+        services.AddScoped<AuthService>();
+        services.AddScoped<RewardsService>();
 
         services.AddScoped<IDomainEventHandler<TextPublished>, IntroduceNewWords>();
         services.AddScoped<IDomainEventHandler<AnswerSubmitted>, UpdateMasteryOnAnswer>();

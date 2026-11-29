@@ -1,4 +1,4 @@
-import { ArrowRight, Check, CircleCheck, CircleX, Hand, X } from "lucide-react";
+import { ArrowRight, Check, CircleCheck, CircleX, Hand, RotateCcw, X } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { AnswerResult } from "../../api";
@@ -16,13 +16,34 @@ export default function QuestionScreen() {
   const submit = useSubmitAnswer(assignmentId);
   const navigate = useNavigate();
   const [index, setIndex] = useState(0);
-  const [results, setResults] = useState<AnswerResult[]>([]);
+  const [results, setResults] = useState<(AnswerResult | undefined)[]>([]);
+  const [attempts, setAttempts] = useState<number[]>([]);
+  // Puan ve anlama oranı ilk denemeye göre (backend ile aynı kural)
+  const [firstCorrect, setFirstCorrect] = useState<boolean[]>([]);
+  const [revealed, setRevealed] = useState<boolean[]>([]);
   const result = results[index];
 
   const onAnswered = useCallback(
-    (r: AnswerResult) => setResults((prev) => { const next = [...prev]; next[index] = r; return next; }),
+    (r: AnswerResult) => {
+      const at = <T,>(arr: T[], v: T) => { const next = [...arr]; next[index] = v; return next; };
+      setResults((prev) => at(prev, r));
+      setAttempts((prev) => at(prev, (prev[index] ?? 0) + 1));
+      setFirstCorrect((prev) => (prev[index] === undefined ? at(prev, r.correct) : prev));
+      if (r.correct) setRevealed((prev) => at(prev, true));
+    },
     [index],
   );
+
+  // İlk yanlışta doğru cevap gösterilmez: çocuk bir daha dener. İkinci yanlışta açılır.
+  const isRevealed = !!result && (result.correct || revealed[index] || (attempts[index] ?? 0) >= 2);
+
+  function retry() {
+    setResults((prev) => { const next = [...prev]; next[index] = undefined; return next; });
+  }
+
+  function reveal() {
+    setRevealed((prev) => { const next = [...prev]; next[index] = true; return next; });
+  }
 
   if (isPending) return <Loading />;
   if (isError || !assignment) return <ErrorNote>Sorular açılamadı.</ErrorNote>;
@@ -33,6 +54,7 @@ export default function QuestionScreen() {
 
   function optionState(sign: string) {
     if (!result) return undefined;
+    if (!isRevealed) return sign === result.selected ? "wrong" : "dim";
     if (sign === question.answer) return "correct";
     if (sign === result.selected) return "wrong";
     return "dim";
@@ -43,7 +65,7 @@ export default function QuestionScreen() {
       setIndex(index + 1);
       return;
     }
-    const correct = results.filter((r) => r?.correct).length;
+    const correct = firstCorrect.filter(Boolean).length;
     navigate(`/student/${studentId}/result/${assignmentId}`, {
       state: { correct, total: questions.length, newWords: assignment!.text.words.filter((w) => w.isNew) },
     });
@@ -98,7 +120,19 @@ export default function QuestionScreen() {
         </p>
       )}
 
-      {result && (
+      {result && !isRevealed && (
+        <>
+          <p className={styles.feedback} data-correct="false" role="status">
+            <CircleX size={32} aria-hidden="true" /> Olmadı, bir daha dene
+          </p>
+          <div className={`${styles.next} ${styles.twoButtons}`}>
+            <Button size="large" variant="quiet" block onClick={reveal}>Cevabı göster</Button>
+            <Button size="large" block onClick={retry}><RotateCcw size={22} aria-hidden="true" /> Tekrar dene</Button>
+          </div>
+        </>
+      )}
+
+      {result && isRevealed && (
         <>
           <p className={styles.feedback} data-correct={result.correct} role="status">
             {result.correct ? <CircleCheck size={32} aria-hidden="true" /> : <CircleX size={32} aria-hidden="true" />}

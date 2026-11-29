@@ -1,6 +1,8 @@
 using Kopru.Domain.Assignments;
 using Kopru.Domain.Students;
 using Kopru.Domain.Texts;
+using Kopru.Domain.Users;
+using Kopru.Application.Abstractions;
 using Kopru.Infrastructure.Demo;
 using Kopru.Infrastructure.Suffixes;
 using Microsoft.EntityFrameworkCore;
@@ -11,8 +13,29 @@ namespace Kopru.Infrastructure.Persistence;
 /// <summary>Boş veritabanına demo sınıfını yükler: Ali, Ece, Mert ve gönderilmiş bir metin.</summary>
 public static class DemoSeed
 {
-    public static async Task SeedAsync(AppDbContext db, CancellationToken ct = default)
+    /// <summary>
+    /// Demo hesapları. Sadece demo veritabanına yazılır, gerçek kullanımda öğretmen hesapları ayrıca oluşturulur.
+    /// </summary>
+    public static readonly (string Username, string Password, string Name, UserRole Role, string? StudentId)[] DemoUsers =
+    [
+        ("ogretmen", "kopru123", "Öğretmen", UserRole.Teacher, null),
+        ("ali", "ali123", "Ali", UserRole.Student, "ali"),
+        ("ece", "ece123", "Ece", UserRole.Student, "ece"),
+        ("mert", "mert123", "Mert", UserRole.Student, "mert"),
+    ];
+
+    public static async Task SeedAsync(AppDbContext db, IPasswordHasher hasher, CancellationToken ct = default)
     {
+        if (!await db.Users.AnyAsync(ct))
+        {
+            foreach (var (username, password, name, role, studentId) in DemoUsers)
+            {
+                var user = new User($"user-{username}", username, name, role, studentId);
+                user.SetPasswordHash(hasher.Hash(user, password));
+                db.Users.Add(user);
+            }
+            await db.SaveChangesAsync(ct);
+        }
         if (await db.Students.AnyAsync(ct)) return;
 
         var ali = new Student("ali", "Ali", 150);
@@ -41,7 +64,7 @@ public static class DemoSeed
             ("doktor", D), ("hasta", D), ("hastane", L), ("hemşire", L), ("okul", D),
             ("muayene", L), ("ateş", L));
 
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = Clock.Today;
         (double, int)[][] past = [[(0.5, 2), (0.5, 1)], [(1, 3), (1, 2)], [(0.5, 2), (0.75, 2)]];
         Student[] all = [ali, ece, mert];
         for (var i = 0; i < all.Length; i++)
@@ -50,6 +73,15 @@ public static class DemoSeed
             all[i].AddReading(new ReadingRecord("Okulun ilk günü", today.AddDays(-7), past[i][1].Item1, past[i][1].Item2));
         }
         SeedSuffixes(db, ali, ece, mert);
+        var yesterday = today.AddDays(-1);
+        ali.SetProgress(240, 2, yesterday, 60, 4);
+        ali.EarnBadge(BadgeCatalog.FirstStep, today.AddDays(-12));
+        ece.SetProgress(520, 4, yesterday, 120, 11);
+        foreach (var b in new[] { BadgeCatalog.FirstStep, BadgeCatalog.Words5, BadgeCatalog.Streak3, BadgeCatalog.Perfect, BadgeCatalog.Game100, BadgeCatalog.Signs10 })
+            ece.EarnBadge(b, today.AddDays(-3));
+        mert.SetProgress(310, 1, yesterday, 80, 6);
+        mert.EarnBadge(BadgeCatalog.FirstStep, today.AddDays(-10));
+        mert.EarnBadge(BadgeCatalog.Words5, today.AddDays(-4));
         db.Students.AddRange(all);
 
         var adaptations = all.Select(s => new Adaptation(s.Id, DemoContent.Words(AdaptedFor[s.Id]), Questions())).ToList();

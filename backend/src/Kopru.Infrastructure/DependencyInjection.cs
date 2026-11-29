@@ -36,6 +36,8 @@ public static class DependencyInjection
 
         // Ek Köprüsü alıştırma bankası (data/seed/suffix_exercises.json): bir kez okunur
         services.AddSingleton(_ => SeedFiles.LoadBank());
+        services.AddSingleton<IPasswordHasher, Auth.IdentityPasswordHasher>();
+        services.AddSingleton<ITokenService, Auth.JwtTokenService>();
 
         services.AddSignalR();
         services.AddScoped<IClassNotifier, SignalRClassNotifier>();

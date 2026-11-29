@@ -209,10 +209,30 @@ export function publish(textId: string) {
   save();
 }
 
+// Her tarayıcıda hazır gelen ödev: ders kitabından "Horozun sorumluluğu" (öğretmen ekranında PDF ile de yüklenebilir)
+const PRESET_ID = "text-horoz";
+const PRESET_TITLE = "Horozun sorumluluğu";
+const PRESET_TEXT = "Küçük civciv bir yıl içinde büyüyüp genç bir horoz oldu. Çok çalışkan ve istekliydi. Her sabah herkesten önce uyanırdı. Onun, bir gün bile geç uyandığını bugüne kadar hiç kimse görmedi. İş konusunda çok titizdi. Herkesin işini zamanında ve en iyi şekilde yapması gerektiğine inanırdı. Onun görevi kümesi beklemek, civcivleri gözlemekti. En önemlisi de sabahları erkenden uyanıp yeni bir günün başladığını herkese duyurmaktı. Her sabah güneş doğmadan uyanırdı. Kümesin biraz ilerisinde yüksekçe bir yere çıkar, avazı çıktığı kadar öterdi. Bütün evlerin ışıkları yanınca görevini tamamlayıp kümese dönerdi. Yağmurlu bir günün sabahıydı. Bardaktan boşanırcasına yağmur yağıyordu. Şiddetli bir rüzgâr esiyordu. Horozumuz her zamanki gibi yine erkenden uyandı. Sabahın geldiğini duyurması gerekiyordu. Daha kümesten çıkar çıkmaz sırılsıklam oldu. Şiddetli rüzgâr neredeyse genç horozu alıp götürecekti. Kümesin kapısından güçlükle tutunarak tekrar kümese girdi. Dışarıda şiddetli bir yağmur ve fırtına vardı. Ama görevini de yerine getirmeliydi. Zorluklar karşısında yılmamak gerekiyordu. Yavaş ve dikkatli bir şekilde tekrar kümesten çıktı. Binbir zorlukla her zamanki öttüğü yere ulaşmayı başardı. Bütün gücüyle yeniden ötmeye başladı. Sonunda, en son evin penceresinden de ışık göründü. Büyük zorluklarla da olsa bugünkü görevini tamamlamış oldu.";
+
+/** Hazır ödevi bir kez oluşturur (bu tarayıcıda yoksa). */
+export function ensurePreset(students: Student[], h: AdaptHelpers) {
+  if (store.results.some((r) => r.textId === PRESET_ID)) return;
+  const result = adapt({ title: PRESET_TITLE, text: PRESET_TEXT, studentIds: students.map((s) => s.id), newWordLimit: 0.1 }, students, h);
+  const preset = { ...result, textId: PRESET_ID };
+  store = {
+    results: [...store.results.filter((r) => r.textId !== result.textId), preset],
+    published: { ...store.published, [PRESET_ID]: new Date(Date.now() - 3_600_000).toISOString() },
+  };
+  save();
+}
+
 /** Gönderilmiş uyarlamalardan öğrenci ödevleri */
 export function publishedAssignments(): Assignment[] {
+  // Öğretmen aynı başlıkta yeni bir metin gönderdiyse hazır ödev gizlenir (iki kopya olmasın)
+  const titles = new Set(store.results.filter((r) => r.textId !== PRESET_ID && store.published[r.textId]).map((r) => r.title.toLocaleLowerCase("tr")));
   return store.results
     .filter((r) => store.published[r.textId])
+    .filter((r) => r.textId !== PRESET_ID || !titles.has(r.title.toLocaleLowerCase("tr")))
     .flatMap((r) => r.adaptations.map((a) => ({
       id: `assignment-${a.student.id}-${r.textId}`,
       title: r.title,

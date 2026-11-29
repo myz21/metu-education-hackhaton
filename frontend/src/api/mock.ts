@@ -220,7 +220,10 @@ const mockRoots = [...new Set([...Object.keys(SIGN_VIDEOS), ...Object.values(lex
   "kedi", "süt", "bahçe", "küçük", "büyük", "akşam", "sabah", "okul", "ev", "top"])];
 
 /** Hazır ödevler ve öğretmenin bu tarayıcıda gönderdiği ödevler */
-const allAssignments = () => [...adapter.publishedAssignments(), ...assignments];
+const allAssignments = () => {
+  adapter.ensurePreset(students, { roots: mockRoots, picto, video, asset });
+  return [...adapter.publishedAssignments(), ...assignments];
+};
 
 /** Sorular ödevin kendi metninden: her hikâyenin q1/q2'si farklı. */
 const questionOf = (assignmentId: string, questionId: string) =>

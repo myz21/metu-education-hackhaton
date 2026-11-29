@@ -20,7 +20,20 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Basınca gölgeye "oturur" */
+/* Çıkartma gölgesi: üstüne gelince kalkar, basınca gölgeye "oturur" */
+.primary,
+.tid,
+.secondary {
+  box-shadow: var(--shadow-sm);
+}
+
+.primary:hover:not(:disabled),
+.tid:hover:not(:disabled),
+.secondary:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-flat);
+}
+
 .button:active:not(:disabled) {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--ink);
@@ -34,7 +47,6 @@
 .primary {
   background: var(--ink);
   color: #fff;
-  box-shadow: var(--shadow-sm);
 }
 
 .primary:hover:not(:disabled) {
@@ -45,7 +57,6 @@
 .tid {
   background: var(--teal);
   color: var(--ink);
-  box-shadow: var(--shadow-sm);
 }
 
 .tid:hover:not(:disabled) {

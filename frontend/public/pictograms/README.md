@@ -1,22 +1,20 @@
 # Pictogramlar
 
-Kaynak: ARASAAC (https://arasaac.org), Aragon Hükümeti. Yazar: Sergio Palao.
-Lisans: CC BY-NC-SA 4.0. Ticari olmayan kullanım, atıf zorunlu.
+Köprü'nün kendi sembolleri: logo renklerinde (mürekkep `#16121c`, turkuaz `#3fb9b1`,
+mercan `#ff5f6d`, sarı `#f5d33a`), kalın mürekkep çerçeveli çizimler.
 
-| Dosya | ARASAAC id |
-|---|---|
-| kitap.png | 2450 |
-| kalem.png | 2440 |
-| ev.png | 6964 |
-| okul.png | 32446 |
-| kutuphane.png | 6063 |
-| aile.png | 38351 |
-| gorevli.png | 27499 |
-| raf.png | 2386 |
-| git.png | 2432 |
-| al.png | 10148 |
-| arkadas.png | 25790 |
-| ogretmen.png | 2457 |
-| doktor.png | 2467 |
+- `<ad>.svg` kaynak, `<ad>.png` 300×300 şeffaf PNG. Backend, ml ve mock `/pictograms/<ad>.png` kullanır.
+- Dosya adı kökün ASCII hâlidir: kütüphane → `kutuphane`, öğretmen → `ogretmen` (bkz. `ml/kok.py` `ascii_kok`).
+- `extra/` henüz kullanılmayan hazır semboller (anne, baba, hastane, su, araba, kedi, uyu, koş …).
+  Kullanmak için dosyayı bu klasöre taşı; ml otomatik bulur, seed'de adı yaz.
 
-İndirme adresi: `https://static.arasaac.org/pictograms/<id>/<id>_300.png`
+Yeniden üretmek / yeni sembol eklemek: `frontend/scripts/pictograms.py` içine çizimi ekle, sonra
+
+```bash
+python3 frontend/scripts/pictograms.py frontend/public/pictograms
+for f in frontend/public/pictograms/*.svg frontend/public/pictograms/extra/*.svg; do
+  rsvg-convert -w 300 -h 300 "$f" -o "${f%.svg}.png"
+done
+```
+
+Önceki sürümde kullanılan ARASAAC pictogramlarının (CC BY-NC-SA 4.0, Sergio Palao) yerini bu çizimler aldı.

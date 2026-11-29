@@ -32,7 +32,7 @@ const students: Student[] = [
 // Kök analizi sonucu (gerçekte ML servisindeki Zeyrek'ten gelir).
 const lexicon: Record<string, Omit<Word, "surface" | "isNew">> = {
   ailesiyle: { root: "aile", suffix: "-siyle", suffixMeaning: "onunla birlikte", pictogramUrl: picto("aile") },
-  annesiyle: { root: "anne", suffix: "-siyle", suffixMeaning: "onunla birlikte" },
+  annesiyle: { root: "anne", suffix: "-siyle", suffixMeaning: "onunla birlikte", pictogramUrl: picto("anne") },
   kütüphaneye: { root: "kütüphane", suffix: "-ye", suffixMeaning: "bir yere doğru", pictogramUrl: picto("kutuphane") },
   görevliden: { root: "görevli", suffix: "-den", suffixMeaning: "birinden, bir yerden", pictogramUrl: picto("gorevli") },
   raflardaki: { root: "raf", suffix: "-lardaki", suffixMeaning: "birçok rafın üstündeki", pictogramUrl: picto("raf") },
@@ -112,17 +112,17 @@ const m = (root: string, status: WordStatus, pictogram?: string): WordMastery =>
 
 const wordMaps: Record<string, WordMastery[]> = {
   ali: [m("kitap", "learned", "kitap"), m("ev", "learned", "ev"), m("okul", "learned", "okul"),
-    m("anne", "learned"), m("git", "learned", "git"), m("al", "learning", "al"),
-    m("kalem", "learned", "kalem"), m("aile", "learning", "aile"), m("pazar", "unknown"),
+    m("anne", "learned", "anne"), m("git", "learned", "git"), m("al", "learning", "al"),
+    m("kalem", "learned", "kalem"), m("aile", "learning", "aile"), m("pazar", "unknown", "pazar"),
     m("kütüphane", "unknown", "kutuphane"), m("öğretmen", "learned", "ogretmen"), m("arkadaş", "learning", "arkadas")],
   ece: [m("kitap", "learned", "kitap"), m("aile", "learned", "aile"), m("raf", "learned", "raf"),
-    m("kütüphane", "learning", "kutuphane"), m("görevli", "learning", "gorevli"), m("ödünç", "learned"),
-    m("şehir", "learned"), m("hafta", "learned"), m("doktor", "learned", "doktor"),
-    m("arkadaş", "learned", "arkadas"), m("pazar", "learned"), m("eczane", "unknown")],
+    m("kütüphane", "learning", "kutuphane"), m("görevli", "learning", "gorevli"), m("ödünç", "learned", "odunc"),
+    m("şehir", "learned", "sehir"), m("hafta", "learned", "hafta"), m("doktor", "learned", "doktor"),
+    m("arkadaş", "learned", "arkadas"), m("pazar", "learned", "pazar"), m("eczane", "unknown", "eczane")],
   mert: [m("kitap", "learned", "kitap"), m("ev", "learned", "ev"), m("aile", "learned", "aile"),
     m("git", "learned", "git"), m("al", "learned", "al"), m("kütüphane", "unknown", "kutuphane"),
     m("görevli", "unknown", "gorevli"), m("raf", "learning", "raf"), m("okul", "learned", "okul"),
-    m("öğretmen", "learning", "ogretmen"), m("mutlu", "learned"), m("hafta", "learning")],
+    m("öğretmen", "learning", "ogretmen"), m("mutlu", "learned", "mutlu"), m("hafta", "learning", "hafta")],
 };
 
 const details: Record<string, StudentDetail> = Object.fromEntries(

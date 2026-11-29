@@ -18,7 +18,7 @@ public static class DemoContent
     private static readonly Dictionary<string, (string Root, string? Suffix, string? Meaning, string? Picto)> Lexicon = new()
     {
         ["ailesiyle"] = ("aile", "-siyle", "onunla birlikte", "aile"),
-        ["annesiyle"] = ("anne", "-siyle", "onunla birlikte", null),
+        ["annesiyle"] = ("anne", "-siyle", "onunla birlikte", "anne"),
         ["kütüphaneye"] = ("kütüphane", "-ye", "bir yere doğru", "kutuphane"),
         ["görevliden"] = ("görevli", "-den", "birinden, bir yerden", "gorevli"),
         ["raflardaki"] = ("raf", "-lardaki", "birçok rafın üstündeki", "raf"),

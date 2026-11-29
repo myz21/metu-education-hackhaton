@@ -27,8 +27,8 @@ const ARASAAC_PICTOS: Record<string, number> = {
 const ASCII: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
 const picto = (root: string) => {
   const ascii = root.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, (c) => ASCII[c]);
-  if (NOTO_PICTOS.has(ascii)) return `/pictograms/${ascii}.svg`;
-  if (LOCAL_PICTOS.has(ascii)) return `/pictograms/${ascii}.png`;
+  if (NOTO_PICTOS.has(ascii)) return `${import.meta.env.BASE_URL}pictograms/${ascii}.svg`;
+  if (LOCAL_PICTOS.has(ascii)) return `${import.meta.env.BASE_URL}pictograms/${ascii}.png`;
   const id = ARASAAC_PICTOS[root];
   return id ? `https://static.arasaac.org/pictograms/${id}/${id}_300.png` : undefined;
 };

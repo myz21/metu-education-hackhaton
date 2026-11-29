@@ -98,7 +98,7 @@ export default function Login() {
           </Button>
         </form>
 
-        {import.meta.env.DEV && (
+        {(import.meta.env.DEV || import.meta.env.VITE_MOCK === "true") && (
           <aside className={styles.demo} aria-label="Demo hesapları">
             <strong>Demo hesapları</strong>
             <ul>

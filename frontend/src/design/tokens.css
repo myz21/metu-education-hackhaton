@@ -1,4 +1,4 @@
-/* Köprü tasarım token'ları. Görsel dil: Stitch "Bimodal Educational Literacy",
+/* Köprü tasarım token'ları. Görsel dil: Köprü logosu (kalın çerçeveli çıkartma stili),
    işaret dilini yeni öğrenen işitme engelli çocuklar için sadeleştirildi. */
 
 @font-face {
@@ -35,51 +35,52 @@
 }
 
 :root {
-  /* Yüzeyler ve mürekkep */
-  --ground: #f8fafc; /* parlamayan kayrak zemin */
+  /* Yüzeyler ve mürekkep — Köprü logosundan: mürekkep, turkuaz, mercan, sarı */
+  --ground: #eef5f4; /* turkuaz esintili açık zemin */
   --sheet: #ffffff; /* kart */
-  --tray: #f1f5f9; /* kart içi gömme alan */
-  --ink: #0f172a;
-  --ink-soft: #475569;
-  --line: #cbd5e1;
-  --line-soft: #e2e8f0;
-  --line-strong: #94a3b8;
+  --tray: #f3f7f6; /* kart içi gömme alan */
+  --ink: #16121c;
+  --ink-soft: #4a4553;
+  --line: #16121c; /* çıkartma (sticker) çerçevesi */
+  --line-soft: #d9dfe0;
+  --line-strong: #16121c;
 
-  /* Kobalt: ana eylem ve gezinme */
-  --blue: #1e40af;
-  --blue-deep: #1e3a8a;
-  --blue-hover: #2563eb;
-  --blue-tint: #dbeafe;
-  --blue-wash: #eef2ff;
+  /* Ana eylem ve gezinme: mürekkep (eski kobalt adları korunuyor) */
+  --blue: #16121c;
+  --blue-deep: #16121c;
+  --blue-hover: #2a2433;
+  --blue-tint: #e4e7ff;
+  --blue-wash: #eef0ff;
 
-  /* TİD turkuazı: sadece işaret dili (video, kamera, işaret butonları) */
-  --teal: #0d9488;
-  --teal-bright: #14b8a6;
-  --teal-ink: #115e59;
-  --teal-tint: #ccfbf1;
+  /* TİD turkuazı: logodaki köprü */
+  --teal: #3fb9b1;
+  --teal-bright: #5fd0c8;
+  --teal-ink: #0f6b66;
+  --teal-tint: #d5f1ee;
 
-  /* Kehribar kök, mercan ek */
-  --yellow: #f59e0b; /* kök vurgusu, yeni kelime */
-  --yellow-ink: #78350f;
-  --yellow-tint: #fef3c7;
-  --orange: #f97316; /* ek, öğreniliyor */
-  --orange-ink: #9a3412;
-  --orange-tint: #ffedd5;
+  /* Sarı kök, mercan ek */
+  --yellow: #f5d33a;
+  --yellow-ink: #6b4e00;
+  --yellow-tint: #fdf0b0;
+  --orange: #ff5f6d;
+  --orange-ink: #9b1c2a;
+  --orange-tint: #ffe0e3;
 
   /* Geri bildirim */
-  --green: #15803d;
-  --green-tint: #dcfce7;
-  --red: #b91c1c;
-  --red-tint: #fee2e2;
+  --green: #0f6b3a;
+  --green-tint: #d6f5e3;
+  --red: #b4182b;
+  --red-tint: #ffe0e3;
 
-  /* Öğrenci renkleri (baş harf daireleri) */
+/* Öğrenci renkleri (baş harf daireleri) */
   --paper-ali: #db2777;
   --paper-ece: #7c3aed;
   --paper-mert: #0e7490;
 
   /* Yazı */
-  --font: "Inter", system-ui, sans-serif;
-  --font-read: "Lexend", "Inter", system-ui, sans-serif;
+  --font: "Nunito Variable", "Nunito", "Inter", system-ui, sans-serif;
+  --font-display: "Montserrat", "Nunito Variable", system-ui, sans-serif; /* logo ve başlıklar */
+  --font-read: "Nunito Variable", "Lexend", "Inter", system-ui, sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -100,14 +101,19 @@
   --space-8: 64px;
 
   /* Şekil */
-  --radius-sm: 8px; /* kelime çipi */
-  --radius-md: 12px; /* buton, kutucuk */
-  --radius: 16px; /* kart */
+  --radius-sm: 10px; /* kelime çipi */
+  --radius-md: 14px; /* buton, kutucuk */
+  --radius: 22px; /* kart */
   --radius-full: 9999px; /* hap */
 
   /* Derinlik: kenarlık önde, gölge çok hafif */
-  --shadow-flat: 0 1px 3px rgb(15 23 42 / 0.05);
-  --shadow-lift: 0 10px 25px -5px rgb(15 23 42 / 0.12);
+  /* Çıkartma dili: kalın mürekkep çerçeve + sert ofset gölge */
+  --stroke: 2.5px;
+  --border: var(--stroke) solid var(--ink);
+  --shadow-flat: 4px 4px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-lift: 6px 6px 0 var(--ink);
+  --shadow-teal: 4px 4px 0 var(--teal);
 
   /* Hareket */
   --dur: 0.25s;

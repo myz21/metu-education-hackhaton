@@ -57,8 +57,7 @@ export default function Login() {
     <div className={styles.page}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <Logo size={72} />
-          <h1>Köprü</h1>
+          <h1><Logo size={56} /></h1>
           <p>Türk İşaret Dili ile yazılı Türkçe arasında okuma köprüsü</p>
         </div>
 

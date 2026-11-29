@@ -1,5 +1,5 @@
 .hello {
-  font-size: var(--text-2xl);
+  font-size: clamp(var(--text-2xl), 1.2rem + 2vw, var(--text-3xl));
   margin-bottom: var(--space-5);
 }
 
@@ -10,18 +10,18 @@
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   margin-bottom: var(--space-4);
-  background: var(--blue-wash);
-  border-color: var(--blue-tint);
+  background: var(--teal);
 }
 
 .goalText {
-  font-family: var(--font-read);
+  font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 600;
+  font-weight: 900;
 }
 
 .goalSub {
-  color: var(--ink-soft);
+  color: var(--ink);
+  font-weight: 700;
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
@@ -34,19 +34,23 @@
   flex: none;
   border-radius: 50%;
   background:
-    radial-gradient(closest-side, var(--blue-wash) 76%, transparent 77%),
-    conic-gradient(var(--blue) var(--p), var(--blue-tint) 0);
-  color: var(--blue);
-  font-weight: 700;
+    radial-gradient(closest-side, var(--sheet) 76%, transparent 77%),
+    conic-gradient(var(--ink) var(--p), rgb(255 255 255 / 0.5) 0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 900;
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
 
+/* Bugünün hikâyesi: sarı çıkartma kart */
 .assignment {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   padding: var(--space-5);
+  background: var(--yellow);
+  box-shadow: var(--shadow-lift);
 }
 
 .badges {
@@ -61,7 +65,9 @@
 }
 
 .assignment h2 {
-  font-size: var(--text-2xl);
+  font-size: clamp(var(--text-2xl), 1.2rem + 2vw, var(--text-3xl));
+  font-weight: 900;
+  letter-spacing: -0.03em;
 }
 
 .empty {
@@ -94,9 +100,12 @@
   min-width: 48px;
   height: 48px;
   padding: 0 var(--space-2);
+  border: var(--border);
   border-radius: var(--radius-full);
-  background: var(--green-tint);
-  color: var(--green);
+  background: var(--teal);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 900;
   font-size: var(--text-xl);
   font-variant-numeric: tabular-nums;
 }

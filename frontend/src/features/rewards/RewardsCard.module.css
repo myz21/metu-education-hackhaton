@@ -19,9 +19,9 @@
   height: 64px;
   flex: none;
   border-radius: var(--radius-full);
-  background: var(--blue);
+  background: var(--ink);
   color: #fff;
-  font-family: var(--font-read);
+  font-family: var(--font-display);
   line-height: 1;
   text-align: center;
 }
@@ -29,6 +29,8 @@
 .level strong {
   display: block;
   font-size: var(--text-2xl);
+  font-weight: 900;
+  color: var(--yellow);
 }
 
 .level small {
@@ -44,7 +46,8 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-2);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
 
@@ -55,10 +58,11 @@
 }
 
 .bar {
-  height: 10px;
+  height: 14px;
   margin-top: var(--space-2);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-full);
-  background: var(--tray);
+  background: var(--ground);
   overflow: hidden;
 }
 
@@ -66,7 +70,7 @@
   display: block;
   height: 100%;
   border-radius: var(--radius-full);
-  background: var(--blue);
+  background: var(--teal);
 }
 
 .facts {
@@ -81,8 +85,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-read);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 900;
   font-size: var(--text-lg);
 }
 

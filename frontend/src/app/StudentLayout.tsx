@@ -20,8 +20,7 @@ export default function StudentLayout() {
     <div className={`${styles.shell} ${hideTabs ? "" : styles.withTabs}`}>
       <header className={styles.bar}>
         <Link to={base} className={styles.home} aria-label="Ödevlerim">
-          <Logo />
-          <span className={styles.brandName}>Köprü</span>
+          <Logo size={28} />
         </Link>
         <div className={styles.right}>
           <A11yMenu />

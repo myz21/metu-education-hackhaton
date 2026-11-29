@@ -13,9 +13,8 @@
   gap: var(--space-3);
   min-height: 64px;
   padding: 0 var(--space-4);
-  background: rgb(255 255 255 / 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  background: var(--sheet);
+  border-bottom: var(--border);
 }
 
 .home {
@@ -24,13 +23,6 @@
   gap: var(--space-2);
   min-height: var(--touch);
   text-decoration: none;
-}
-
-.brandName {
-  font-family: var(--font-read);
-  font-weight: 700;
-  font-size: var(--text-xl);
-  color: var(--blue);
 }
 
 .right {
@@ -56,7 +48,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--ink-soft);
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -89,9 +81,7 @@
   margin: 0 auto;
   padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom));
   background: var(--sheet);
-  border-top: 1px solid var(--line);
-  border-radius: var(--radius) var(--radius) 0 0;
-  box-shadow: 0 -4px 16px rgb(15 23 42 / 0.06);
+  border-top: var(--border);
 }
 
 .tabs a {
@@ -102,18 +92,82 @@
   min-height: 56px;
   justify-content: center;
   border-radius: var(--radius-md);
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
-.tabs a[aria-current="page"] {
-  background: var(--blue-wash);
-  color: var(--blue);
+/* Aktif sekme: ikonun arkasında turkuaz hap (tasarımdaki gibi) */
+.tabs a svg {
+  box-sizing: content-box;
+  padding: 3px 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
 }
 
-.tabs a.tid[aria-current="page"] {
-  background: var(--teal-tint);
-  color: var(--teal-ink);
+.tabs a[aria-current="page"] {
+  font-weight: 900;
+}
+
+.tabs a[aria-current="page"] svg {
+  background: var(--teal);
+  border-color: var(--ink);
+}
+
+/* Masaüstü: menü sola, kenar çubuğuna geçer; içerik genişliği aynı kalır */
+@media (min-width: 1024px) {
+  .withTabs {
+    padding-left: 248px;
+  }
+
+  .withTabs .bar {
+    margin-left: -248px;
+  }
+
+  .withTabs .main {
+    padding-bottom: var(--space-7);
+  }
+
+  .tabs {
+    top: 64px;
+    right: auto;
+    bottom: 0;
+    width: 248px;
+    max-width: none;
+    margin: 0;
+    padding: var(--space-6) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    background: var(--sheet);
+    border-top: 0;
+    border-right: var(--border);
+  }
+
+  .tabs a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: 0 var(--space-3);
+    border: var(--stroke) solid transparent;
+    font-size: var(--text-lg);
+    font-weight: 800;
+  }
+
+  .tabs a svg {
+    padding: 0;
+    border: 0;
+  }
+
+  .tabs a[aria-current="page"] {
+    background: var(--teal);
+    border-color: var(--ink);
+    box-shadow: var(--shadow-flat);
+  }
+
+  .tabs a[aria-current="page"] svg {
+    background: transparent;
+  }
 }

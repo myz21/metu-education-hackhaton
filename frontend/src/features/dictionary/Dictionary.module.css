@@ -21,7 +21,7 @@
   width: 100%;
   min-height: 52px;
   padding: 0 var(--space-4) 0 48px;
-  border: 1.5px solid var(--line);
+  border: var(--border);
   border-radius: var(--radius);
   background: var(--sheet);
   font-size: var(--text-lg);
@@ -52,7 +52,7 @@
   flex: none;
   min-height: 40px;
   padding: 0 var(--space-4);
-  border: 1.5px solid var(--line);
+  border: var(--border);
   border-radius: var(--radius-full);
   background: var(--sheet);
   color: var(--ink-soft);

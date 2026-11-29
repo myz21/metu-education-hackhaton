@@ -5,14 +5,14 @@
   gap: 2px;
   padding: 0.08em 0.32em;
   border-radius: var(--radius-sm);
-  border: 1.5px solid transparent;
+  border: 2px solid transparent;
   font-family: var(--font-read);
   line-height: 1.35;
   white-space: nowrap;
 }
 
 .root {
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .suffix {
@@ -30,16 +30,15 @@
   font-weight: 400;
 }
 
-/* Yeni kelime: kehribar */
+/* Yeni kelime: mercan çıkartma */
 .new {
-  background: var(--yellow-tint);
-  border-color: var(--yellow-tint);
-  border-bottom: 2px solid var(--yellow);
-  color: var(--yellow-ink);
+  background: #ffb3ba;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .new .suffix {
-  color: var(--orange-ink);
+  color: var(--ink);
 }
 
 /* Öğreniliyor: yarı dolu (şekille kodlama) */
@@ -52,20 +51,20 @@
 /* Öğrenildi: tam dolu */
 .learned {
   background: var(--green-tint);
-  border-color: var(--green-tint);
+  border-color: var(--green);
   color: var(--green);
 }
 
-/* Bilinen kelime: açık mavi kutucuk */
+/* Bilinen kelime: açık turkuaz kutucuk */
 .plain {
-  background: var(--blue-wash);
-  border-color: var(--blue-wash);
+  background: var(--teal-tint);
+  border-color: var(--ink);
   color: var(--ink);
 }
 
 .plain .root {
-  color: var(--blue-deep);
-  font-weight: 500;
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .plain .suffix {
@@ -90,9 +89,18 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.interactive:hover,
-.selected {
-  box-shadow: 0 0 0 3px var(--yellow);
+.interactive:hover {
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+/* Seçili kelime: mürekkep dolgu, TİD panelinde gösterilen kelime */
+.selected,
+.selected .root,
+.selected .suffix {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 
 .interactive:active {

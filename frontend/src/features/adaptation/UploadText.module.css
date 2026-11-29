@@ -43,7 +43,7 @@
 .input,
 .textarea {
   width: 100%;
-  border: 1.5px solid var(--line);
+  border: var(--border);
   border-radius: var(--radius-md);
   background: var(--sheet);
   padding: var(--space-3) var(--space-4);
@@ -153,7 +153,7 @@
   gap: var(--space-3);
   min-height: 56px;
   padding: 0 var(--space-4);
-  border: 1.5px solid var(--line);
+  border: var(--border);
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s;

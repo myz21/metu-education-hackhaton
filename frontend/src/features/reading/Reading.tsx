@@ -1,4 +1,4 @@
-import { ArrowRight, Hand, Image, MessageCircleQuestion, SplitSquareHorizontal } from "lucide-react";
+import { ArrowRight, Check, Hand, Image, MessageCircleQuestion, SplitSquareHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { Word } from "../../api";
@@ -13,11 +13,30 @@ import { CATEGORY_COLOR, hasTrackedSuffix } from "../../design/suffix";
 import styles from "./Reading.module.css";
 import { WordSheet } from "./WordSheet";
 
+const PICTO_PREF = "kopru-read-pictos";
+
+/** Resimli okuma tercihi bu cihazda hatırlanır. Depolama kapalıysa resimler açık başlar. */
+function readPictoPref() {
+  try {
+    return localStorage.getItem(PICTO_PREF) !== "off";
+  } catch {
+    return true;
+  }
+}
+
+function savePictoPref(on: boolean) {
+  try {
+    localStorage.setItem(PICTO_PREF, on ? "on" : "off");
+  } catch {
+    // Gizli pencere ya da kapalı depolama: tercih sadece bu oturumda geçerli
+  }
+}
+
 export default function Reading() {
   const { studentId = "", assignmentId = "" } = useParams();
   const { data: assignment, isPending, isError } = useAssignment(assignmentId);
   const reportTap = useReportWordTap(assignmentId);
-  const [showPictos, setShowPictos] = useState(true);
+  const [showPictos, setShowPictos] = useState(readPictoPref);
   const [showMorph, setShowMorph] = useState(true);
   const [openWord, setOpenWord] = useState<Word | null>(null);
   const { data: inventory } = useSuffixes();
@@ -59,17 +78,20 @@ export default function Reading() {
         <h1 className={styles.title}>{assignment.title}</h1>
         <div className={styles.switches}>
           <label className={styles.switch}>
-            <input type="checkbox" checked={showPictos} onChange={(e) => setShowPictos(e.target.checked)} />
+            <input type="checkbox" checked={showPictos}
+              onChange={(e) => { setShowPictos(e.target.checked); savePictoPref(e.target.checked); }} />
+            <span className={styles.tick} aria-hidden="true"><Check size={16} strokeWidth={3} /></span>
             <Image size={16} aria-hidden="true" /> Resimler
           </label>
           <label className={styles.switch}>
             <input type="checkbox" checked={showMorph} onChange={(e) => setShowMorph(e.target.checked)} />
+            <span className={styles.tick} aria-hidden="true"><Check size={16} strokeWidth={3} /></span>
             <SplitSquareHorizontal size={16} aria-hidden="true" /> Kök·Ek
           </label>
         </div>
       </section>
 
-      {pictureWords.length > 0 && (
+      {showPictos && pictureWords.length > 0 && (
         <section className={`card ${styles.story}`} aria-labelledby="story-heading">
           <h2 id="story-heading" className={styles.sectionTitle}>Hikâyedeki kelimeler</h2>
           <ul className={styles.storyGrid}>

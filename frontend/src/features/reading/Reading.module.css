@@ -87,6 +87,26 @@
   color: var(--ink);
 }
 
+/* Görünür tik kutusu: açık mı kapalı mı tek bakışta belli olsun */
+.tick {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.tick svg {
+  visibility: hidden;
+}
+
+.switch:has(input:checked) .tick svg {
+  visibility: visible;
+}
+
 .switch:has(input:focus-visible) {
   outline: 3px solid var(--blue-hover);
   outline-offset: 2px;

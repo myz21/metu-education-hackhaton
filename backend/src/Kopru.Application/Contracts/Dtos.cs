@@ -11,7 +11,9 @@ public record AdaptedTextDto(StudentDto Student, List<Word> Words, List<Question
 
 public record AdaptationResultDto(string TextId, string Title, string Original, double NewWordLimit, List<AdaptedTextDto> Adaptations);
 
-public record AssignmentDto(string Id, string Title, AdaptedTextDto Text);
+/// <summary>Ödev. Completed ise Comprehension ilk denemede doğru cevaplanan soruların oranıdır.</summary>
+public record AssignmentDto(string Id, string Title, AdaptedTextDto Text, DateTimeOffset AssignedAt, bool Completed,
+    double? Comprehension);
 
 public record AnswerResultDto(bool Correct, string Selected, double? Confidence = null);
 

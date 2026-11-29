@@ -12,8 +12,10 @@ public class Assignment : AggregateRoot
 {
     private Assignment() { }
 
-    public Assignment(string id, string studentId, string textId, string title, List<Word> words, List<Question> questions)
+    public Assignment(string id, string studentId, string textId, string title, List<Word> words, List<Question> questions,
+        DateTimeOffset? assignedAt = null)
     {
+        AssignedAt = assignedAt ?? DateTimeOffset.UtcNow;
         Id = id;
         StudentId = studentId;
         TextId = textId;
@@ -26,6 +28,8 @@ public class Assignment : AggregateRoot
     public string StudentId { get; private set; } = "";
     public string TextId { get; private set; } = "";
     public string Title { get; private set; } = "";
+    /// <summary>Öğretmenin ödevi gönderdiği an.</summary>
+    public DateTimeOffset AssignedAt { get; private set; }
     public List<Word> Words { get; private set; } = [];
     public List<Question> Questions { get; private set; } = [];
     public List<Answer> Answers { get; private set; } = [];

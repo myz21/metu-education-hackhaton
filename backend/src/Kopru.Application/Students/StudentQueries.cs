@@ -22,7 +22,7 @@ public class StudentQueries(IAppDbContext db, ICurrentUser currentUser)
 
         return students.Select(s =>
         {
-            var latest = assignments.Where(a => a.StudentId == s.Id).OrderByDescending(a => a.Id).FirstOrDefault();
+            var latest = assignments.Where(a => a.StudentId == s.Id).OrderByDescending(a => a.AssignedAt).FirstOrDefault();
             return new StudentSummaryDto(
                 s.ToDto(),
                 ActivityOf(latest),

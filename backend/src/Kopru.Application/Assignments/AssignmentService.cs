@@ -17,8 +17,9 @@ public class AssignmentService(IAppDbContext db, IMlService ml, ICurrentUser cur
         var student = await db.Students.FirstOrDefaultAsync(s => s.Id == studentId, ct)
             ?? throw new NotFoundException($"Öğrenci bulunamadı: {studentId}");
         var list = await db.Assignments.Where(a => a.StudentId == studentId).ToListAsync(ct);
-        return list.Where(a => !a.IsComplete)
-            .Select(a => new AssignmentDto(a.Id, a.Title, new AdaptedTextDto(student.ToDto(), a.Words, a.Questions, a.NewWordRatio)))
+        // Önce bekleyen ödevler, sonra bitenler; ikisi de en yeniden eskiye
+        return list.OrderBy(a => a.IsComplete).ThenByDescending(a => a.AssignedAt)
+            .Select(a => ToDto(a, student))
             .ToList();
     }
 
@@ -26,8 +27,12 @@ public class AssignmentService(IAppDbContext db, IMlService ml, ICurrentUser cur
     {
         var a = await LoadAsync(assignmentId, ct);
         var student = await db.Students.FirstAsync(s => s.Id == a.StudentId, ct);
-        return new AssignmentDto(a.Id, a.Title, new AdaptedTextDto(student.ToDto(), a.Words, a.Questions, a.NewWordRatio));
+        return ToDto(a, student);
     }
+
+    private static AssignmentDto ToDto(Assignment a, Kopru.Domain.Students.Student student) =>
+        new(a.Id, a.Title, new AdaptedTextDto(student.ToDto(), a.Words, a.Questions, a.NewWordRatio),
+            a.AssignedAt, a.IsComplete, a.IsComplete ? a.Comprehension : null);
 
     public async Task ReportWordTapAsync(string assignmentId, string root, CancellationToken ct)
     {

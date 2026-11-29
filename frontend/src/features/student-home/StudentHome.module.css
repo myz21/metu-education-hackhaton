@@ -153,3 +153,60 @@
   align-items: center;
   gap: var(--space-2);
 }
+
+/* Bitirilen ödevler: küçük satırlar, dokununca metin yeniden açılır */
+.done {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+}
+
+.done h2 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-3);
+}
+
+.done ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.doneRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--tray);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.doneRow:hover {
+  background: var(--teal-tint);
+}
+
+.doneRow:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.doneText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.doneText strong {
+  font-size: var(--text-lg);
+}
+
+.doneText span {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}

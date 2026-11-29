@@ -54,13 +54,10 @@ public static class DemoSeed
             }
 
         var today = Clock.Today;
-        (double, int)[][] past = [[(0.5, 2), (0.5, 1)], [(1, 3), (1, 2)], [(0.5, 2), (0.75, 2)]];
+        (double Comprehension, int NewWords)[] firstWeek = [(0.5, 1), (1, 2), (0.5, 2)];
         Student[] all = [ali, ece, mert];
         for (var i = 0; i < all.Length; i++)
-        {
-            all[i].AddReading(new ReadingRecord("Pazar yeri", today.AddDays(-14), past[i][0].Item1, past[i][0].Item2));
-            all[i].AddReading(new ReadingRecord("Okulun ilk günü", today.AddDays(-7), past[i][1].Item1, past[i][1].Item2));
-        }
+            all[i].AddReading(new ReadingRecord("Okulun ilk günü", today.AddDays(-13), firstWeek[i].Comprehension, firstWeek[i].NewWords));
         SeedSuffixes(db, ali, ece, mert);
         var yesterday = today.AddDays(-1);
         ali.SetProgress(240, 2, yesterday, 60, 4);
@@ -73,6 +70,10 @@ public static class DemoSeed
         mert.EarnBadge(BadgeCatalog.Words5, today.AddDays(-4));
         db.Students.AddRange(all);
 
+        // Geçen hafta gönderilip bitirilmiş ödev: "Bayram ziyareti". Ali bir soruyu ilk denemede yanlış cevapladı.
+        SeedFinishedAssignment(db, all, DemoTexts.Data.Texts.First(t => t.Id == "bayram"), "text-0", now.AddDays(-6),
+            today.AddDays(-5), firstTryWrong: ali.Id);
+
         // Yayınlanmış ödev: demo metinlerinden biri, her öğrenciye elle yazılmış ve doğrulanmış uyarlamasıyla
         var published = DemoTexts.Published;
         var adaptations = all.Select(s => new Adaptation(s.Id, DemoTexts.WordsOf(published.Adaptations[s.Id]),
@@ -83,7 +84,8 @@ public static class DemoSeed
         db.Texts.Add(text);
 
         var assignments = adaptations.Select(a =>
-            new Assignment($"assignment-{a.StudentId}", a.StudentId, text.Id, published.Title, a.Words, a.Questions)).ToList();
+            new Assignment($"assignment-{a.StudentId}", a.StudentId, text.Id, published.Title, a.Words, a.Questions,
+                now.AddDays(-1))).ToList();
         var tapped = adaptations[0].Words.First(w => w.IsNew).Root;
         assignments[0].RecordWordTap(tapped); // Ali okuyor ve yeni bir kelimeye dokundu
         ali.WordFor(tapped).RecordTap();
@@ -92,6 +94,36 @@ public static class DemoSeed
         db.Assignments.AddRange(assignments);
 
         await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>
+    /// Bitmiş ödev: metin yayınlanır, her öğrenci soruların hepsini cevaplar, sonuç okuma geçmişine yazılır.
+    /// firstTryWrong öğrencisi ilk soruda önce yanlış şıkkı seçer, sonra doğruyu bulur.
+    /// </summary>
+    private static void SeedFinishedAssignment(AppDbContext db, Student[] students, DemoTexts.DemoText demo, string textId,
+        DateTimeOffset assignedAt, DateOnly finishedOn, string firstTryWrong)
+    {
+        var adaptations = students.Select(s => new Adaptation(s.Id, DemoTexts.WordsOf(demo.Adaptations[s.Id]),
+            DemoTexts.QuestionsOf(demo.Adaptations[s.Id]))).ToList();
+        var text = new Text(textId, demo.Title, demo.Original, demo.NewWordLimit, adaptations);
+        text.Publish();
+        text.ClearDomainEvents();
+        db.Texts.Add(text);
+
+        foreach (var (student, a) in students.Zip(adaptations))
+        {
+            var assignment = new Assignment($"assignment-{student.Id}-{textId}", student.Id, textId, demo.Title,
+                a.Words, a.Questions, assignedAt);
+            foreach (var q in a.Questions)
+            {
+                if (student.Id == firstTryWrong && q == a.Questions[0])
+                    assignment.Submit(q.Id, q.Options.First(o => o.Sign != q.Answer).Sign);
+                assignment.Submit(q.Id, q.Answer);
+            }
+            assignment.ClearDomainEvents();
+            db.Assignments.Add(assignment);
+            student.AddReading(new ReadingRecord(demo.Title, finishedOn, assignment.Comprehension, a.Words.Count(w => w.IsNew)));
+        }
     }
 
     /// <summary>

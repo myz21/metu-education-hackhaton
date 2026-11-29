@@ -108,11 +108,41 @@ const adaptations: AdaptedText[] = [
     "Ayşe bir gece çok hasta oldu. *Ateşi vardı. Sabah babasıyla hastaneye gitti. Bir *hemşire Ayşe'ye baktı. Sonra doktor onu *muayene etti ve ona bir ilaç verdi. Ayşe eve gelip uyudu."),
 ];
 
-const assignments: Assignment[] = adaptations.map((a) => ({
-  id: `assignment-${a.student.id}`,
-  title: SAMPLE_TITLE,
-  text: a,
-}));
+const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+
+const bayramQuestions: Question[] = [{
+  id: "q1",
+  text: "Dedesi Zeynep'e ne verdi?",
+  options: [option("hediye", "hediye"), option("kitap", "kitap"), option("para", "para"), option("ev", "ev")],
+  answer: "hediye",
+}, {
+  id: "q2",
+  text: "Zeynep kime gitti?",
+  options: [option("dede", "dede"), option("anne", "anne"), option("doktor", "doktor"), option("ogretmen", "öğretmen")],
+  answer: "dede",
+}];
+
+const assignments: Assignment[] = [
+  ...adaptations.map((a) => ({
+    id: `assignment-${a.student.id}`,
+    title: SAMPLE_TITLE,
+    text: a,
+    assignedAt: daysAgo(1),
+    completed: false,
+  })),
+  // Geçen hafta gönderilip bitirilmiş ödev (backend DemoSeed ile aynı başlık ve sonuçlar)
+  ...students.map((student, i) => {
+    const w = words("Bayramda Zeynep dedesine gitti. Dedesi ona bir *hediye verdi. Zeynep çok mutlu oldu.");
+    return {
+      id: `assignment-${student.id}-text-0`,
+      title: "Bayram ziyareti",
+      text: { student, words: w, questions: bayramQuestions, newWordRatio: w.filter((x) => x.isNew).length / w.length },
+      assignedAt: daysAgo(6),
+      completed: true,
+      comprehension: [0.5, 1, 1][i],
+    };
+  }),
+];
 
 const overview: StudentSummary[] = [
   { student: students[0], activity: { kind: "reading", title: SAMPLE_TITLE },

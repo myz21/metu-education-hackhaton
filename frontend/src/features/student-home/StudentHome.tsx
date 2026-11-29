@@ -1,6 +1,6 @@
-import { BookOpen, Hand, Inbox, MessageCircleQuestion, Trophy } from "lucide-react";
+import { BookOpen, CircleCheck, Hand, Inbox, MessageCircleQuestion, Trophy } from "lucide-react";
 import type { CSSProperties } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useAssignments, useProgress, useRewards } from "../../api/queries";
 import { useAuth } from "../../app/auth-context";
 import { RewardsCard } from "../rewards/RewardsCard";
@@ -13,12 +13,16 @@ import styles from "./StudentHome.module.css";
 
 const WEEKLY_GOAL = 5;
 
+const dayMonth = (iso: string) => new Date(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
+
 export default function StudentHome() {
   const { studentId = "" } = useParams();
   const { session } = useAuth();
   const { data: rewards } = useRewards(studentId);
   const { data: assignments, isPending } = useAssignments(studentId);
   const { data: progress } = useProgress(studentId);
+  const active = assignments?.filter((a) => !a.completed);
+  const done = assignments?.filter((a) => a.completed);
 
   return (
     <>
@@ -40,13 +44,13 @@ export default function StudentHome() {
       )}
 
       {isPending && <Loading />}
-      {assignments?.length === 0 && (
+      {active?.length === 0 && (
         <p className={`card ${styles.empty}`}>
           <Inbox size={40} aria-hidden="true" />
           Yeni ödev yok
         </p>
       )}
-      {assignments?.map((a) => {
+      {active?.map((a) => {
         const pictos = [...new Map(a.text.words.filter((w) => w.pictogramUrl).map((w) => [w.root, w])).values()].slice(0, 3);
         const newCount = new Set(a.text.words.filter((w) => w.isNew).map((w) => w.root)).size;
         return (
@@ -85,6 +89,34 @@ export default function StudentHome() {
                 <WordChip tone="learned">{w.root}</WordChip>
               </li>
             ))}
+          </ul>
+        </section>
+      )}
+
+      {done && done.length > 0 && (
+        <section className={`card ${styles.done}`} aria-labelledby="done-heading">
+          <h2 id="done-heading">Bitirdiğin ödevler</h2>
+          <ul>
+            {done.map((a) => {
+              const total = a.text.questions.length;
+              const right = Math.round((a.comprehension ?? 0) * total);
+              const picto = a.text.words.find((w) => w.isNew && w.pictogramUrl) ?? a.text.words.find((w) => w.pictogramUrl);
+              return (
+                <li key={a.id}>
+                  <Link to={`/student/${studentId}/read/${a.id}`} className={styles.doneRow}
+                    aria-label={`${a.title}, ${dayMonth(a.assignedAt)}, ${total} sorudan ${right} tanesi ilk seferde doğru. Yeniden oku`}>
+                    <Pictogram src={picto?.pictogramUrl} alt="" label={picto?.root ?? a.title} size={48} />
+                    <span className={styles.doneText}>
+                      <strong>{a.title}</strong>
+                      <span>{dayMonth(a.assignedAt)}</span>
+                    </span>
+                    <Pill tone={right === total ? "green" : "amber"}>
+                      <CircleCheck size={14} aria-hidden="true" /> {right}/{total} doğru
+                    </Pill>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

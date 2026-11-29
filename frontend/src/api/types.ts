@@ -63,6 +63,10 @@ export interface Assignment {
   id: string;
   title: string;
   text: AdaptedText;
+  assignedAt: string; // ISO
+  completed: boolean;
+  /** Bittiyse ilk denemede doğru cevaplanan soruların oranı (0–1) */
+  comprehension?: number | null;
 }
 
 export interface AnswerResult {

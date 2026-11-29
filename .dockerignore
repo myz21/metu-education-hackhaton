@@ -1,0 +1,11 @@
+# Docker derleme bağlamı repo kökü (backend/Dockerfile). Büyük ve gereksiz klasörler dışarıda.
+.git
+_local
+ml
+models
+tid
+frontend
+**/bin
+**/obj
+**/node_modules
+**/.venv

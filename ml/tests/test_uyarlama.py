@@ -195,7 +195,8 @@ def test_adapt_endpoint_backend_sozlesmesi(client, monkeypatch):
     assert {"words", "questions", "new_word_ratio"} <= set(body)
     w = next(w for w in body["words"] if w["surface"] == "kütüphaneye")
     assert w == {"surface": "kütüphaneye", "root": "kütüphane", "is_new": True, "suffix": "-ye",
-                 "suffix_meaning": "bir yere doğru", "pictogram_url": w["pictogram_url"], "sign_video_url": None}
+                 "suffix_meaning": "bir yere doğru", "pictogram_url": w["pictogram_url"], "sign_video_url": None,
+                 "suffixes": [{"surface": "ye", "tag": "Dat", "code": "DAT", "start": 9, "end": 11}]}
     assert body["new_word_ratio"] <= 0.1
 
 
@@ -211,3 +212,47 @@ def test_roots_endpoint(client):
     r = client.post("/ml/roots", json={"text": "Ayşe kütüphaneye gitti.", "known_roots": ALI})
     assert r.status_code == 200
     assert [w["root"] for w in r.json()["words"]] == ["ayşe", "kütüphane", "git"]
+
+
+# --- Ek Köprüsü: uyarlamada ek farkındalığı ---------------------------------------------------------
+EK_DURUMU = uyarlama.EkDurumlari(mastered=["PAST"], practicing=["DAT"], locked=["PL", "ACC", "ABL"])
+KILITLI_COK = {"metin": "Ayşe evden kütüphaneye gitti. Kütüphaneye girdi. Kitapları gördü. Kitabı aldı ve eve geldi.",
+               "sorular": [SORU_IYI]}
+EK_UYGUN = {"metin": "Ayşe kütüphaneye gitti. Sonra eve geldi. Ertesi gün yine kütüphaneye gitti. Kitap aldı.",
+            "sorular": [SORU_IYI]}
+
+
+def test_kilitli_ek_siniri_asilinca_tekrar_yazdirir(monkeypatch):
+    sahte = SahteLlm(KILITLI_COK, EK_UYGUN)
+    monkeypatch.setattr(llm, "json_uret", sahte)
+    s = uyarlama.uyarla(ORIJINAL, ALI, 1.0, ek_durumu=EK_DURUMU)
+    assert s.gecti and s.deneme_sayisi == 2
+    assert "Ek kuralları" in sahte.istemler[0] and "Hedef ek: DAT" in sahte.istemler[0]
+    assert "Kaçınılacak eklerden 2 tür kullandın (ACC: Kitabı; ABL: evden)" in sahte.istemler[1]
+
+
+def test_hedef_ek_en_az_3_kez_gecmeli(monkeypatch):
+    sahte = SahteLlm(UYGUN, EK_UYGUN)  # UYGUN'da yönelme eki 1 kez (kütüphaneye)
+    monkeypatch.setattr(llm, "json_uret", sahte)
+    s = uyarlama.uyarla(ORIJINAL, ALI, 1.0, ek_durumu=EK_DURUMU)
+    assert s.deneme_sayisi == 2 and "Hedef ek DAT sadece 1 kez" in sahte.istemler[1]
+    assert s.ek_sayimi["DAT"]["count"] >= uyarlama.HEDEF_EK_TEKRAR
+    assert s.ek_sayimi["DAT"]["words"][:2] == ["kütüphaneye", "eve"]
+    assert s.sozlesme()["suffix_counts"]["DAT"]["count"] == 3
+
+
+def test_ek_durumu_yoksa_ek_kurali_yok(monkeypatch):
+    sahte = SahteLlm(KILITLI_COK)
+    monkeypatch.setattr(llm, "json_uret", sahte)
+    s = uyarlama.uyarla(ORIJINAL, ALI, 1.0)
+    assert s.deneme_sayisi == 1 and "Ek kuralları" not in sahte.istemler[0]
+
+
+def test_adapt_endpoint_ek_durumlarini_alir(client, monkeypatch):
+    sahte = SahteLlm(KILITLI_COK, EK_UYGUN)
+    monkeypatch.setattr(llm, "json_uret", sahte)
+    r = client.post("/ml/adapt", json={"text": ORIJINAL, "known_roots": ALI, "new_word_limit": 1.0,
+                                       "suffix_states": {"mastered": ["PAST"], "practicing": ["DAT"],
+                                                         "locked": ["PL", "ACC", "ABL"]}})
+    assert r.status_code == 200 and r.json()["attempts"] == 2
+    assert r.json()["suffix_counts"]["DAT"]["count"] == 3

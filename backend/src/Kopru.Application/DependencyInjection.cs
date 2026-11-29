@@ -2,6 +2,7 @@ using Kopru.Application.Abstractions;
 using Kopru.Application.Assignments;
 using Kopru.Application.EventHandlers;
 using Kopru.Application.Students;
+using Kopru.Application.Suffixes;
 using Kopru.Application.Texts;
 using Kopru.Domain.Assignments;
 using Kopru.Domain.Texts;
@@ -17,6 +18,8 @@ public static class DependencyInjection
         services.AddScoped<TextService>();
         services.AddScoped<AssignmentService>();
         services.AddScoped<PracticeService>();
+        services.AddScoped<SuffixService>();
+        services.AddScoped<SuffixExerciseService>();
 
         services.AddScoped<IDomainEventHandler<TextPublished>, IntroduceNewWords>();
         services.AddScoped<IDomainEventHandler<AnswerSubmitted>, UpdateMasteryOnAnswer>();

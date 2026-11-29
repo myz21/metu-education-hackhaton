@@ -1,0 +1,284 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.summary {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-sm);
+  background: var(--blue-wash);
+  font-size: var(--text-lg);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid th,
+.grid td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.grid thead th {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.unverified {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  color: var(--yellow-ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.lockedRow {
+  color: var(--ink-soft);
+}
+
+/* Olasılık hücresi: renk + yüzde (renk tek başına değil) */
+.cell {
+  display: inline-block;
+  min-width: 52px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+.high {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.mid {
+  background: var(--yellow-tint);
+  color: var(--yellow-ink);
+}
+
+.low {
+  background: var(--red-tint);
+  color: var(--red);
+}
+
+.none {
+  color: var(--line-strong);
+}
+
+.actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--sheet);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.side h3 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.errors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.errTop {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.errBar {
+  display: block;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: var(--radius-full);
+  background: var(--tray);
+  overflow: hidden;
+}
+
+.errBar span {
+  display: block;
+  height: 100%;
+  background: var(--line-strong);
+}
+
+/* Eksik ek öne çıkarılır */
+.omission .errTop {
+  font-weight: 700;
+  color: var(--red);
+}
+
+.omission .errBar {
+  height: 14px;
+}
+
+.omission .errBar span {
+  background: var(--red);
+}
+
+.note,
+.muted {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.goal {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--blue-wash);
+  color: var(--blue-deep);
+  font-weight: 600;
+}
+
+/* Köprü düzenleme */
+.dialog {
+  width: min(560px, 100%);
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+}
+
+.dialog::backdrop {
+  background: rgb(15 23 42 / 0.45);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.form input,
+.form textarea,
+.form select {
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 400;
+}
+
+.formHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-3);
+}
+
+.form .check {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Sınıf görünümü */
+.classCard {
+  margin-top: var(--space-5);
+}
+
+.classCard h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.classList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classList li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.classLabel {
+  flex: 1;
+}
+
+.struggling {
+  color: var(--red);
+  font-weight: 700;
+}

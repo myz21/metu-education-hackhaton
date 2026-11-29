@@ -1,4 +1,4 @@
-import { BookA, BookOpen, Hand } from "lucide-react";
+import { BookA, BookOpen, Hand, Puzzle } from "lucide-react";
 import { Link, NavLink, Outlet, useMatch, useParams } from "react-router-dom";
 import { useStudents } from "../api/queries";
 import { A11yMenu } from "../design/components/A11yMenu";
@@ -39,6 +39,7 @@ export default function StudentLayout() {
         <nav className={styles.tabs} aria-label="Öğrenci menüsü">
           <NavLink to={base} end><BookOpen size={24} aria-hidden="true" /> Okuma</NavLink>
           <NavLink to={`${base}/words`}><BookA size={24} aria-hidden="true" /> Sözlüğüm</NavLink>
+          <NavLink to={`${base}/suffixes`}><Puzzle size={24} aria-hidden="true" /> Eklerim</NavLink>
           <NavLink to={`${base}/practice`} className={styles.tid}><Hand size={24} aria-hidden="true" /> TİD Pratik</NavLink>
         </nav>
       )}

@@ -2,12 +2,13 @@ import { ArrowRight, Hand, Image, SplitSquareHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { Word } from "../../api";
-import { useAssignment, useReportWordTap } from "../../api/queries";
+import { useAssignment, useReportWordTap, useSuffixes } from "../../api/queries";
 import { Pictogram } from "../../design/components/Pictogram";
 import { Pill } from "../../design/components/Pill";
 import { ErrorNote, Loading } from "../../design/components/StateNote";
 import { WordChip } from "../../design/components/WordChip";
 import { splitWord } from "../../design/morph";
+import { CATEGORY_COLOR, hasTrackedSuffix } from "../../design/suffix";
 import styles from "./Reading.module.css";
 import { WordSheet } from "./WordSheet";
 
@@ -18,6 +19,7 @@ export default function Reading() {
   const [showPictos, setShowPictos] = useState(true);
   const [showMorph, setShowMorph] = useState(true);
   const [openWord, setOpenWord] = useState<Word | null>(null);
+  const { data: inventory } = useSuffixes();
 
   if (isPending) return <Loading />;
   if (isError || !assignment) return <ErrorNote>Ödev açılamadı.</ErrorNote>;
@@ -31,6 +33,13 @@ export default function Reading() {
   function open(word: Word) {
     setOpenWord(word);
     reportTap.mutate(word.root);
+  }
+
+  // Ek Köprüsü: envanterdeki eki taşıyan kelimenin eki kategori renginde
+  function suffixColor(w: Word) {
+    const code = w.suffixes?.find((s) => s.code)?.code;
+    const sfx = inventory?.find((s) => s.code === code);
+    return showMorph && sfx ? CATEGORY_COLOR[sfx.category].ink : undefined;
   }
 
   return (
@@ -63,7 +72,11 @@ export default function Reading() {
               {showPictos && w.pictogramUrl && <Pictogram src={w.pictogramUrl} alt="" label={w.root} size="1.9em" />}
               {w.isNew ? (
                 <WordChip parts={part(w)} selected={openWord?.root === w.root} onClick={() => open(w)}
-                  ariaLabel={`${w.surface}: yeni kelime, kartı aç`} />
+                  ariaLabel={`${w.surface}: yeni kelime, kartı aç`} suffixColor={suffixColor(w)} />
+              ) : hasTrackedSuffix(w) ? (
+                // Bilinen kelime: kart açılır ama "bilmiyorum" sinyali gönderilmez
+                <WordChip tone="plain" parts={part(w)} selected={openWord?.surface === w.surface}
+                  onClick={() => setOpenWord(w)} ariaLabel={`${w.surface}: eki gör`} suffixColor={suffixColor(w)} />
               ) : (
                 <WordChip tone="plain" parts={part(w)} />
               )}

@@ -1,9 +1,9 @@
 import type { Api } from "./index";
 
 // Geliştirmede /api istekleri vite.config.ts içindeki proxy ile .NET'e gider.
-async function request<T>(path: string, body?: unknown): Promise<T> {
+async function request<T>(path: string, body?: unknown, method?: "PUT"): Promise<T> {
   const res = await fetch(`/api${path}`, {
-    method: body === undefined ? "GET" : "POST",
+    method: method ?? (body === undefined ? "GET" : "POST"),
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
@@ -29,4 +29,17 @@ export const httpApi: Api = {
     request(`/assignments/${assignmentId}/answers`, { questionId, selected }),
   submitSignAnswer: (assignmentId, questionId, frames) =>
     request(`/assignments/${assignmentId}/answers/sign`, { questionId, frames }),
+
+  getSuffixes: () => request("/suffixes"),
+  updateBridge: (code, bridge) => request(`/suffixes/${code}/bridge`, bridge, "PUT"),
+  getStudentSuffixes: (studentId) => request(`/students/${studentId}/suffixes`),
+  unlockSuffix: (studentId, code) => request(`/students/${studentId}/suffixes/${code}/unlock`, {}),
+  introduceSuffix: (studentId, code) => request(`/students/${studentId}/suffixes/${code}/introduce`, {}),
+  reorderSuffixes: (studentId, codes) => request(`/students/${studentId}/suffixes/order`, { codes }, "PUT"),
+  generateSuffixExercise: (studentId, type, suffixCode) =>
+    request("/suffix-exercises/generate", { studentId, type, suffixCode }),
+  answerSuffixExercise: (exerciseId, answer) => request(`/suffix-exercises/${exerciseId}/answer`, answer),
+  recognizeSuffixSigns: (exerciseId, frames) => request(`/suffix-exercises/${exerciseId}/signs`, { frames }),
+  getSuffixReport: (studentId) => request(`/students/${studentId}/suffix-report`),
+  getClassSuffixReport: () => request("/classes/current/suffix-report"),
 };

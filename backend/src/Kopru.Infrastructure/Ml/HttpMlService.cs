@@ -24,6 +24,12 @@ public class HttpMlService(HttpClient http) : IMlService
             known_roots = request.KnownRoots,
             new_word_limit = request.NewWordLimit,
             target_words = request.TargetWords ?? [],
+            suffix_states = request.SuffixStates is null ? null : new
+            {
+                mastered = request.SuffixStates.Mastered,
+                practicing = request.SuffixStates.Practicing,
+                locked = request.SuffixStates.Locked,
+            },
         };
         var response = await http.PostAsJsonAsync("adapt", body, Json, ct);
         response.EnsureSuccessStatusCode();
@@ -38,6 +44,17 @@ public class HttpMlService(HttpClient http) : IMlService
         var response = await http.PostAsJsonAsync("recognize", body, Json, ct);
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadFromJsonAsync<MlRecognition>(Json, ct)
+            ?? throw new InvalidOperationException("ML servisi boş cevap döndü.");
+    }
+
+    public async Task<MlSequenceRecognition> RecognizeSequenceAsync(MlSequenceRequest request, CancellationToken ct = default)
+    {
+        var body = new { frames = request.Frames, positions = request.Positions };
+        var response = await http.PostAsJsonAsync("recognize_sequence", body, Json, ct);
+        if (response.StatusCode == System.Net.HttpStatusCode.UnprocessableEntity)
+            throw new UnprocessableException("İşaretler tanınamadı. Tekrar dene ya da kartlara dokun.");
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<MlSequenceRecognition>(Json, ct)
             ?? throw new InvalidOperationException("ML servisi boş cevap döndü.");
     }
 

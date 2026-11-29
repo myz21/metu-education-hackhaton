@@ -14,6 +14,7 @@
 - Kök dosyada bir değişiklik gerekirse (ör. `docker-compose.yml`'a `ml` servisi eklemek) A'ya söylenir, A ekler.
 - **TİD videoları (A'nın dosyalarında, kullanıcının isteğiyle):** sözlük ve pratik ekranında video gösterilmesi, backend'de `WordMastery.SignVideoUrl` alanı ve yeni demo metni "Ayşe hastanede". Değişen dosyaların tam listesi: [demo_onerisi.md](demo_onerisi.md#değişen-dosyalar).
 - **Pictogramlar (A'nın dosyalarında, kullanıcının isteğiyle):** resmi olmayan kelimede kırık resim simgesi yerine kelimenin baş harfi gösteriliyor. Bunun için `frontend/src/design/components/Pictogram.tsx` ve `Pictogram.module.css` değişti, kullanan ekranlara `label={w.root}` eklendi. Ayrıntı: [Pictogramlar (ARASAAC)](#pictogramlar-arasaac).
+- **Ek Köprüsü (A'nın dosyalarında, kullanıcının isteğiyle):** backend veri modeli, alıştırma uç noktaları ve frontend ekranları. Plan, demo akışı ve değişen dosyaların tam listesi: [docs/ek-koprusu-plan.md](../docs/ek-koprusu-plan.md).
 - **B2 bağlantısı:** kamera kaydı A'nın `frontend/src/sign/SignRecorder.tsx` bileşeninde. B2 bağlantısı bu dosyada birkaç satır; görünüm A'nın. Ayrıntı: [frontend/src/sign/README.md](../frontend/src/sign/README.md). A'nın ekran dosyalarına (`SignAnswer.tsx`, `PracticeWord.tsx`) dokunulmuyor.
 
 ## Kurulum ve çalıştırma
@@ -157,10 +158,26 @@ Varsayımlar:
 - **Resim yoksa:** arayüz kelimenin baş harfini yumuşak mavi bir karede gösterir (`Pictogram.tsx`). Görsel yüklenemezse de aynı kare çıkar.
 - **Yenileme:** `python -m ml.arasaac` (~1 dk). Önce `ml/data/tid_sozluk.json` güncel olmalı, çünkü İngilizce karşılıklar oradan geliyor.
 
+## Ek Köprüsü (morfoloji katmanı)
+
+Ekleri kelimeler gibi takip edilen öğrenme birimleri olarak öğretir; her ek TİD'deki karşılık stratejisine bağlanır. Plan: [docs/ek-koprusu-plan.md](../docs/ek-koprusu-plan.md).
+
+- **Ek envanteri:** `data/seed/suffixes.json` (11 ek, backend ile ortak). `morphTags` Zeyrek etiketleri; testler gerçek Zeyrek çıktısıyla karşılaştırır. TİD köprüleri taslak (`verified: false`).
+- **`ml/ekler.py`:**
+  - `ek_dizisi("kütüphaneye")` → kök ve ek dizisi: yüzey, Zeyrek etiketi, ek kodu (envanterde yoksa null), karakter aralığı.
+  - `uret("kitap", "ACC")` → "kitabı". Kural tabanlı (ünlü uyumu, ünsüz benzeşmesi, kaynaştırma, yumuşama); her biçim Zeyrek ile doğrulanır, doğrulanmayan biçim `None`.
+  - `celdiriciler("hasta", "DAT")` → işlev: hastada, hastadan (contrastSet); biçim: hastaa, hastaye (gerçek kelime olanlar atılır).
+  - `siniflandir(hedef, verilen)` → yuva bazında CORRECT, OMISSION, WRONG_FUNCTION, WRONG_FORM, EXTRA; kök farklıysa ROOT_MISMATCH. `cumle_siniflandir` cümle düzeyinde.
+- **Alıştırma bankası:** `python -m ml.ek_bankasi` → `data/seed/suffix_exercises.json` (anlamını seç, uyumla, işaretten Türkçeye). Backend alıştırmaları buradan üretir, ML servisine ihtiyaç duymaz. Cümleleri değiştirince betiği yeniden çalıştır (test bankanın güncel olduğunu kontrol eder).
+- **Kelime cevabında `suffixes`:** `/ml/adapt` ve `/ml/roots` her kelimenin ek dizisini döndürür (kelime kartında ekler renkli).
+- **Uyarlamada ek farkındalığı:** `/ml/adapt` isteğine `suffix_states` (`mastered`, `practicing`, `locked`) eklenirse çalışılan ilk ek metinde en az 3 kez geçmeli, kilitli eklerden en fazla bir tür kullanılabilir; aşılırsa mevcut tekrar deneme döngüsüyle düzelttirilir. Cevapta `suffix_counts`.
+- **İşaret dizisi (`ml/dizi.py`, `POST /ml/recognize_sequence`):** önceden bilinen cümlenin işaretleri tek kayıtta. Ellerin hareket enerjisiyle duraklamalardan bölünür, her parça kendi pozisyonunun adaylarıyla mevcut modelle tanınır. Sürekli işaret dili çevirisi değil.
+- **Uç noktalar:** `POST /ml/ekler/analiz`, `/ml/ekler/varyant`, `/ml/ekler/celdirici`, `/ml/ekler/siniflandir`, `/ml/recognize_sequence`.
+
 ## Test
 
 ```powershell
-python -m pytest ml/tests -q                         # 78 test: tanıma, kök analizi, uyarlama, Gemini istemcisi, TİD sözlüğü, ARASAAC (internetsiz, sahte LLM)
+python -m pytest ml/tests -q                         # 238 test: tanıma, kök analizi, uyarlama, Gemini istemcisi, TİD sözlüğü, ARASAAC, Ek Köprüsü (internetsiz, sahte LLM)
 python -m ml.video_ile_test _local/ornek_videolar    # çalışan servise videoları HTTP ile gönderir
 python -m tid.predict_video _local/ornek_videolar --json ml/sonuclar/sonuc.json   # servissiz, doğrudan model
 python -m ml.backend_ile_test                        # A'nın backend'i üzerinden uçtan uca (ön koşullar dosyanın başında)

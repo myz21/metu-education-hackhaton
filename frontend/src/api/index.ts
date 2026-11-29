@@ -2,6 +2,18 @@
 // .env.development içinde VITE_MOCK=true iken sahte veri, false iken .NET API kullanılır.
 
 import type { SignRecording } from "../sign/types";
+import type {
+  ClassSuffixRow,
+  RecognizedSign,
+  StudentSuffix,
+  Suffix,
+  SuffixActivity,
+  SuffixAnswer,
+  SuffixAnswerResult,
+  SuffixExercise,
+  SuffixReport,
+  TidBridge,
+} from "./suffixTypes";
 import { httpApi } from "./http";
 import { mockApi } from "./mock";
 import type {
@@ -46,8 +58,25 @@ export interface Api {
   submitAnswer(assignmentId: string, questionId: string, selected: string): Promise<AnswerResult>;
   /** İşaretle verilen cevap: kare başına 75 noktanın (x, y) koordinatları */
   submitSignAnswer(assignmentId: string, questionId: string, frames: SignRecording): Promise<AnswerResult>;
+
+  // Ek Köprüsü
+  getSuffixes(): Promise<Suffix[]>;
+  updateBridge(code: string, bridge: TidBridge): Promise<Suffix>;
+  getStudentSuffixes(studentId: string): Promise<StudentSuffix[]>;
+  /** Öğretmen eki elle açar */
+  unlockSuffix(studentId: string, code: string): Promise<StudentSuffix[]>;
+  /** Öğrenci köprü kartını gördü */
+  introduceSuffix(studentId: string, code: string): Promise<StudentSuffix>;
+  reorderSuffixes(studentId: string, codes: string[]): Promise<StudentSuffix[]>;
+  generateSuffixExercise(studentId: string, type: SuffixActivity, suffixCode?: string): Promise<SuffixExercise>;
+  answerSuffixExercise(exerciseId: string, answer: SuffixAnswer): Promise<SuffixAnswerResult>;
+  /** İşaretten Türkçeye: cümlenin işaretleri tek kayıtta, sırayla tanınır */
+  recognizeSuffixSigns(exerciseId: string, frames: SignRecording): Promise<{ signs: RecognizedSign[] }>;
+  getSuffixReport(studentId: string): Promise<SuffixReport>;
+  getClassSuffixReport(): Promise<ClassSuffixRow[]>;
 }
 
 export const api: Api = import.meta.env.VITE_MOCK === "true" ? mockApi : httpApi;
 
 export type * from "./types";
+export type * from "./suffixTypes";

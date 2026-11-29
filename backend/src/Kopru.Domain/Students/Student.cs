@@ -1,4 +1,5 @@
 using Kopru.Domain.Common;
+using Kopru.Domain.Suffixes;
 
 namespace Kopru.Domain.Students;
 
@@ -18,6 +19,13 @@ public class Student : AggregateRoot
     public int KnownWordCount { get; private set; }
     public List<WordMastery> Words { get; private set; } = [];
     public List<ReadingRecord> History { get; private set; } = [];
+    /// <summary>Ek Köprüsü: her ek için durum (WordMastery'nin ek karşılığı)</summary>
+    public List<StudentSuffixState> Suffixes { get; private set; } = [];
+    /// <summary>Ek denemeleri (olay günlüğü): hata dağılımı ve öğretmen özeti bunlardan</summary>
+    public List<SuffixAttempt> SuffixAttempts { get; private set; } = [];
+
+    /// <summary>Aynı anda en fazla bu kadar ek çalışılır: öğrenciye çok fazla yeni ek birden verilmez.</summary>
+    public const int MaxPracticingSuffixes = 2;
 
     public IEnumerable<string> KnownRoots =>
         Words.Where(w => w.Status == WordStatus.Learned).Select(w => w.Root);
@@ -40,6 +48,59 @@ public class Student : AggregateRoot
     }
 
     public void AddReading(ReadingRecord record) => History.Add(record);
+
+    /// <summary>Envanterdeki her ek için durum yoksa oluşturur: 1. basamak Introduced, diğerleri Locked, olasılıklar 0.3.</summary>
+    public void EnsureSuffixStates(IEnumerable<Suffix> inventory)
+    {
+        var order = Suffixes.Count;
+        foreach (var s in inventory.OrderBy(s => s.Level))
+        {
+            if (Suffixes.Any(x => x.SuffixCode == s.Code)) continue;
+            Suffixes.Add(new StudentSuffixState(Id, s.Code, s.Level == 1 ? SuffixStatus.Introduced : SuffixStatus.Locked, order++));
+        }
+    }
+
+    public StudentSuffixState SuffixFor(string code) =>
+        Suffixes.FirstOrDefault(s => s.SuffixCode == code) ?? throw new KeyNotFoundException($"Ek bulunamadı: {code}");
+
+    public int PracticingSuffixCount => Suffixes.Count(s => s.Status == SuffixStatus.Practicing);
+
+    /// <summary>Öğretmen eki elle açar (önkoşullar tamamlanmamış olsa da). Köprü kartı görülünce Introduced olur.</summary>
+    public void UnlockSuffix(string code) => SuffixFor(code).Unlock();
+
+    /// <summary>Öğrenci köprü kartını gördü.</summary>
+    public void IntroduceSuffix(string code) => SuffixFor(code).Introduce();
+
+    /// <summary>Öğretmen yol haritasındaki sırayı değiştirir. Listede olmayan ekler sona eklenir.</summary>
+    public void ReorderSuffixes(IReadOnlyList<string> codes)
+    {
+        var rest = Suffixes.Where(s => !codes.Contains(s.SuffixCode)).OrderBy(s => s.Order).ToList();
+        var order = 0;
+        foreach (var code in codes) SuffixFor(code).SetOrder(order++);
+        foreach (var s in rest) s.SetOrder(order++);
+    }
+
+    /// <summary>
+    /// Ek denemesini kaydeder ve durumu günceller. Ek ustalaşırsa önkoşulu tamamlanan ekler açılır.
+    /// Aynı anda en fazla <see cref="MaxPracticingSuffixes"/> ek Practicing olabilir; fazlası Introduced kalır.
+    /// </summary>
+    public void RecordSuffixAttempt(SuffixAttempt attempt, IReadOnlyCollection<Suffix> inventory)
+    {
+        var state = SuffixFor(attempt.SuffixCode);
+        if (!state.IsUnlocked) throw new InvalidOperationException($"{attempt.SuffixCode} eki henüz açılmadı.");
+        var wasMastered = state.Status == SuffixStatus.Mastered;
+        var canStart = state.Status != SuffixStatus.Introduced && state.Status != SuffixStatus.Locked
+            || PracticingSuffixCount < MaxPracticingSuffixes;
+        state.Apply(attempt.Activity, attempt.ErrorType, canStart);
+        SuffixAttempts.Add(attempt);
+
+        if (!wasMastered && state.Status == SuffixStatus.Mastered)
+        {
+            var mastered = Suffixes.Where(s => s.Status == SuffixStatus.Mastered).Select(s => s.SuffixCode).ToHashSet();
+            foreach (var s in inventory.Where(s => s.Prerequisites.All(mastered.Contains)))
+                Suffixes.FirstOrDefault(x => x.SuffixCode == s.Code && !x.IsUnlocked)?.Unlock();
+        }
+    }
 
     /// <summary>En çok dokunulan, henüz öğrenilmemiş kelime.</summary>
     public string? StruggleWord =>

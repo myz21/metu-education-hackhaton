@@ -198,4 +198,21 @@ export const mockApi: Api = {
     const answer = questions.find((q) => q.id === questionId)!.answer;
     return delay({ selected: answer, correct: true, confidence: 0.94 }, 1200);
   },
+
+  // Ek Köprüsü sahte veride yok: içerik ML'in doğruladığı alıştırma bankasından (backend) geliyor.
+  getSuffixes: () => delay([]),
+  updateBridge: () => backendOnly(),
+  getStudentSuffixes: () => delay([]),
+  unlockSuffix: () => backendOnly(),
+  introduceSuffix: () => backendOnly(),
+  reorderSuffixes: () => backendOnly(),
+  generateSuffixExercise: () => backendOnly(),
+  answerSuffixExercise: () => backendOnly(),
+  recognizeSuffixSigns: () => backendOnly(),
+  getSuffixReport: () => backendOnly(),
+  getClassSuffixReport: () => delay([]),
 };
+
+function backendOnly(): Promise<never> {
+  return Promise.reject(new Error("Ek Köprüsü için backend gerekli (VITE_MOCK=false)."));
+}

@@ -2,6 +2,7 @@ using Kopru.Domain.Assignments;
 using Kopru.Domain.Students;
 using Kopru.Domain.Texts;
 using Kopru.Infrastructure.Demo;
+using Kopru.Infrastructure.Suffixes;
 using Microsoft.EntityFrameworkCore;
 using static Kopru.Infrastructure.Demo.DemoContent;
 
@@ -48,6 +49,7 @@ public static class DemoSeed
             all[i].AddReading(new ReadingRecord("Pazar yeri", today.AddDays(-14), past[i][0].Item1, past[i][0].Item2));
             all[i].AddReading(new ReadingRecord("Okulun ilk günü", today.AddDays(-7), past[i][1].Item1, past[i][1].Item2));
         }
+        SeedSuffixes(db, ali, ece, mert);
         db.Students.AddRange(all);
 
         var adaptations = all.Select(s => new Adaptation(s.Id, DemoContent.Words(AdaptedFor[s.Id]), Questions())).ToList();
@@ -65,5 +67,58 @@ public static class DemoSeed
         db.Assignments.AddRange(assignments);
 
         await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>
+    /// Ek Köprüsü: envanter (data/seed/suffixes.json) ve öğrenci profilleri.
+    /// Ece: yönelme ekinin anlamını biliyor, biçimde (ünlü uyumu) zorlanıyor. Demo cümlesi "Dün doktor hastaya
+    /// baktı." onun çalıştığı iki eki (DAT, PAST) içeriyor. Ali: geçmiş zaman ekini sık düşürüyor (OMISSION).
+    /// Mert: hâl eklerinde ilerlemiş, bulunma ekini yönelmeyle karıştırıyor.
+    /// </summary>
+    private static void SeedSuffixes(AppDbContext db, Student ali, Student ece, Student mert)
+    {
+        var inventory = SeedFiles.LoadSuffixes();
+        db.Suffixes.AddRange(inventory);
+        foreach (var s in new[] { ali, ece, mert }) s.EnsureSuffixStates(inventory);
+
+        const SuffixStatus M = SuffixStatus.Mastered, P = SuffixStatus.Practicing, I = SuffixStatus.Introduced;
+        const SuffixErrorType C = SuffixErrorType.Correct, O = SuffixErrorType.Omission, F = SuffixErrorType.WrongFunction,
+            W = SuffixErrorType.WrongForm;
+
+        Profile(ece, "PL", M, 0.9, 0.9, (C, 6));
+        Profile(ece, "DAT", P, 0.85, 0.55, (C, 5), (W, 2));
+        Profile(ece, "LOC", I, 0.5, 0.5);
+        Profile(ece, "PAST", P, 0.7, 0.8, (C, 4), (O, 1));
+
+        Profile(ali, "PL", P, 0.55, 0.6, (C, 3), (W, 1));
+        Profile(ali, "PAST", P, 0.3, 0.6, (C, 2), (O, 5));
+
+        Profile(mert, "PL", M, 0.9, 0.85, (C, 6));
+        Profile(mert, "DAT", M, 0.85, 0.85, (C, 6));
+        Profile(mert, "LOC", P, 0.55, 0.7, (C, 2), (F, 3));
+        Profile(mert, "PAST", P, 0.65, 0.8, (C, 3), (O, 1));
+    }
+
+    private static void Profile(Student s, string code, SuffixStatus status, double pFunction, double pForm,
+        params (SuffixErrorType Error, int Count)[] history)
+    {
+        var old = s.SuffixFor(code);
+        var state = new StudentSuffixState(s.Id, code, status, old.Order, pFunction, pForm);
+        s.Suffixes.Remove(old);
+        s.Suffixes.Add(state);
+
+        var at = DateTimeOffset.UtcNow.AddDays(-3);
+        var recent = new List<bool>();
+        foreach (var (error, count) in history)
+            for (var i = 0; i < count; i++)
+            {
+                var activity = error == SuffixErrorType.WrongForm ? SuffixActivity.Harmony : SuffixActivity.Meaning;
+                s.SuffixAttempts.Add(new SuffixAttempt(code, activity, "", null, error,
+                    activity == SuffixActivity.Harmony ? SuffixSkill.Form : SuffixSkill.Function, "seed", at = at.AddMinutes(7)));
+                recent.Add(error == SuffixErrorType.Correct);
+            }
+        // Son denemelerde doğrular sonda olsun: Mastered ekler hemen geri düşmesin
+        state.SeedHistory(history.ToDictionary(h => h.Error.ToString(), h => h.Count),
+            productionCorrect: status == SuffixStatus.Mastered, recent.OrderBy(r => r));
     }
 }

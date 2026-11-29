@@ -14,9 +14,11 @@ interface Props {
   selected?: boolean;
   onClick?: () => void;
   ariaLabel?: string;
+  /** Ek Köprüsü: ekin kategori rengi (verilirse ek bu renkte ve kalın) */
+  suffixColor?: string;
 }
 
-export function WordChip({ children, parts, tone = "new", color, selected, onClick, ariaLabel }: Props) {
+export function WordChip({ children, parts, tone = "new", color, selected, onClick, ariaLabel, suffixColor }: Props) {
   const className = [
     styles.chip,
     color ? styles.custom : styles[tone],
@@ -28,7 +30,11 @@ export function WordChip({ children, parts, tone = "new", color, selected, onCli
   const content = parts ? (
     <>
       <span className={styles.root}>{parts.root}</span>
-      {parts.suffix && <span className={styles.suffix}>{parts.suffix}</span>}
+      {parts.suffix && (
+        <span className={styles.suffix} style={suffixColor ? { color: suffixColor, fontWeight: 600, opacity: 1 } : undefined}>
+          {parts.suffix}
+        </span>
+      )}
       {parts.punctuation && <span className={styles.punct}>{parts.punctuation}</span>}
     </>
   ) : (

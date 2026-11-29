@@ -13,6 +13,11 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
   </ItemGroup>
 
+  <!-- Ek Köprüsü: ek envanteri ve alıştırma bankası repo kökündeki data/seed/ klasöründe (ML ile ortak) -->
+  <ItemGroup>
+    <None Include="..\..\..\data\seed\*.json" Link="Seed\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

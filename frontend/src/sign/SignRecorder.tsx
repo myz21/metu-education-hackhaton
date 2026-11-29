@@ -14,6 +14,10 @@ interface Props {
   /** Kayıt bitince çağrılır. Promise dönerse bitene kadar "tanınıyor" gösterilir. */
   onRecorded: (frames: SignRecording) => Promise<unknown>;
   startLabel?: string;
+  /** Kayıt süresi (ms). Varsayılan 3 sn (tek işaret); işaret dizisinde işaret başına ~1,6 sn. */
+  recordMs?: number;
+  /** Kayıt sırasında gösterilecek yönerge */
+  recordingLabel?: string;
 }
 
 /** Kadraj rehberi: baş, omuzlar ve ellerin duracağı alan */
@@ -47,7 +51,7 @@ function errorMessage(err: unknown): string {
  * B2: kayıt sırasında MediaPipe ile her karede 75 nokta çıkarılır (useSignRecorder), iskelet
  * videonun üstüne çizilir ve kayıt 30 fps'e denkleştirilerek onRecorded'a verilir.
  */
-export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: Props) {
+export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla", recordMs = RECORD_MS, recordingLabel = "İşaretini yap" }: Props) {
   const { videoRef, state, start, stop } = useCamera();
   const [phase, setPhase] = useState<Phase>("ready");
   const [count, setCount] = useState(3);
@@ -79,10 +83,10 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
           .then(() => stop())
           .catch((err: unknown) => setError(errorMessage(err)))  // önceden sessizce yutuluyordu
           .finally(() => setPhase("ready"));
-      }, RECORD_MS);
+      }, recordMs);
       return () => clearTimeout(id);
     }
-  }, [phase, count, stop, startRecording, stopRecording]);
+  }, [phase, count, stop, startRecording, stopRecording, recordMs]);
 
   if (state === "off") {
     return (
@@ -101,7 +105,7 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
     );
   }
 
-  const recStyle = { "--rec": `${RECORD_MS}ms` } as CSSProperties;
+  const recStyle = { "--rec": `${recordMs}ms` } as CSSProperties;
 
   return (
     <div>
@@ -119,7 +123,7 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla" }: 
           <>
             <span className={`${styles.live} ${styles.rec}`}><span className={styles.dot} aria-hidden="true" /> Kayıt</span>
             <div className={styles.strip} style={recStyle}>
-              <span className={styles.stripTop}><Video size={16} aria-hidden="true" /> İşaretini yap</span>
+              <span className={styles.stripTop}><Video size={16} aria-hidden="true" /> {recordingLabel}</span>
               <div className={styles.progress}><span /></div>
             </div>
           </>

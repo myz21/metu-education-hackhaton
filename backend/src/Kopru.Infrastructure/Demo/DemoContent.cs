@@ -79,24 +79,24 @@ public static class DemoContent
     public static string? Video(string root) =>
         SignVideos.TryGetValue(root, out var path) ? $"https://tidsozluk.aile.gov.tr/vidz_proc/{path}" : null;
 
-    private static readonly Dictionary<string, (string Root, string? Suffix, string? Meaning)> Lexicon = new()
+    private static readonly Dictionary<string, (string Root, string? Suffix, string? Meaning, string? Code)> Lexicon = new()
     {
-        ["hasta"] = ("hasta", null, null),
-        ["ateşi"] = ("ateş", "-i", "onun"),
-        ["babasıyla"] = ("baba", "-sıyla", "onunla birlikte"),
-        ["hastaneye"] = ("hastane", "-ye", "bir yere doğru"),
-        ["gitti"] = ("git", "-ti", "geçmişte oldu"),
-        ["hemşire"] = ("hemşire", null, null),
-        ["ayşe'ye"] = ("ayşe", "-ye", "ona doğru"),
-        ["baktı"] = ("bak", "-tı", "geçmişte oldu"),
-        ["doktor"] = ("doktor", null, null),
-        ["muayene"] = ("muayene", null, null),
-        ["ilaç"] = ("ilaç", null, null),
-        ["verdi"] = ("ver", "-di", "geçmişte oldu"),
-        ["eve"] = ("ev", "-e", "bir yere doğru"),
-        ["gece"] = ("gece", null, null),
-        ["sabah"] = ("sabah", null, null),
-        ["uyudu"] = ("uyu", "-du", "geçmişte oldu"),
+        ["hasta"] = ("hasta", null, null, null),
+        ["ateşi"] = ("ateş", "-i", "onun", null),
+        ["babasıyla"] = ("baba", "-sıyla", "onunla birlikte", null),
+        ["hastaneye"] = ("hastane", "-ye", "bir yere doğru", "DAT"),
+        ["gitti"] = ("git", "-ti", "geçmişte oldu", "PAST"),
+        ["hemşire"] = ("hemşire", null, null, null),
+        ["ayşe'ye"] = ("ayşe", "-ye", "ona doğru", "DAT"),
+        ["baktı"] = ("bak", "-tı", "geçmişte oldu", "PAST"),
+        ["doktor"] = ("doktor", null, null, null),
+        ["muayene"] = ("muayene", null, null, null),
+        ["ilaç"] = ("ilaç", null, null, null),
+        ["verdi"] = ("ver", "-di", "geçmişte oldu", "PAST"),
+        ["eve"] = ("ev", "-e", "bir yere doğru", "DAT"),
+        ["gece"] = ("gece", null, null, null),
+        ["sabah"] = ("sabah", null, null, null),
+        ["uyudu"] = ("uyu", "-du", "geçmişte oldu", "PAST"),
     };
 
     /// <summary>"*kelime" yeni kelimeyi işaretler.</summary>
@@ -107,9 +107,20 @@ public static class DemoContent
             var surface = isNew ? token[1..] : token;
             var key = surface.ToLower(new System.Globalization.CultureInfo("tr-TR")).TrimEnd('.', ',', '!', '?');
             return Lexicon.TryGetValue(key, out var x)
-                ? new Word(surface, x.Root, isNew, x.Suffix, x.Meaning, Picto(x.Root), Video(x.Root))
+                ? new Word(surface, x.Root, isNew, x.Suffix, x.Meaning, Picto(x.Root), Video(x.Root), SuffixesOf(surface, x.Suffix, x.Code))
                 : new Word(surface, key, isNew, PictogramUrl: Picto(key), SignVideoUrl: Video(key));
         }).ToList();
+
+    // Ek Köprüsü: canlı uyarlamada ek dizisi ML'den gelir (ml/ekler.py); seed için sözcük tablosundaki tek ek
+    private static readonly Dictionary<string, string> Tags = new() { ["DAT"] = "Dat", ["PAST"] = "Past" };
+
+    private static List<WordSuffix>? SuffixesOf(string surface, string? suffix, string? code)
+    {
+        if (suffix is null) return null;
+        var bare = surface.TrimEnd('.', ',', '!', '?');
+        var s = suffix.TrimStart('-');
+        return [new WordSuffix(s, code is null ? "" : Tags[code], code, bare.Length - s.Length, bare.Length)];
+    }
 
     private static AnswerOption Option(string sign, string label) => new(sign, label, Picto(label));
 

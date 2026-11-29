@@ -22,6 +22,7 @@ A, kayıt arayüzünü tekrar kullanılabilir bir bileşene ayırdı: `sign/Sign
 | Çizim | `<video>`'nun hemen altına `<canvas ref={canvasRef} style={SKELETON_CANVAS_STYLE} />` |
 | Hazırım butonu | MediaPipe yüklenirken devre dışı, "Hazırlanıyor…" yazar |
 | `onRecorded` | Ref'te tutuluyor: üst bileşen her render'da yeni fonksiyon verse de 3 sn zamanlayıcı sıfırlanmaz |
+| Kayıt süresi | `recordMs` ve `recordingLabel` (isteğe bağlı). Ek Köprüsü'nün "İşaretten Türkçeye" ekranı işaret dizisini tek kayıtta alır: işaret başına ~1,6 sn |
 | Hata mesajı | `onRecorded` hata verirse sessizce "Hazırım"a dönmek yerine mesaj gösterilir: 409 "Bu soruyu zaten cevapladın", 422 "İşaretin tanınamadı…", diğerleri genel mesaj |
 
 - Görünüm ve akış (`SignRecorder.module.css`, metinler, butonlar) A'nın. B sadece yukarıdaki satırlara dokunur; değiştirmesi gerekirse önce A'ya haber verir.

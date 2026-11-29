@@ -48,6 +48,7 @@ var api = app.MapGroup("/api");
 api.MapStudentEndpoints();
 api.MapTextEndpoints();
 api.MapAssignmentEndpoints();
+api.MapSuffixEndpoints();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapHub<ClassHub>("/hubs/class");
 

@@ -123,6 +123,7 @@ class Kelime:
     ozel_isim: bool = False
     tur: str | None = None  # Zeyrek'in sözcük türü: Noun, Verb, Adj... (sözleşmede yok)
     sign_video_url: str | None = None  # Bakanlığın TİD Sözlüğü'ndeki video (ml/tid_sozluk.py)
+    suffixes: list[dict] | None = None  # Ek Köprüsü: [{surface, tag, code, start, end}] (ml/ekler.py)
 
     def sozlesme(self) -> dict:
         """Backend'in Word kaydı (snake_case)."""
@@ -134,6 +135,7 @@ class Kelime:
             "suffix_meaning": self.suffix_meaning,
             "pictogram_url": self.pictogram_url,
             "sign_video_url": self.sign_video_url,
+            "suffixes": self.suffixes or [],
         }
 
 
@@ -231,7 +233,7 @@ def _kelime(token: str, cekirdek: str, bilinen: frozenset[str], cumle_basi: bool
         ek = cekirdek.split("'", 1)[1] if kesme else None
         ozel = buyuk and (kesme or not cumle_basi or kok not in bilinen)
         return Kelime(token, kok, not ozel and kok not in bilinen, f"-{ek}" if ek else None, ozel_isim=ozel,
-                      sign_video_url=None if ozel else _isaret_videosu(kok))
+                      sign_video_url=None if ozel else _isaret_videosu(kok), suffixes=_ekler(cekirdek, kok))
 
     def puan(c: _Cozum):
         return (
@@ -253,7 +255,18 @@ def _kelime(token: str, cekirdek: str, bilinen: frozenset[str], cumle_basi: bool
         ozel_isim=ozel,
         tur=en_iyi.tur,
         sign_video_url=None if ozel else _isaret_videosu(en_iyi.kok),
+        suffixes=_ekler(cekirdek, en_iyi.kok),
     )
+
+
+def _ekler(cekirdek: str, kok: str) -> list[dict]:
+    """Ek Köprüsü için ek dizisi; kök analiziyle aynı köke sahip çözüm seçilir."""
+    from .ekler import cozumler, ek_dizisi  # ekler kok'u içe aktarıyor; döngü olmasın diye burada
+
+    if "'" in cekirdek:
+        return [e.sozlesme() for e in ek_dizisi(cekirdek).ekler]
+    es = next((a for a in cozumler(cekirdek) if a.kok == kok), None)
+    return [e.sozlesme() for e in es.ekler] if es else []
 
 
 def _isaret_videosu(kok: str) -> str | None:

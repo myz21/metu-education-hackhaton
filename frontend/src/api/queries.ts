@@ -4,6 +4,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { SignRecording } from "../sign/types";
 import { api, type AdaptRequest } from "./index";
+import type { SuffixActivity, SuffixAnswer, TidBridge } from "./suffixTypes";
 
 export const useStudents = () =>
   useQuery({ queryKey: ["students"], queryFn: api.getStudents });
@@ -59,4 +60,87 @@ export const useSubmitSignAnswer = (assignmentId: string) =>
   useMutation({
     mutationFn: ({ questionId, frames }: { questionId: string; frames: SignRecording }) =>
       api.submitSignAnswer(assignmentId, questionId, frames),
+  });
+
+// --- Ek Köprüsü ---
+
+export const useSuffixes = () =>
+  useQuery({ queryKey: ["suffixes"], queryFn: api.getSuffixes, staleTime: 60_000 });
+
+export const useStudentSuffixes = (studentId: string) =>
+  useQuery({ queryKey: ["student-suffixes", studentId], queryFn: () => api.getStudentSuffixes(studentId) });
+
+export const useSuffixReport = (studentId: string) =>
+  useQuery({ queryKey: ["suffix-report", studentId], queryFn: () => api.getSuffixReport(studentId) });
+
+export const useClassSuffixReport = () =>
+  useQuery({ queryKey: ["class-suffix-report"], queryFn: api.getClassSuffixReport });
+
+/** Ek durumları değişince öğrenci ve öğretmen ekranları yeniden çeksin */
+function useInvalidateSuffixes() {
+  const client = useQueryClient();
+  return (studentId: string) => {
+    client.invalidateQueries({ queryKey: ["student-suffixes", studentId] });
+    client.invalidateQueries({ queryKey: ["suffix-report", studentId] });
+    client.invalidateQueries({ queryKey: ["class-suffix-report"] });
+  };
+}
+
+export const useIntroduceSuffix = (studentId: string) => {
+  const invalidate = useInvalidateSuffixes();
+  return useMutation({
+    mutationFn: (code: string) => api.introduceSuffix(studentId, code),
+    onSuccess: () => invalidate(studentId),
+  });
+};
+
+export const useUnlockSuffix = (studentId: string) => {
+  const invalidate = useInvalidateSuffixes();
+  return useMutation({
+    mutationFn: (code: string) => api.unlockSuffix(studentId, code),
+    onSuccess: () => invalidate(studentId),
+  });
+};
+
+export const useReorderSuffixes = (studentId: string) => {
+  const invalidate = useInvalidateSuffixes();
+  return useMutation({
+    mutationFn: (codes: string[]) => api.reorderSuffixes(studentId, codes),
+    onSuccess: () => invalidate(studentId),
+  });
+};
+
+export const useUpdateBridge = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ code, bridge }: { code: string; bridge: TidBridge }) => api.updateBridge(code, bridge),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["suffixes"] });
+      client.invalidateQueries({ queryKey: ["suffix-report"] });
+    },
+  });
+};
+
+export const useSuffixExercise = (studentId: string, type: SuffixActivity, code?: string, round = 0) =>
+  useQuery({
+    queryKey: ["suffix-exercise", studentId, type, code ?? "", round],
+    queryFn: () => api.generateSuffixExercise(studentId, type, code),
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    retry: false,
+  });
+
+export const useAnswerSuffixExercise = (studentId: string) => {
+  const invalidate = useInvalidateSuffixes();
+  return useMutation({
+    mutationFn: ({ exerciseId, answer }: { exerciseId: string; answer: SuffixAnswer }) =>
+      api.answerSuffixExercise(exerciseId, answer),
+    onSuccess: () => invalidate(studentId),
+  });
+};
+
+export const useRecognizeSuffixSigns = () =>
+  useMutation({
+    mutationFn: ({ exerciseId, frames }: { exerciseId: string; frames: SignRecording }) =>
+      api.recognizeSuffixSigns(exerciseId, frames),
   });

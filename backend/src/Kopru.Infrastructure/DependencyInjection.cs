@@ -2,6 +2,7 @@ using Kopru.Application.Abstractions;
 using Kopru.Infrastructure.Ml;
 using Kopru.Infrastructure.Persistence;
 using Kopru.Infrastructure.Realtime;
+using Kopru.Infrastructure.Suffixes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -32,6 +33,9 @@ public static class DependencyInjection
                 c.BaseAddress = new Uri(config["Ml:BaseUrl"] ?? "http://localhost:8000/ml/");
                 c.Timeout = TimeSpan.FromSeconds(60); // LLM uyarlaması uzun sürebilir
             });
+
+        // Ek Köprüsü alıştırma bankası (data/seed/suffix_exercises.json): bir kez okunur
+        services.AddSingleton(_ => SeedFiles.LoadBank());
 
         services.AddSignalR();
         services.AddScoped<IClassNotifier, SignalRClassNotifier>();

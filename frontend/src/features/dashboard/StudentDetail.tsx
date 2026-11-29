@@ -8,6 +8,7 @@ import { ErrorNote, Loading } from "../../design/components/StateNote";
 import { StatusMark } from "../../design/components/StatusMark";
 import { WordChip } from "../../design/components/WordChip";
 import { STATUS_LABEL, percent } from "../../design/paper";
+import { SuffixGoal, SuffixMapPanel } from "../suffixes/teacher/SuffixMapPanel";
 import styles from "./StudentDetail.module.css";
 
 const ORDER: WordStatus[] = ["unknown", "learning", "learned"];
@@ -84,6 +85,7 @@ export default function StudentDetail() {
                 <div className={styles.goals}>
                   {data.suggestedWords.map((w) => <WordChip key={w} tone="new">{w}</WordChip>)}
                 </div>
+                <SuffixGoal studentId={studentId} />
               </section>
 
               <section className={`card ${styles.panel}`} aria-labelledby="history-heading">
@@ -107,6 +109,8 @@ export default function StudentDetail() {
               </section>
             </div>
           </div>
+
+          <SuffixMapPanel studentId={studentId} />
         </>
       )}
     </>

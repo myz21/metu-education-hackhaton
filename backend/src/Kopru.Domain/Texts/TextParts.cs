@@ -8,7 +8,14 @@ public record Word(
     string? Suffix = null,
     string? SuffixMeaning = null,
     string? PictogramUrl = null,
-    string? SignVideoUrl = null);
+    string? SignVideoUrl = null,
+    List<WordSuffix>? Suffixes = null);
+
+/// <summary>
+/// Ek Köprüsü: kelimedeki bir ek. Code envanterdeki kod (DAT, PAST...), envanterde yoksa null (nötr renk).
+/// Start/End kelime içindeki karakter aralığı (noktalama hariç). ML servisinden gelir.
+/// </summary>
+public record WordSuffix(string Surface, string Tag, string? Code, int Start, int End);
 
 /// <summary>Soru seçeneği. Sign, AUTSL listesindeki işaretin adı.</summary>
 public record AnswerOption(string Sign, string Label, string? PictogramUrl = null);

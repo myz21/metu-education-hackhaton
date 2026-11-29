@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    // pdf.js sadece PDF seçilince yüklenir. Geliştirme sunucusu onu baştan paketlesin, yoksa ilk denemede sayfa yenilenir.
+    optimizeDeps: { include: ["pdfjs-dist"] },
     server: {
       proxy: { "/api": api },
       // Mock veri depo kökündeki data/seed/ dosyalarını okur (backend ile aynı kaynak)

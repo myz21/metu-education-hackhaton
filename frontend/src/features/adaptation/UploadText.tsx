@@ -65,7 +65,14 @@ export default function UploadText() {
       setFileState("reading");
       setNote(null);
       try {
-        const { pdfToText } = await import("./pdfText"); // pdf.js sadece gerektiğinde yüklenir
+        let pdfToText: typeof import("./pdfText").pdfToText;
+        try {
+          ({ pdfToText } = await import("./pdfText")); // pdf.js sadece gerektiğinde yüklenir
+        } catch (err) {
+          console.error(err);
+          setNote("PDF okuyucu yüklenemedi. Sayfayı yenileyip tekrar deneyin.");
+          return;
+        }
         // Tarama en az birkaç saniye görünsün: öğretmen metnin okunduğunu fark etsin
         const [pdf] = await Promise.all([pdfToText(file), new Promise((r) => setTimeout(r, 1000))]);
         if (!pdf.text) {
@@ -75,7 +82,8 @@ export default function UploadText() {
         setText(pdf.text);
         setTitle(pdf.title ?? (title.trim() || titleFromFile(file.name)));
         setNote(`"${file.name}" dosyasındaki metin alındı. Yanlış okunan yerleri düzeltebilirsiniz.`);
-      } catch {
+      } catch (err) {
+        console.error(err);
         setNote(`"${file.name}" açılamadı. Dosya bozuk ya da şifreli olabilir.`);
       } finally {
         setFileState("idle");

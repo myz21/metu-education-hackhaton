@@ -75,6 +75,56 @@
   line-height: 1.75;
 }
 
+/* PDF taranırken metin kutusunun üstünde inen tarama çizgisi */
+.textBox {
+  position: relative;
+}
+
+.scan {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.82);
+  overflow: hidden;
+}
+
+.scanLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--teal);
+  box-shadow: 0 0 18px 6px var(--teal-tint);
+  animation: scan 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes scan {
+  to { top: calc(100% - 4px); }
+}
+
+.scanLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-full);
+  background: var(--sheet);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanLine {
+    animation: none;
+    top: 50%;
+  }
+}
+
 .textTools {
   display: flex;
   align-items: center;

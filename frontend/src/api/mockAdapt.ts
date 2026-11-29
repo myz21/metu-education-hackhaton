@@ -94,7 +94,9 @@ function simplify(text: string, student: Student, limit: number, h: AdaptHelpers
   const roots = [...new Set([...allRoots, ...h.roots])].sort((a, b) => b.length - a.length);
 
   const tokens = kept.flatMap((s) => s.split(" ").map((surface, i) => ({ surface, sentenceStart: i === 0 })));
-  const cap = Math.max(1, Math.floor(tokens.length * limit));
+  // Seviyeye göre yeni kelime payı: az kelime bilen öğrenciye sınırın yarısı, orta seviyeye dörtte üçü
+  const share = student.knownWordCount < 200 ? 0.5 : student.knownWordCount < 350 ? 0.75 : 1;
+  const cap = Math.max(1, Math.floor(tokens.length * limit * share));
 
   // 1. geçiş: kök, ek ve "yeni olabilir mi"
   const analyzed = tokens.map(({ surface, sentenceStart }) => {

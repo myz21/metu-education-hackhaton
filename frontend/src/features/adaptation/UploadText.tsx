@@ -1,4 +1,4 @@
-import { Camera, FileText, Sparkles } from "lucide-react";
+import { Camera, FileText, LoaderCircle, Sparkles } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { AdaptationResult } from "../../api";
@@ -66,7 +66,8 @@ export default function UploadText() {
       setNote(null);
       try {
         const { pdfToText } = await import("./pdfText"); // pdf.js sadece gerektiğinde yüklenir
-        const pdf = await pdfToText(file);
+        // Tarama en az birkaç saniye görünsün: öğretmen metnin okunduğunu fark etsin
+        const [pdf] = await Promise.all([pdfToText(file), new Promise((r) => setTimeout(r, 2600))]);
         if (!pdf.text) {
           setNote(`"${file.name}" taranmış bir sayfa gibi, içinde seçilebilir metin yok. "Fotoğraftan al" ile deneyin.`);
           return;
@@ -127,8 +128,18 @@ export default function UploadText() {
           </div>
           <div className={styles.field}>
             <label htmlFor="text">Metin</label>
-            <textarea id="text" className={styles.textarea} value={text} onChange={(e) => setText(e.target.value)}
-              placeholder="Metni buraya yapıştırın" />
+            <div className={styles.textBox}>
+              <textarea id="text" className={styles.textarea} value={text} onChange={(e) => setText(e.target.value)}
+                placeholder="Metni buraya yapıştırın" readOnly={fileState === "reading"} />
+              {fileState === "reading" && (
+                <div className={styles.scan} role="status">
+                  <span className={styles.scanLine} aria-hidden="true" />
+                  <span className={styles.scanLabel}>
+                    <LoaderCircle size={20} className={styles.spin} aria-hidden="true" /> PDF taranıyor
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
           <div className={styles.textTools}>
             <div className={styles.importButtons}>
@@ -143,7 +154,7 @@ export default function UploadText() {
               <span className={styles.photo}>
                 <Button variant="secondary" tabIndex={-1}>
                   <FileText size={20} aria-hidden="true" />
-                  {fileState === "reading" ? "Dosya okunuyor" : "Dosyadan al"}
+                  {fileState === "reading" ? "Taranıyor" : "Dosyadan al"}
                 </Button>
                 <input type="file" accept=".txt,.md,.pdf,.doc,.docx,text/plain,application/pdf" aria-label="Dosyadan al"
                   disabled={fileState === "reading"}

@@ -10,10 +10,10 @@ import styles from "./StudentLayout.module.css";
 export default function StudentLayout() {
   const { studentId = "" } = useParams();
   const { session, logout } = useAuth();
-  // Okuma, soru, sonuç, pratik kelimesi ve oyunda alt menü gizli: çocuk tek işe odaklansın
+  // Okuma, soru, sonuç ve pratik kelimesinde alt menü gizli: çocuk tek işe odaklansın.
+  // Oyun bir sekme olduğu için orada menü kalır.
   const focused = useMatch("/student/:studentId/:task/:id");
-  const playing = useMatch("/student/:studentId/game");
-  const hideTabs = !!focused || !!playing;
+  const hideTabs = !!focused;
   const base = `/student/${studentId}`;
 
   return (

@@ -1,0 +1,347 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  min-height: var(--touch);
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.event {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.eventTime {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--yellow-tint);
+  color: var(--yellow-ink);
+  font-weight: 700;
+}
+
+.tip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.record {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.or {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* Kartlar ve zaman kartından fiil kartına giden ok */
+.cardsWrap {
+  position: relative;
+  padding-top: 44px;
+}
+
+.arc {
+  position: absolute;
+  top: 6px;
+  height: 30px;
+  border: 3px solid #b45309;
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  animation: rise 0.6s var(--ease-out);
+}
+
+.arc::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  bottom: -8px;
+  border: 8px solid transparent;
+  border-top: 10px solid #b45309;
+}
+
+.arcLabel {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  padding: 0 var(--space-2);
+  background: var(--ground);
+  color: #92400e;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 168px;
+  padding: var(--space-3) var(--space-2);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  animation: rise 0.35s var(--ease-out);
+}
+
+.hidden {
+  justify-content: center;
+  border-style: dashed;
+  background: var(--tray);
+  cursor: pointer;
+}
+
+.q {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--line-strong);
+}
+
+.timeCard {
+  border-color: #d97706;
+  background: var(--yellow-tint);
+}
+
+.verbCard {
+  border-color: #d97706;
+}
+
+.gloss {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--teal-ink);
+}
+
+.word {
+  font-family: var(--font-read);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.suffix {
+  color: var(--sfx, var(--ink));
+}
+
+.slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: var(--touch);
+  margin-top: auto;
+  padding: 0 var(--space-2);
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--sheet);
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ready {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.filled {
+  border-style: solid;
+  border-color: var(--sfx);
+  background: var(--sfx-tint);
+  color: var(--sfx);
+}
+
+.ok {
+  border-color: var(--green);
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.no {
+  border-color: var(--red);
+  background: var(--red-tint);
+  color: var(--red);
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.slotMsg {
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--red-tint);
+  color: var(--red);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.small {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--sfx);
+  border-radius: var(--radius-md);
+  background: var(--sfx-tint);
+  color: var(--sfx);
+  font: inherit;
+  font-family: var(--font-read);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  cursor: grab;
+}
+
+.chipOn {
+  box-shadow: 0 0 0 4px var(--blue-tint);
+  transform: translateY(-2px);
+}
+
+.chipCode {
+  font-family: var(--font);
+  font-size: var(--text-xs);
+  opacity: 0.8;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border: 2px solid var(--green);
+  animation: rise 0.4s var(--ease-out);
+}
+
+.doneHead {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--green);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.lines {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+
+.lineLabel {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tidLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-weight: 700;
+  color: var(--teal-ink);
+}
+
+.tidTime {
+  color: #b45309;
+}
+
+.trLine {
+  font-family: var(--font-read);
+  font-size: var(--text-read);
+}
+
+.mark {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: var(--sfx-tint);
+  color: var(--sfx);
+  box-shadow: 0 0 0 2px var(--sfx);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arc,
+  .no,
+  .done {
+    animation: none;
+  }
+}

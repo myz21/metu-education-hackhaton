@@ -37,7 +37,7 @@ export default function ResultScreen() {
           <ul className={styles.list}>
             {unique.map((w, i) => (
               <li key={w.root}>
-                <Pictogram src={w.pictogramUrl} alt="" size={56} />
+                <Pictogram src={w.pictogramUrl} alt="" label={w.root} size={56} />
                 <span className={styles.settle} style={{ "--i": i } as CSSProperties}>
                   <WordChip tone="learning">{w.root}</WordChip>
                 </span>

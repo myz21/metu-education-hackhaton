@@ -68,18 +68,25 @@ A, ML servisi hazır olana kadar bu örnek cevapları döndüren sahte (mock) bi
 
 ## B: Yapay zekâ (Python)
 
-| # | Görev | Süre | Bağımlılık |
-|---|---|---|---|
-| B1 | ⭐ FastAPI iskeleti, mevcut `tid/` kodunu `/tani` endpoint'ine bağla | 1 sa | 0.1 |
-| B2 | ⭐ **MediaPipe JS ile nokta çıkarma (tarayıcıda)** ve Python formatıyla birebir aynı olduğunun testi | 2 sa | B1 |
-| B3 | ⭐ Hareket başlangıç/bitiş tespiti + güven eşiği | 1 sa | B2 |
-| B4 | ⭐ Kök analizi (Zeyrek) + `/kokler` endpoint'i | 1,5 sa | yok |
-| B5 | ⭐ **Uyarlama döngüsü:** LLM ile sadeleştirme + kök analiziyle oran doğrulama + tekrar deneme | 3 sa | B4 |
-| B6 | ⭐ Soru üretimi: cevabı demo setindeki bir işaret olan, 4 seçenekli sorular | 1,5 sa | B5 |
-| B7 | ⭐ LLM cevaplarını önbelleğe alma (internet kesilirse demo devam etsin) | 45 dk | B5 |
-| B8 | Fotoğraftan metin çıkarma (OCR) | 1 sa | yok |
-| B9 | DTW yedeği (AUTSL'de olmayan kelimeler için) | 1,5 sa | B2 |
-| B10 | Kelime kartında kök ve ek açıklaması ("-ye = bir yere doğru") | 45 dk | B4 |
+| # | Görev | Süre | Bağımlılık | Durum |
+|---|---|---|---|---|
+| B1 | ⭐ FastAPI iskeleti, mevcut `tid/` kodunu `/tani` endpoint'ine bağla | 1 sa | 0.1 | ✅ |
+| B2 | ⭐ **MediaPipe JS ile nokta çıkarma (tarayıcıda)** ve Python formatıyla birebir aynı olduğunun testi | 2 sa | B1 | ✅ |
+| B3 | ⭐ Hareket başlangıç/bitiş tespiti + güven eşiği | 1 sa | B2 | 🟡 Güven eşiği ve açık küme var; başlangıç/bitiş tespiti yok (sabit 3 sn kayıt) |
+| B4 | ⭐ Kök analizi (Zeyrek) + `/kokler` endpoint'i | 1,5 sa | yok | ✅ |
+| B5 | ⭐ **Uyarlama döngüsü:** LLM ile sadeleştirme + kök analiziyle oran doğrulama + tekrar deneme | 3 sa | B4 | 🟡 Çalışıyor; ücretsiz kota bitince zayıf modele düşüp kötü metin yazıyor |
+| B6 | ⭐ Soru üretimi: cevabı demo setindeki bir işaret olan, 4 seçenekli sorular | 1,5 sa | B5 | ✅ |
+| B7 | ⭐ LLM cevaplarını önbelleğe alma (internet kesilirse demo devam etsin) | 45 dk | B5 | 🟡 Önbellek var; demo metinleri önceden önbelleğe alınmadı (metinler kesinleşince) |
+| B8 | Fotoğraftan metin çıkarma (OCR) | 1 sa | yok | ⬜ |
+| B9 | DTW yedeği (AUTSL'de olmayan kelimeler için) | 1,5 sa | B2 | ⬜ |
+| B10 | Kelime kartında kök ve ek açıklaması ("-ye = bir yere doğru") | 45 dk | B4 | ✅ |
+| B11 | Ek Köprüsü: **Ek avı.** Okuma ekranında çalışılan ek gizlenir, öğrenci o eki taşıyan kelimeleri bulup dokunur; bulunanlar renklenir, kaçırılanlar sonda gösterilir (işlev, +0.05). Uyarlama cevabındaki `suffix_counts` kullanılır | 2 sa | Ek Köprüsü | ⬜ |
+| B12 | Ek Köprüsü: **Yaz (serbest üretim).** Öğrenci metinle ilgili bir cümle yazar; LLM anlamı koruyup sadece ekleri ve söz dizimini düzelten hedefi üretir; `/ml/ekler/siniflandir` hata türüne göre kategorili geri bildirim verir | 2,5 sa | Ek Köprüsü, B7 | ⬜ |
+| B13 | Ek Köprüsü: **Yerleştirme testi.** Yeni öğrenci için 6–8 soruluk kısa ek taraması; sonuca göre başlangıç durumları ve olasılıklar | 1,5 sa | Ek Köprüsü | ⬜ |
+| B14 | Ek Köprüsü: üretim alıştırmasında **kart sırasını öğretmen düzenlesin** (Türkçe söz dizimine göre) | 1 sa | Ek Köprüsü | ⬜ |
+| B15 | Ek Köprüsü: **köprü kartında video.** Kimse işaret bilmediği için öneri: köprünün TİD glosslarını (DÜN, GİTMEK...) Bakanlık TİD Sözlüğü videolarıyla eşleyip art arda oynatmak; vurgulanan işaretin videosu çerçeveli. Sözlükte olmayan gloss kartla kalır | 1,5 sa | Ek Köprüsü | ⬜ |
+
+> **Ek Köprüsü** (plan: [ek-koprusu-plan.md](ek-koprusu-plan.md)): morfoloji katmanı, alıştırma bankası, işaret dizisi tanıma ve uyarlamada ek farkındalığı yapıldı (B). B11–B15 A'nın ekranlarına da dokunur; ML tarafı B'de, ekran değişiklikleri A'ya haber verilerek.
 
 ---
 

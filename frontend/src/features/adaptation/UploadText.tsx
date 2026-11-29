@@ -94,7 +94,7 @@ export default function UploadText() {
           <div className={styles.field}>
             <label htmlFor="title">Başlık</label>
             <input id="title" className={styles.input} value={title} onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ör. Ayşe kütüphanede" />
+              placeholder="Ör. Ayşe hastanede" />
           </div>
           <div className={styles.field}>
             <label htmlFor="text">Metin</label>

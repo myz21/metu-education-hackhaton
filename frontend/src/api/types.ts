@@ -17,6 +17,17 @@ export interface Word {
   isNew: boolean;
   pictogramUrl?: string;
   signVideoUrl?: string; // TİD videosu
+  /** Ek Köprüsü: kelimedeki ekler, kelime içindeki karakter aralığıyla (noktalama hariç) */
+  suffixes?: WordSuffix[];
+}
+
+/** Kelimedeki bir ek. `code` envanterdeki kod (DAT, PAST...), envanterde yoksa yok (nötr renk). */
+export interface WordSuffix {
+  surface: string; // "ye"
+  tag: string; // Zeyrek etiketi: "Dat"
+  code?: string | null;
+  start: number;
+  end: number;
 }
 
 /** Soru seçeneği. `sign` AUTSL listesindeki işaretin adı, `label` ekranda görünen hâli. */

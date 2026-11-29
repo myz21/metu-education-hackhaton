@@ -21,6 +21,18 @@ Kaynak: https://github.com/googlefonts/noto-emoji. Lisans: Apache 2.0.
 | mutlu.svg | 1f60a |
 | pazar.svg | 1f6d2 |
 | eczane.svg | 1f48a |
+| hemsire.svg | 1f469_200d_2695_fe0f |
+| hastane.svg | 1f3e5 |
+| ilac.svg | 1f48a |
+| ates.svg | 1f321_fe0f |
+| hasta.svg | 1f912 |
+| baba.svg | 1f468 |
+| gece.svg | 1f319 |
+| sabah.svg | 1f305 |
+| uyu.svg | 1f634 |
+| para.svg | 1f4b5 |
+| hediye.svg | 1f381 |
+| muayene.svg | 1fa7a |
 
 İndirme adresi: `https://fonts.gstatic.com/s/e/notoemoji/latest/<kod>/emoji.svg`
 

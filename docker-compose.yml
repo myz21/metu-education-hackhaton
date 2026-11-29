@@ -12,7 +12,10 @@ services:
       - db-data:/var/lib/postgresql/data
 
   api:
-    build: ./backend
+    # Bağlam repo kökü: Ek Köprüsü seed dosyaları data/seed/ klasöründe (backend ve ML ortak)
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
       ConnectionStrings__Kopru: "Host=db;Database=kopru;Username=kopru;Password=kopru"
       Ml__UseMock: "true"

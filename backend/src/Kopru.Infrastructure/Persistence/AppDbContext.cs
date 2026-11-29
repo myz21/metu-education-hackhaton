@@ -2,6 +2,7 @@ using Kopru.Application.Abstractions;
 using Kopru.Domain.Assignments;
 using Kopru.Domain.Common;
 using Kopru.Domain.Students;
+using Kopru.Domain.Suffixes;
 using Kopru.Domain.Texts;
 using Kopru.Domain.Users;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IServiceProvid
     public DbSet<Student> Students => Set<Student>();
     public DbSet<Text> Texts => Set<Text>();
     public DbSet<Assignment> Assignments => Set<Assignment>();
+    public DbSet<Suffix> Suffixes => Set<Suffix>();
+    public DbSet<SuffixExercise> SuffixExercises => Set<SuffixExercise>();
     public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder b)
@@ -26,6 +29,33 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IServiceProvid
             e.Property(x => x.History).AsJson();
             e.Property(x => x.Badges).AsJson();
             e.HasMany(x => x.Words).WithOne().HasForeignKey(w => w.StudentId);
+            e.HasMany(x => x.Suffixes).WithOne().HasForeignKey(s => s.StudentId);
+            e.Property(x => x.SuffixAttempts).AsJson();
+        });
+
+        b.Entity<StudentSuffixState>(e =>
+        {
+            e.HasKey(x => new { x.StudentId, x.SuffixCode });
+            e.Property(x => x.Status).HasConversion<string>();
+            e.Property(x => x.ErrorCounts).AsJson();
+            e.Property(x => x.Recent).AsJson();
+        });
+
+        b.Entity<Suffix>(e =>
+        {
+            e.HasKey(x => x.Code);
+            e.Property(x => x.Allomorphs).AsJson();
+            e.Property(x => x.MorphTags).AsJson();
+            e.Property(x => x.Prerequisites).AsJson();
+            e.Property(x => x.ContrastSet).AsJson();
+            e.Property(x => x.Bridge).AsJson();
+        });
+
+        b.Entity<SuffixExercise>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.Ignore(x => x.DomainEvents);
+            e.Property(x => x.Type).HasConversion<string>();
         });
 
         b.Entity<WordMastery>(e =>

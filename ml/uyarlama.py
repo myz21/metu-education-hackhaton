@@ -4,6 +4,8 @@ Döngü:
   1. LLM metni öğrencinin bildiği kelimelerle yeniden yazar, soruları üretir.
   2. Zeyrek ile her kelimenin kökü bulunur, yeni kelime oranı hesaplanır (B4).
   3. Oran sınırı aşıyorsa yeni kelimeler LLM'e söylenip tekrar yazdırılır (en fazla MAKS_DENEME).
+  Ek Köprüsü: öğrencinin ek durumları verilirse çalışılan ek (Practicing) en az HEDEF_EK_TEKRAR kez geçmeli,
+  kilitli eklerden (Locked) en fazla bir tür kullanılabilir; aşılırsa aynı döngüyle düzelttirilir.
   4. En iyi deneme döner. Sorular doğrulanır: şıklar AUTSL işaret listesinde olmalı (öğrenci
      işaretle cevap verebilsin), cevap şıklardan biri olmalı. Geçerli soru yoksa yedek soru üretilir.
 """
@@ -26,6 +28,61 @@ ROOT = Path(__file__).resolve().parent.parent
 PROMPT = Path(__file__).resolve().parent / "prompts" / "uyarlama_sistem.txt"
 AUTSL_CSV = ROOT / "tid" / "data" / "SignList_ClassId_TR_EN.csv"
 MAKS_DENEME = 3
+HEDEF_EK_TEKRAR = 3
+KILITLI_EK_TUR_SINIRI = 1
+
+
+@dataclass
+class EkDurumlari:
+    """Öğrencinin ek durumları (backend StudentSuffixState): Mastered serbest, Practicing hedef, Locked kaçınılır."""
+    mastered: list[str] = field(default_factory=list)
+    practicing: list[str] = field(default_factory=list)
+    locked: list[str] = field(default_factory=list)
+
+    @property
+    def hedef(self) -> str | None:
+        return self.practicing[0] if self.practicing else None
+
+
+def ek_sayimi(kelimeler: list[Kelime]) -> dict[str, dict]:
+    """Ek kodu -> {"count", "words"}: metinde hangi ek kaç kez, hangi kelimelerde geçiyor."""
+    sayim: dict[str, dict] = {}
+    for k in kelimeler:
+        for e in k.suffixes or []:
+            if e.get("code"):
+                s = sayim.setdefault(e["code"], {"count": 0, "words": []})
+                s["count"] += 1
+                s["words"].append(k.surface.strip(".,!?;:"))
+    return sayim
+
+
+def ek_kurallari_tamam(kelimeler: list[Kelime], durum: EkDurumlari | None) -> bool:
+    if not durum:
+        return True
+    sayim = ek_sayimi(kelimeler)
+    kilitli = {c for c in durum.locked if c in sayim}
+    hedef_tamam = not durum.hedef or sayim.get(durum.hedef, {}).get("count", 0) >= HEDEF_EK_TEKRAR
+    return len(kilitli) <= KILITLI_EK_TUR_SINIRI and hedef_tamam
+
+
+def _ek_istemi(durum: EkDurumlari | None) -> str:
+    if not durum:
+        return ""
+    from .ekler import envanter
+
+    def ad(c: str) -> str:
+        e = envanter().get(c)
+        return f"{c} ({e['label']}, ör. -{e['allomorphs'][0]})" if e else c
+
+    parcalar = ["", "", "Ek kuralları (öğrenci Türkçe ekleri basamak basamak öğreniyor):"]
+    if durum.mastered:
+        parcalar.append(f"- Serbest ekler (öğrenci biliyor): {', '.join(ad(c) for c in durum.mastered)}.")
+    if durum.hedef:
+        parcalar.append(f"- Hedef ek: {ad(durum.hedef)}. Metinde en az {HEDEF_EK_TEKRAR} kez geçsin.")
+    if durum.locked:
+        parcalar.append(f"- Kaçınılacak ekler (öğrenci henüz bilmiyor): {', '.join(ad(c) for c in durum.locked)}. "
+                        f"Bunlardan en fazla {KILITLI_EK_TUR_SINIRI} türünü kullanabilirsin.")
+    return "\n".join(parcalar)
 
 
 @lru_cache(maxsize=1)
@@ -52,6 +109,7 @@ class UyarlamaSonucu:
     gecti: bool
     deneme_sayisi: int
     yeni_kokler: list[str] = field(default_factory=list)
+    ek_sayimi: dict[str, dict] = field(default_factory=dict)
 
     def sozlesme(self) -> dict:
         """Backend'in beklediği cevap (HttpMlService.AdaptResponse, snake_case)."""
@@ -63,6 +121,8 @@ class UyarlamaSonucu:
             "passed_validation": self.gecti,
             "attempts": self.deneme_sayisi,
             "new_roots": self.yeni_kokler,
+            # Ek Köprüsü: hangi ek kaç kez, hangi kelimelerde (okuma ekranı ve ek avı için)
+            "suffix_counts": self.ek_sayimi,
         }
 
 
@@ -132,7 +192,8 @@ def _istemler(metin: str, bilinen_kokler: list[str], bilinen_sayisi: int, sinir:
     return sistem, istem
 
 
-def _geri_bildirim(d: Deneme, sinir: float, anahtarlar: list[str], min_kelime: int) -> str:
+def _geri_bildirim(d: Deneme, sinir: float, anahtarlar: list[str], min_kelime: int,
+                   ek_durumu: EkDurumlari | None = None) -> str:
     yeniler = list(dict.fromkeys(k.root for k in d.kelimeler if k.is_new))
     degistir = [k for k in yeniler if k not in anahtarlar]
     metin_kokleri = {k.root for k in d.kelimeler}
@@ -153,13 +214,25 @@ def _geri_bildirim(d: Deneme, sinir: float, anahtarlar: list[str], min_kelime: i
         parcalar.append(f"Şu anahtar kelimeler metinde yok, ekle: {', '.join(eksik)}.")
     if toplam < min_kelime:
         parcalar.append(f"Metni uzat: en az {min_kelime} kelime olsun.")
+    if ek_durumu:
+        sayim = ek_sayimi(d.kelimeler)
+        kilitli = [c for c in ek_durumu.locked if c in sayim]
+        if len(kilitli) > KILITLI_EK_TUR_SINIRI:
+            ornek = "; ".join(f"{c}: {', '.join(sayim[c]['words'][:3])}" for c in kilitli)
+            parcalar.append(f"Kaçınılacak eklerden {len(kilitli)} tür kullandın ({ornek}). En fazla "
+                            f"{KILITLI_EK_TUR_SINIRI} tür kalsın; o kelimeleri eksiz ya da başka biçimde yaz.")
+        hedef = ek_durumu.hedef
+        if hedef and sayim.get(hedef, {}).get("count", 0) < HEDEF_EK_TEKRAR:
+            parcalar.append(f"Hedef ek {hedef} sadece {sayim.get(hedef, {}).get('count', 0)} kez geçiyor; en az "
+                            f"{HEDEF_EK_TEKRAR} kez geçsin.")
     parcalar.append("Türkçe karakter kullan, cümleler doğal olsun. Bilinen kelimelerle ek kısa cümleler oranı "
                     "düşürür. Aynı JSON biçimiyle tekrar yaz.")
     return "\n".join(parcalar)
 
 
 def uyarla(metin: str, bilinen_kokler: list[str] | None, sinir: float,
-           bilinen_sayisi: int | None = None, hedefler: list[str] | None = None) -> UyarlamaSonucu:
+           bilinen_sayisi: int | None = None, hedefler: list[str] | None = None,
+           ek_durumu: EkDurumlari | None = None) -> UyarlamaSonucu:
     """`hedefler`: öğretmenin metinde geçmesini istediği kelimeler (backend target_words, ör. zorlanılan kelimeler)."""
     bilinen_sayisi = bilinen_sayisi if bilinen_sayisi is not None else 150
     bilinen = bilinen_kume(bilinen_kokler, bilinen_sayisi)
@@ -167,6 +240,7 @@ def uyarla(metin: str, bilinen_kokler: list[str] | None, sinir: float,
     anahtarlar = list(dict.fromkeys([*hedef, *anahtar_kelimeler(metin, bilinen, bilinen_sayisi)]))
     min_kelime = _min_kelime(sum(a not in bilinen for a in anahtarlar), sinir)
     sistem, istem = _istemler(metin, list(bilinen_kokler or []), bilinen_sayisi, sinir, anahtarlar, min_kelime)
+    istem += _ek_istemi(ek_durumu)
 
     denemeler: list[Deneme] = []
     ek = ""
@@ -179,17 +253,19 @@ def uyarla(metin: str, bilinen_kokler: list[str] | None, sinir: float,
         oran = yeni_oran(kelimeler)
         kokler = {k.root for k in kelimeler}
         anahtar_tamam = all(a in kokler for a in anahtarlar)  # anlam korunmuş mu (kütüphane okul olmamış)
-        d = Deneme(yazilan, kelimeler, oran, cevap.get("sorular") or [], oran <= sinir + 1e-9 and anahtar_tamam)
+        d = Deneme(yazilan, kelimeler, oran, cevap.get("sorular") or [],
+                   oran <= sinir + 1e-9 and anahtar_tamam and ek_kurallari_tamam(kelimeler, ek_durumu))
         denemeler.append(d)
         if d.gecti:
             break
-        ek = _geri_bildirim(d, sinir, anahtarlar, min_kelime)
+        ek = _geri_bildirim(d, sinir, anahtarlar, min_kelime, ek_durumu)
 
     if not denemeler:
         raise llm.LlmHatasi("LLM uyarlanmış metin döndürmedi.")
     # Geçen yoksa: önce anahtar kelimeleri koruyanlar, sonra en düşük oran
     en_iyi = next((d for d in denemeler if d.gecti), None) or min(
-        denemeler, key=lambda d: (not all(a in {k.root for k in d.kelimeler} for a in anahtarlar), d.oran))
+        denemeler, key=lambda d: (not all(a in {k.root for k in d.kelimeler} for a in anahtarlar),
+                                  not ek_kurallari_tamam(d.kelimeler, ek_durumu), d.oran))
     sorular = sorulari_dogrula(en_iyi.sorular_ham, en_iyi.kelimeler, en_iyi.metin)
     if not sorular:
         sorular = sorulari_dogrula(_soru_uret(en_iyi.metin, en_iyi.kelimeler), en_iyi.kelimeler, en_iyi.metin)
@@ -202,6 +278,7 @@ def uyarla(metin: str, bilinen_kokler: list[str] | None, sinir: float,
         gecti=en_iyi.gecti,
         deneme_sayisi=len(denemeler),
         yeni_kokler=list(dict.fromkeys(k.root for k in en_iyi.kelimeler if k.is_new)),
+        ek_sayimi=ek_sayimi(en_iyi.kelimeler),
     )
 
 

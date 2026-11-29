@@ -27,7 +27,7 @@ export default function PracticeList() {
           {toPractice.map((w) => (
             <li key={w.root}>
               <Link to={`/student/${studentId}/practice/${encodeURIComponent(w.root)}`} className={`tile ${styles.pick}`}>
-                <Pictogram src={w.pictogramUrl} alt="" size={80} />
+                <Pictogram src={w.pictogramUrl} alt="" label={w.root} size={80} />
                 {w.root}
               </Link>
             </li>

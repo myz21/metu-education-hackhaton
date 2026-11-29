@@ -2,6 +2,7 @@ using Kopru.Application.Abstractions;
 using Kopru.Infrastructure.Ml;
 using Kopru.Infrastructure.Persistence;
 using Kopru.Infrastructure.Realtime;
+using Kopru.Infrastructure.Suffixes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,6 +34,8 @@ public static class DependencyInjection
                 c.Timeout = TimeSpan.FromSeconds(60); // LLM uyarlaması uzun sürebilir
             });
 
+        // Ek Köprüsü alıştırma bankası (data/seed/suffix_exercises.json): bir kez okunur
+        services.AddSingleton(_ => SeedFiles.LoadBank());
         services.AddSingleton<IPasswordHasher, Auth.IdentityPasswordHasher>();
         services.AddSingleton<ITokenService, Auth.JwtTokenService>();
 

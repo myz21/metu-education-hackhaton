@@ -27,4 +27,12 @@ public class MockMlService(IAppDbContext db) : IMlService
         var scores = request.Candidates.ToDictionary(c => c, c => c == prediction ? 0.94 : 0.02);
         return new MlRecognition(prediction, 0.94, scores);
     }
+
+    /// <summary>Sahte dizi tanıma: her pozisyonda hedef işaret (ilk aday).</summary>
+    public async Task<MlSequenceRecognition> RecognizeSequenceAsync(MlSequenceRequest request, CancellationToken ct = default)
+    {
+        await Task.Delay(600, ct);
+        var step = Math.Max(1, request.Frames.Length / Math.Max(1, request.Positions.Count));
+        return new MlSequenceRecognition(request.Positions.Select((p, i) => new MlSegment(i * step, (i + 1) * step, p[0], 0.9)).ToList());
+    }
 }

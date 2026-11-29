@@ -1,0 +1,177 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-3xl);
+}
+
+.lead {
+  color: var(--ink-soft);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: var(--shadow-flat);
+}
+
+.cta:hover {
+  background: var(--teal-ink);
+}
+
+.ctaIcon {
+  display: grid;
+  place-items: center;
+  width: var(--touch-child);
+  height: var(--touch-child);
+  border-radius: var(--radius-full);
+  background: rgb(255 255 255 / 0.18);
+}
+
+.ctaText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.ctaText strong {
+  font-size: var(--text-xl);
+}
+
+/* Yol haritası: duraklar dikey bir çizgi üzerinde */
+.road {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 0 0 var(--space-2);
+  list-style: none;
+}
+
+.road::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: calc(var(--space-2) + 21px);
+  width: 3px;
+  border-radius: 2px;
+  background: var(--line-soft);
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: 3px solid var(--sfx);
+  background: var(--sheet);
+  color: var(--sfx);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  box-shadow: var(--shadow-flat);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.head strong {
+  flex: 1;
+  font-size: var(--text-lg);
+}
+
+.status {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.note {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* Durumlar şekil ve dolgu ile de ayrılır */
+.locked .node {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  color: var(--line-strong);
+}
+
+.locked .body {
+  background: var(--tray);
+  box-shadow: none;
+}
+
+.waiting .node {
+  border-style: solid;
+  border-color: var(--sfx);
+  color: var(--sfx);
+  animation: ping 1.6s var(--ease-out) infinite;
+}
+
+.introduced .node {
+  border-style: dotted;
+}
+
+.practicing .node {
+  background: var(--sfx-tint);
+}
+
+.practicing .body {
+  border-color: var(--sfx);
+}
+
+.mastered .node {
+  background: var(--sfx);
+  color: #fff;
+}
+
+@keyframes ping {
+  50% { box-shadow: 0 0 0 6px var(--sfx-tint); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting .node {
+    animation: none;
+  }
+}

@@ -13,6 +13,9 @@ import PracticeWord from "../features/practice/PracticeWord";
 import Reading from "../features/reading/Reading";
 import ResultScreen from "../features/result/ResultScreen";
 import StudentHome from "../features/student-home/StudentHome";
+import ChoiceExercise from "../features/suffixes/ChoiceExercise";
+import MySuffixes from "../features/suffixes/MySuffixes";
+import ProductionExercise from "../features/suffixes/ProductionExercise";
 import { AuthProvider, RequireStudent, RequireTeacher } from "./AuthProvider";
 import StudentLayout from "./StudentLayout";
 import TeacherLayout from "./TeacherLayout";
@@ -42,6 +45,9 @@ export default function App() {
             <Route path="words" element={<Dictionary />} />
             <Route path="practice" element={<PracticeList />} />
             <Route path="practice/:root" element={<PracticeWord />} />
+            <Route path="suffixes" element={<MySuffixes />} />
+            <Route path="suffixes/production" element={<ProductionExercise />} />
+            <Route path="suffixes/:code/:type" element={<ChoiceExercise />} />
             <Route path="game" element={<CatchGame />} />
           </Route>
         </Routes>

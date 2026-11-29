@@ -20,8 +20,11 @@ public class IntroduceNewWords(IAppDbContext db) : IDomainEventHandler<TextPubli
         foreach (var a in text.Adaptations)
         {
             var student = students.First(s => s.Id == a.StudentId);
-            foreach (var w in a.Words.Where(w => w.IsNew))
-                student.WordFor(w.Root, w.PictogramUrl).IntroduceAsNew();
+            foreach (var w in a.Words)
+            {
+                if (w.IsNew) student.WordFor(w.Root, w.PictogramUrl, w.SignVideoUrl).IntroduceAsNew();
+                else student.Words.FirstOrDefault(x => x.Root == w.Root)?.FillMedia(w.PictogramUrl, w.SignVideoUrl);
+            }
         }
         await db.SaveChangesAsync(ct);
     }

@@ -1,0 +1,440 @@
+{
+  "not": "Ek Köprüsü ek envanteri. TİD köprüleri taslaktır (verified: false), bir TİD uzmanınca doğrulanmalı. morphTags: Zeyrek etiketleri (ml/tests/test_ekler.py gerçek çıktıyla karşılaştırır). Plan: docs/ek-koprusu-plan.md",
+  "suffixes": [
+    {
+      "code": "PL",
+      "category": "isim_cekim",
+      "label": "Çoğul eki",
+      "childLabel": "birden çok",
+      "question": "Kaç tane?",
+      "allomorphs": [
+        "ler",
+        "lar"
+      ],
+      "morphTags": [
+        "A3pl"
+      ],
+      "level": 1,
+      "prerequisites": [],
+      "contrastSet": [],
+      "tidBridge": {
+        "strategy": "TİD'de çokluğu işareti tekrarlayarak ya da ÇOK gibi bir miktar işaretiyle gösterirsin. Türkçede bu bilgi kelimenin sonuna gelir.",
+        "tidGloss": [
+          "DOKTOR",
+          "DOKTOR",
+          "GELMEK"
+        ],
+        "tidHighlightIndex": 1,
+        "turkish": "Doktorlar geldi.",
+        "turkishHighlight": {
+          "word": "Doktorlar",
+          "suffix": "lar"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "DAT",
+      "category": "isim_cekim",
+      "label": "Yönelme hâli",
+      "childLabel": "bir yere doğru",
+      "question": "Nereye?",
+      "allomorphs": [
+        "e",
+        "a",
+        "ye",
+        "ya",
+        "ne",
+        "na"
+      ],
+      "morphTags": [
+        "Dat"
+      ],
+      "level": 1,
+      "prerequisites": [],
+      "contrastSet": [
+        "LOC",
+        "ABL"
+      ],
+      "tidBridge": {
+        "strategy": "TİD'de hareketi hedefe doğru yaparsın. Türkçede \"nereye\" bilgisi yerin sonuna gelir.",
+        "tidGloss": [
+          "AYŞE",
+          "HASTANE",
+          "GİTMEK"
+        ],
+        "tidHighlightIndex": 2,
+        "turkish": "Ayşe hastaneye gitti.",
+        "turkishHighlight": {
+          "word": "hastaneye",
+          "suffix": "ye"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "LOC",
+      "category": "isim_cekim",
+      "label": "Bulunma hâli",
+      "childLabel": "bir yerde",
+      "question": "Nerede?",
+      "allomorphs": [
+        "de",
+        "da",
+        "te",
+        "ta",
+        "nde",
+        "nda"
+      ],
+      "morphTags": [
+        "Loc"
+      ],
+      "level": 1,
+      "prerequisites": [],
+      "contrastSet": [
+        "DAT",
+        "ABL"
+      ],
+      "tidBridge": {
+        "strategy": "TİD'de yeri işaret alanında bir noktaya koyar, olayı orada gösterirsin. Türkçede \"nerede\" bilgisi yerin sonuna gelir.",
+        "tidGloss": [
+          "HASTANE",
+          "DOKTOR",
+          "VAR"
+        ],
+        "tidHighlightIndex": 0,
+        "turkish": "Hastanede doktor var.",
+        "turkishHighlight": {
+          "word": "Hastanede",
+          "suffix": "de"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "PAST",
+      "category": "fiil_zaman",
+      "label": "Geçmiş zaman (-di)",
+      "childLabel": "geçmişte oldu",
+      "question": "Ne zaman oldu?",
+      "allomorphs": [
+        "di",
+        "dı",
+        "du",
+        "dü",
+        "ti",
+        "tı",
+        "tu",
+        "tü"
+      ],
+      "morphTags": [
+        "Past"
+      ],
+      "level": 2,
+      "prerequisites": [
+        "PL"
+      ],
+      "contrastSet": [
+        "PROG",
+        "FUT"
+      ],
+      "tidBridge": {
+        "strategy": "Zamanı cümlenin başında söylersin (DÜN). Türkçede bu bilgi fiilin sonuna gelir.",
+        "tidGloss": [
+          "DÜN",
+          "DOKTOR",
+          "HASTA",
+          "BAKMAK"
+        ],
+        "tidHighlightIndex": 0,
+        "turkish": "Dün doktor hastaya baktı.",
+        "turkishHighlight": {
+          "word": "baktı",
+          "suffix": "tı"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "PROG",
+      "category": "fiil_zaman",
+      "label": "Şimdiki zaman (-yor)",
+      "childLabel": "şu anda oluyor",
+      "question": "Şimdi mi oluyor?",
+      "allomorphs": [
+        "iyor",
+        "ıyor",
+        "uyor",
+        "üyor",
+        "yor"
+      ],
+      "morphTags": [
+        "Prog1"
+      ],
+      "level": 2,
+      "prerequisites": [
+        "PAST"
+      ],
+      "contrastSet": [
+        "PAST",
+        "FUT"
+      ],
+      "tidBridge": {
+        "strategy": "Cümlenin başında ŞİMDİ dersin; süren bir iş için yüz ifadesi de kullanırsın. Türkçede bu bilgi fiilin sonuna gelir.",
+        "tidGloss": [
+          "ŞİMDİ",
+          "DOKTOR",
+          "BAKMAK"
+        ],
+        "tidHighlightIndex": 0,
+        "turkish": "Doktor şimdi bakıyor.",
+        "turkishHighlight": {
+          "word": "bakıyor",
+          "suffix": "ıyor"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "ABL",
+      "category": "isim_cekim",
+      "label": "Ayrılma hâli",
+      "childLabel": "bir yerden",
+      "question": "Nereden?",
+      "allomorphs": [
+        "den",
+        "dan",
+        "ten",
+        "tan",
+        "nden",
+        "ndan"
+      ],
+      "morphTags": [
+        "Abl"
+      ],
+      "level": 3,
+      "prerequisites": [
+        "DAT",
+        "LOC"
+      ],
+      "contrastSet": [
+        "DAT",
+        "LOC"
+      ],
+      "tidBridge": {
+        "strategy": "TİD'de hareketi bir yerden uzaklaşarak yaparsın. Türkçede \"nereden\" bilgisi yerin sonuna gelir.",
+        "tidGloss": [
+          "AYŞE",
+          "HASTANE",
+          "ÇIKMAK"
+        ],
+        "tidHighlightIndex": 2,
+        "turkish": "Ayşe hastaneden çıktı.",
+        "turkishHighlight": {
+          "word": "hastaneden",
+          "suffix": "den"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "NEG",
+      "category": "fiil_olumsuz",
+      "label": "Olumsuzluk eki",
+      "childLabel": "olmuyor",
+      "question": "Oldu mu, olmadı mı?",
+      "allomorphs": [
+        "me",
+        "ma",
+        "m"
+      ],
+      "morphTags": [
+        "Neg"
+      ],
+      "level": 3,
+      "prerequisites": [
+        "PAST"
+      ],
+      "contrastSet": [],
+      "tidBridge": {
+        "strategy": "TİD'de olumsuzluk işareti yapar ve başını sallarsın. Türkçede bu bilgi fiilin içine, kökten hemen sonra gelir.",
+        "tidGloss": [
+          "AYŞE",
+          "İLAÇ",
+          "İÇMEK",
+          "YOK"
+        ],
+        "tidHighlightIndex": 3,
+        "turkish": "Ayşe ilacı içmedi.",
+        "turkishHighlight": {
+          "word": "içmedi",
+          "suffix": "me"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "P1SG",
+      "category": "iyelik",
+      "label": "1. tekil iyelik",
+      "childLabel": "benim",
+      "question": "Kimin?",
+      "allomorphs": [
+        "im",
+        "ım",
+        "um",
+        "üm",
+        "m"
+      ],
+      "morphTags": [
+        "P1sg"
+      ],
+      "level": 3,
+      "prerequisites": [
+        "PL"
+      ],
+      "contrastSet": [],
+      "tidBridge": {
+        "strategy": "TİD'de kendini işaret edersin (BENİM). Türkçede bu bilgi kelimenin sonuna gelir.",
+        "tidGloss": [
+          "BEN",
+          "KİTAP"
+        ],
+        "tidHighlightIndex": 0,
+        "turkish": "Bu benim kitabım.",
+        "turkishHighlight": {
+          "word": "kitabım",
+          "suffix": "ım"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "FUT",
+      "category": "fiil_zaman",
+      "label": "Gelecek zaman (-ecek)",
+      "childLabel": "gelecekte olacak",
+      "question": "Ne zaman olacak?",
+      "allomorphs": [
+        "ecek",
+        "acak",
+        "yecek",
+        "yacak"
+      ],
+      "morphTags": [
+        "Fut"
+      ],
+      "level": 4,
+      "prerequisites": [
+        "PAST",
+        "PROG"
+      ],
+      "contrastSet": [
+        "PAST",
+        "PROG"
+      ],
+      "tidBridge": {
+        "strategy": "Zamanı cümlenin başında söylersin (YARIN). Türkçede bu bilgi fiilin sonuna gelir.",
+        "tidGloss": [
+          "YARIN",
+          "AYŞE",
+          "OKUL",
+          "GİTMEK"
+        ],
+        "tidHighlightIndex": 0,
+        "turkish": "Yarın Ayşe okula gidecek.",
+        "turkishHighlight": {
+          "word": "gidecek",
+          "suffix": "ecek"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "ACC",
+      "category": "isim_cekim",
+      "label": "Belirtme hâli",
+      "childLabel": "o belli şeyi",
+      "question": "Hangisi?",
+      "allomorphs": [
+        "i",
+        "ı",
+        "u",
+        "ü",
+        "yi",
+        "yı",
+        "yu",
+        "yü"
+      ],
+      "morphTags": [
+        "Acc"
+      ],
+      "level": 4,
+      "prerequisites": [
+        "DAT"
+      ],
+      "contrastSet": [],
+      "tidBridge": {
+        "strategy": "TİD'de bunun doğrudan bir karşılığı yok. Türkçede bu ek, nesnenin belli bir şey olduğunu gösterir: herhangi bir ilaç değil, o ilaç.",
+        "tidGloss": [
+          "AYŞE",
+          "İLAÇ",
+          "İÇMEK"
+        ],
+        "tidHighlightIndex": 1,
+        "turkish": "Ayşe ilacı içti.",
+        "turkishHighlight": {
+          "word": "ilacı",
+          "suffix": "ı"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    },
+    {
+      "code": "Q",
+      "category": "soru",
+      "label": "Soru eki (mi)",
+      "childLabel": "soru soruyor",
+      "question": "Soru mu?",
+      "allomorphs": [
+        "mi",
+        "mı",
+        "mu",
+        "mü"
+      ],
+      "morphTags": [
+        "Ques"
+      ],
+      "level": 4,
+      "prerequisites": [
+        "PAST"
+      ],
+      "contrastSet": [],
+      "tidBridge": {
+        "strategy": "TİD'de soruyu yüz ifadenle sorarsın (kaşlar kalkar). Türkçede bunun yerine ayrı yazılan \"mi\" gelir.",
+        "tidGloss": [
+          "DOKTOR",
+          "GELMEK"
+        ],
+        "tidHighlightIndex": 1,
+        "turkish": "Doktor geldi mi?",
+        "turkishHighlight": {
+          "word": "mi",
+          "suffix": "mi"
+        },
+        "videoRef": null,
+        "verified": false
+      }
+    }
+  ]
+}

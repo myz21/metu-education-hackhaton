@@ -1,0 +1,1168 @@
+{
+ "not": "python -m ml.ek_bankasi ile üretildi. Doğru biçimler Zeyrek ile doğrulandı. Elle düzenleme; cümleleri ml/ek_bankasi.py içinde değiştirip betiği yeniden çalıştır.",
+ "meaning": [
+  {
+   "id": "m1",
+   "code": "DAT",
+   "before": "Ayşe",
+   "root": "hastane",
+   "after": "gitti.",
+   "options": [
+    {
+     "surface": "hastaneye",
+     "suffix": "ye",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "hastanede",
+     "suffix": "de",
+     "code": "LOC",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "hastaneden",
+     "suffix": "den",
+     "code": "ABL",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+  },
+  {
+   "id": "m2",
+   "code": "DAT",
+   "before": "Baba",
+   "root": "ev",
+   "after": "geldi.",
+   "options": [
+    {
+     "surface": "eve",
+     "suffix": "e",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "evde",
+     "suffix": "de",
+     "code": "LOC",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "evden",
+     "suffix": "den",
+     "code": "ABL",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "/pictograms/ev.png"
+  },
+  {
+   "id": "m3",
+   "code": "DAT",
+   "before": "Doktor",
+   "root": "hasta",
+   "after": "baktı.",
+   "options": [
+    {
+     "surface": "hastaya",
+     "suffix": "ya",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "hastada",
+     "suffix": "da",
+     "code": "LOC",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "hastadan",
+     "suffix": "dan",
+     "code": "ABL",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/3308/3308_300.png"
+  },
+  {
+   "id": "m4",
+   "code": "DAT",
+   "before": "Ali",
+   "root": "okul",
+   "after": "gitti.",
+   "options": [
+    {
+     "surface": "okula",
+     "suffix": "a",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "okulda",
+     "suffix": "da",
+     "code": "LOC",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "okuldan",
+     "suffix": "dan",
+     "code": "ABL",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "/pictograms/okul.png"
+  },
+  {
+   "id": "m5",
+   "code": "LOC",
+   "before": "Ayşe",
+   "root": "hastane",
+   "after": "uyudu.",
+   "options": [
+    {
+     "surface": "hastanede",
+     "suffix": "de",
+     "code": "LOC",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "hastaneye",
+     "suffix": "ye",
+     "code": "DAT",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "hastaneden",
+     "suffix": "den",
+     "code": "ABL",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+  },
+  {
+   "id": "m6",
+   "code": "LOC",
+   "before": "Anne",
+   "root": "ev",
+   "after": "bekledi.",
+   "options": [
+    {
+     "surface": "evde",
+     "suffix": "de",
+     "code": "LOC",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "eve",
+     "suffix": "e",
+     "code": "DAT",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "evden",
+     "suffix": "den",
+     "code": "ABL",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "/pictograms/ev.png"
+  },
+  {
+   "id": "m7",
+   "code": "LOC",
+   "before": "Ece",
+   "root": "okul",
+   "after": "kitap okudu.",
+   "options": [
+    {
+     "surface": "okulda",
+     "suffix": "da",
+     "code": "LOC",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "okula",
+     "suffix": "a",
+     "code": "DAT",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "okuldan",
+     "suffix": "dan",
+     "code": "ABL",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "/pictograms/okul.png"
+  },
+  {
+   "id": "m8",
+   "code": "ABL",
+   "before": "Ayşe",
+   "root": "hastane",
+   "after": "çıktı.",
+   "options": [
+    {
+     "surface": "hastaneden",
+     "suffix": "den",
+     "code": "ABL",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "hastaneye",
+     "suffix": "ye",
+     "code": "DAT",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "hastanede",
+     "suffix": "de",
+     "code": "LOC",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+  },
+  {
+   "id": "m9",
+   "code": "ABL",
+   "before": "Ali",
+   "root": "okul",
+   "after": "döndü.",
+   "options": [
+    {
+     "surface": "okuldan",
+     "suffix": "dan",
+     "code": "ABL",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "okula",
+     "suffix": "a",
+     "code": "DAT",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "okulda",
+     "suffix": "da",
+     "code": "LOC",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "/pictograms/okul.png"
+  },
+  {
+   "id": "m10",
+   "code": "PAST",
+   "before": "Dün Ayşe ilaç",
+   "root": "iç",
+   "after": "",
+   "options": [
+    {
+     "surface": "içti",
+     "suffix": "ti",
+     "code": "PAST",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "içiyor",
+     "suffix": "iyor",
+     "code": "PROG",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "içecek",
+     "suffix": "ecek",
+     "code": "FUT",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": null
+  },
+  {
+   "id": "m11",
+   "code": "PAST",
+   "before": "Dün doktor hastaya",
+   "root": "bak",
+   "after": "",
+   "options": [
+    {
+     "surface": "baktı",
+     "suffix": "tı",
+     "code": "PAST",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "bakıyor",
+     "suffix": "ıyor",
+     "code": "PROG",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "bakacak",
+     "suffix": "acak",
+     "code": "FUT",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/2474/2474_300.png"
+  },
+  {
+   "id": "m12",
+   "code": "PROG",
+   "before": "Şimdi doktor hastaya",
+   "root": "bak",
+   "after": "",
+   "options": [
+    {
+     "surface": "bakıyor",
+     "suffix": "ıyor",
+     "code": "PROG",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "baktı",
+     "suffix": "tı",
+     "code": "PAST",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "bakacak",
+     "suffix": "acak",
+     "code": "FUT",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/2474/2474_300.png"
+  },
+  {
+   "id": "m13",
+   "code": "PROG",
+   "before": "Şimdi Ayşe",
+   "root": "uyu",
+   "after": "",
+   "options": [
+    {
+     "surface": "uyuyor",
+     "suffix": "yor",
+     "code": "PROG",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "uyudu",
+     "suffix": "du",
+     "code": "PAST",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "uyuyacak",
+     "suffix": "yacak",
+     "code": "FUT",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/2369/2369_300.png"
+  },
+  {
+   "id": "m14",
+   "code": "FUT",
+   "before": "Yarın baba eve",
+   "root": "gel",
+   "after": "",
+   "options": [
+    {
+     "surface": "gelecek",
+     "suffix": "ecek",
+     "code": "FUT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "geldi",
+     "suffix": "di",
+     "code": "PAST",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "geliyor",
+     "suffix": "iyor",
+     "code": "PROG",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/11708/11708_300.png"
+  },
+  {
+   "id": "m15",
+   "code": "FUT",
+   "before": "Yarın Ali okula",
+   "root": "git",
+   "after": "",
+   "options": [
+    {
+     "surface": "gidecek",
+     "suffix": "ecek",
+     "code": "FUT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "gitti",
+     "suffix": "ti",
+     "code": "PAST",
+     "errorType": "WRONG_FUNCTION"
+    },
+    {
+     "surface": "gidiyor",
+     "suffix": "iyor",
+     "code": "PROG",
+     "errorType": "WRONG_FUNCTION"
+    }
+   ],
+   "pictogramUrl": "/pictograms/git.png"
+  }
+ ],
+ "harmony": [
+  {
+   "id": "h1",
+   "code": "DAT",
+   "root": "ev",
+   "options": [
+    {
+     "surface": "eve",
+     "suffix": "e",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "eva",
+     "suffix": "a",
+     "code": "DAT",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/ev.png"
+  },
+  {
+   "id": "h2",
+   "code": "DAT",
+   "root": "okul",
+   "options": [
+    {
+     "surface": "okula",
+     "suffix": "a",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "okule",
+     "suffix": "e",
+     "code": "DAT",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/okul.png"
+  },
+  {
+   "id": "h3",
+   "code": "DAT",
+   "root": "hasta",
+   "options": [
+    {
+     "surface": "hastaya",
+     "suffix": "ya",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "hastaa",
+     "suffix": "a",
+     "code": "DAT",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/3308/3308_300.png"
+  },
+  {
+   "id": "h4",
+   "code": "DAT",
+   "root": "hastane",
+   "options": [
+    {
+     "surface": "hastaneye",
+     "suffix": "ye",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "hastanee",
+     "suffix": "e",
+     "code": "DAT",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+  },
+  {
+   "id": "h5",
+   "code": "DAT",
+   "root": "kitap",
+   "options": [
+    {
+     "surface": "kitaba",
+     "suffix": "a",
+     "code": "DAT",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "kitapa",
+     "suffix": "a",
+     "code": "DAT",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/kitap.png"
+  },
+  {
+   "id": "h6",
+   "code": "LOC",
+   "root": "ev",
+   "options": [
+    {
+     "surface": "evde",
+     "suffix": "de",
+     "code": "LOC",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "evda",
+     "suffix": "da",
+     "code": "LOC",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/ev.png"
+  },
+  {
+   "id": "h7",
+   "code": "LOC",
+   "root": "kitap",
+   "options": [
+    {
+     "surface": "kitapta",
+     "suffix": "ta",
+     "code": "LOC",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "kitapda",
+     "suffix": "da",
+     "code": "LOC",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/kitap.png"
+  },
+  {
+   "id": "h8",
+   "code": "LOC",
+   "root": "okul",
+   "options": [
+    {
+     "surface": "okulda",
+     "suffix": "da",
+     "code": "LOC",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "okulde",
+     "suffix": "de",
+     "code": "LOC",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/okul.png"
+  },
+  {
+   "id": "h9",
+   "code": "ABL",
+   "root": "ev",
+   "options": [
+    {
+     "surface": "evden",
+     "suffix": "den",
+     "code": "ABL",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "evdan",
+     "suffix": "dan",
+     "code": "ABL",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/ev.png"
+  },
+  {
+   "id": "h10",
+   "code": "ABL",
+   "root": "hastane",
+   "options": [
+    {
+     "surface": "hastaneden",
+     "suffix": "den",
+     "code": "ABL",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "hastanedan",
+     "suffix": "dan",
+     "code": "ABL",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+  },
+  {
+   "id": "h11",
+   "code": "PAST",
+   "root": "git",
+   "options": [
+    {
+     "surface": "gitti",
+     "suffix": "ti",
+     "code": "PAST",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "gitdi",
+     "suffix": "di",
+     "code": "PAST",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/git.png"
+  },
+  {
+   "id": "h12",
+   "code": "PAST",
+   "root": "bak",
+   "options": [
+    {
+     "surface": "baktı",
+     "suffix": "tı",
+     "code": "PAST",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "bakdı",
+     "suffix": "dı",
+     "code": "PAST",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/2474/2474_300.png"
+  },
+  {
+   "id": "h13",
+   "code": "PAST",
+   "root": "gel",
+   "options": [
+    {
+     "surface": "geldi",
+     "suffix": "di",
+     "code": "PAST",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "geldı",
+     "suffix": "dı",
+     "code": "PAST",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/11708/11708_300.png"
+  },
+  {
+   "id": "h14",
+   "code": "PL",
+   "root": "kitap",
+   "options": [
+    {
+     "surface": "kitaplar",
+     "suffix": "lar",
+     "code": "PL",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "kitapler",
+     "suffix": "ler",
+     "code": "PL",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/kitap.png"
+  },
+  {
+   "id": "h15",
+   "code": "PL",
+   "root": "doktor",
+   "options": [
+    {
+     "surface": "doktorlar",
+     "suffix": "lar",
+     "code": "PL",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "doktorler",
+     "suffix": "ler",
+     "code": "PL",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/doktor.png"
+  },
+  {
+   "id": "h16",
+   "code": "PL",
+   "root": "anne",
+   "options": [
+    {
+     "surface": "anneler",
+     "suffix": "ler",
+     "code": "PL",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "annelar",
+     "suffix": "lar",
+     "code": "PL",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/2458/2458_300.png"
+  },
+  {
+   "id": "h17",
+   "code": "ACC",
+   "root": "kitap",
+   "options": [
+    {
+     "surface": "kitabı",
+     "suffix": "ı",
+     "code": "ACC",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "kitapı",
+     "suffix": "ı",
+     "code": "ACC",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "/pictograms/kitap.png"
+  },
+  {
+   "id": "h18",
+   "code": "ACC",
+   "root": "ilaç",
+   "options": [
+    {
+     "surface": "ilacı",
+     "suffix": "ı",
+     "code": "ACC",
+     "errorType": "CORRECT"
+    },
+    {
+     "surface": "ilaçı",
+     "suffix": "ı",
+     "code": "ACC",
+     "errorType": "WRONG_FORM"
+    }
+   ],
+   "pictogramUrl": "https://static.arasaac.org/pictograms/30116/30116_300.png"
+  }
+ ],
+ "production": [
+  {
+   "id": "p1",
+   "turkish": "Dün doktor hastaya baktı.",
+   "tidGloss": [
+    "DÜN",
+    "DOKTOR",
+    "HASTA",
+    "BAKMAK"
+   ],
+   "codes": [
+    "DAT",
+    "PAST"
+   ],
+   "timeIndex": 0,
+   "verbIndex": 3,
+   "tokens": [
+    {
+     "root": "dün",
+     "gloss": "DÜN",
+     "sign": "dun",
+     "surface": "dün",
+     "expected": null,
+     "hint": null,
+     "isTime": true,
+     "pictogramUrl": null
+    },
+    {
+     "root": "doktor",
+     "gloss": "DOKTOR",
+     "sign": "doktor",
+     "surface": "doktor",
+     "expected": null,
+     "hint": null,
+     "isTime": false,
+     "pictogramUrl": "/pictograms/doktor.png"
+    },
+    {
+     "root": "hasta",
+     "gloss": "HASTA",
+     "sign": "hasta",
+     "surface": "hastaya",
+     "expected": {
+      "code": "DAT",
+      "suffix": "ya"
+     },
+     "hint": "Doktor kime baktı?",
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/3308/3308_300.png"
+    },
+    {
+     "root": "bak",
+     "gloss": "BAKMAK",
+     "sign": "bakmak",
+     "surface": "baktı",
+     "expected": {
+      "code": "PAST",
+      "suffix": "tı"
+     },
+     "hint": "Ne zaman baktı? Cümlenin başına bak.",
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/2474/2474_300.png"
+    }
+   ],
+   "palette": [
+    {
+     "id": "c3",
+     "suffix": "a",
+     "code": "DAT"
+    },
+    {
+     "id": "c2",
+     "suffix": "da",
+     "code": "LOC"
+    },
+    {
+     "id": "c1",
+     "suffix": "ya",
+     "code": "DAT"
+    },
+    {
+     "id": "c5",
+     "suffix": "ıyor",
+     "code": "PROG"
+    },
+    {
+     "id": "c6",
+     "suffix": "dı",
+     "code": "PAST"
+    },
+    {
+     "id": "c4",
+     "suffix": "tı",
+     "code": "PAST"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "turkish": "Dün anne hastanede bekledi.",
+   "tidGloss": [
+    "DÜN",
+    "ANNE",
+    "HASTANE",
+    "BEKLEMEK"
+   ],
+   "codes": [
+    "LOC",
+    "PAST"
+   ],
+   "timeIndex": 0,
+   "verbIndex": 3,
+   "tokens": [
+    {
+     "root": "dün",
+     "gloss": "DÜN",
+     "sign": "dun",
+     "surface": "dün",
+     "expected": null,
+     "hint": null,
+     "isTime": true,
+     "pictogramUrl": null
+    },
+    {
+     "root": "anne",
+     "gloss": "ANNE",
+     "sign": "anne",
+     "surface": "anne",
+     "expected": null,
+     "hint": null,
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/2458/2458_300.png"
+    },
+    {
+     "root": "hastane",
+     "gloss": "HASTANE",
+     "sign": "hastane",
+     "surface": "hastanede",
+     "expected": {
+      "code": "LOC",
+      "suffix": "de"
+     },
+     "hint": "Anne nerede bekledi?",
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/3116/3116_300.png"
+    },
+    {
+     "root": "bekle",
+     "gloss": "BEKLEMEK",
+     "sign": "beklemek",
+     "surface": "bekledi",
+     "expected": {
+      "code": "PAST",
+      "suffix": "di"
+     },
+     "hint": "Ne zaman bekledi? Cümlenin başına bak.",
+     "isTime": false,
+     "pictogramUrl": null
+    }
+   ],
+   "palette": [
+    {
+     "id": "c3",
+     "suffix": "da",
+     "code": "LOC"
+    },
+    {
+     "id": "c1",
+     "suffix": "de",
+     "code": "LOC"
+    },
+    {
+     "id": "c2",
+     "suffix": "ye",
+     "code": "DAT"
+    },
+    {
+     "id": "c4",
+     "suffix": "di",
+     "code": "PAST"
+    },
+    {
+     "id": "c5",
+     "suffix": "iyor",
+     "code": "PROG"
+    },
+    {
+     "id": "c6",
+     "suffix": "dı",
+     "code": "PAST"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "turkish": "Dün çocuklar okulda çalıştı.",
+   "tidGloss": [
+    "DÜN",
+    "ÇOCUK ÇOCUK",
+    "OKUL",
+    "ÇALIŞMAK"
+   ],
+   "codes": [
+    "PL",
+    "LOC",
+    "PAST"
+   ],
+   "timeIndex": 0,
+   "verbIndex": 3,
+   "tokens": [
+    {
+     "root": "dün",
+     "gloss": "DÜN",
+     "sign": "dun",
+     "surface": "dün",
+     "expected": null,
+     "hint": null,
+     "isTime": true,
+     "pictogramUrl": null
+    },
+    {
+     "root": "çocuk",
+     "gloss": "ÇOCUK ÇOCUK",
+     "sign": "cocuk",
+     "surface": "çocuklar",
+     "expected": {
+      "code": "PL",
+      "suffix": "lar"
+     },
+     "hint": "Kaç çocuk vardı? İşaret iki kez yapıldı.",
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/2485/2485_300.png"
+    },
+    {
+     "root": "okul",
+     "gloss": "OKUL",
+     "sign": "okul",
+     "surface": "okulda",
+     "expected": {
+      "code": "LOC",
+      "suffix": "da"
+     },
+     "hint": "Çocuklar nerede çalıştı?",
+     "isTime": false,
+     "pictogramUrl": "/pictograms/okul.png"
+    },
+    {
+     "root": "çalış",
+     "gloss": "ÇALIŞMAK",
+     "sign": "calismak",
+     "surface": "çalıştı",
+     "expected": {
+      "code": "PAST",
+      "suffix": "tı"
+     },
+     "hint": "Ne zaman çalıştılar? Cümlenin başına bak.",
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/2599/2599_300.png"
+    }
+   ],
+   "palette": [
+    {
+     "id": "c4",
+     "suffix": "a",
+     "code": "DAT"
+    },
+    {
+     "id": "c3",
+     "suffix": "da",
+     "code": "LOC"
+    },
+    {
+     "id": "c5",
+     "suffix": "de",
+     "code": "LOC"
+    },
+    {
+     "id": "c1",
+     "suffix": "lar",
+     "code": "PL"
+    },
+    {
+     "id": "c2",
+     "suffix": "ler",
+     "code": "PL"
+    },
+    {
+     "id": "c7",
+     "suffix": "ıyor",
+     "code": "PROG"
+    },
+    {
+     "id": "c8",
+     "suffix": "dı",
+     "code": "PAST"
+    },
+    {
+     "id": "c6",
+     "suffix": "tı",
+     "code": "PAST"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "turkish": "Dün baba ilaç getirdi.",
+   "tidGloss": [
+    "DÜN",
+    "BABA",
+    "İLAÇ",
+    "GETİRMEK"
+   ],
+   "codes": [
+    "PAST"
+   ],
+   "timeIndex": 0,
+   "verbIndex": 3,
+   "tokens": [
+    {
+     "root": "dün",
+     "gloss": "DÜN",
+     "sign": "dun",
+     "surface": "dün",
+     "expected": null,
+     "hint": null,
+     "isTime": true,
+     "pictogramUrl": null
+    },
+    {
+     "root": "baba",
+     "gloss": "BABA",
+     "sign": "baba",
+     "surface": "baba",
+     "expected": null,
+     "hint": null,
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/2497/2497_300.png"
+    },
+    {
+     "root": "ilaç",
+     "gloss": "İLAÇ",
+     "sign": "ilac",
+     "surface": "ilaç",
+     "expected": null,
+     "hint": null,
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/30116/30116_300.png"
+    },
+    {
+     "root": "getir",
+     "gloss": "GETİRMEK",
+     "sign": "getirmek",
+     "surface": "getirdi",
+     "expected": {
+      "code": "PAST",
+      "suffix": "di"
+     },
+     "hint": "Ne zaman getirdi? Cümlenin başına bak.",
+     "isTime": false,
+     "pictogramUrl": "https://static.arasaac.org/pictograms/7279/7279_300.png"
+    }
+   ],
+   "palette": [
+    {
+     "id": "c1",
+     "suffix": "di",
+     "code": "PAST"
+    },
+    {
+     "id": "c2",
+     "suffix": "iyor",
+     "code": "PROG"
+    },
+    {
+     "id": "c3",
+     "suffix": "dı",
+     "code": "PAST"
+    }
+   ]
+  }
+ ]
+}

@@ -122,6 +122,8 @@ class Kelime:
     pictogram_url: str | None = None
     ozel_isim: bool = False
     tur: str | None = None  # Zeyrek'in sözcük türü: Noun, Verb, Adj... (sözleşmede yok)
+    sign_video_url: str | None = None  # Bakanlığın TİD Sözlüğü'ndeki video (ml/tid_sozluk.py)
+    suffixes: list[dict] | None = None  # Ek Köprüsü: [{surface, tag, code, start, end}] (ml/ekler.py)
 
     def sozlesme(self) -> dict:
         """Backend'in Word kaydı (snake_case)."""
@@ -132,7 +134,8 @@ class Kelime:
             "suffix": self.suffix,
             "suffix_meaning": self.suffix_meaning,
             "pictogram_url": self.pictogram_url,
-            "sign_video_url": None,
+            "sign_video_url": self.sign_video_url,
+            "suffixes": self.suffixes or [],
         }
 
 
@@ -191,8 +194,11 @@ def _ek_anlami(etiketler: list[str]) -> str | None:
 
 
 def _picto(kok: str) -> str | None:
+    """Önce frontend/public/pictograms/ (elle seçilmiş), yoksa ARASAAC eşlemesi (ml/data/arasaac.json)."""
+    from .arasaac import picto_url  # döngüsel import olmasın diye
+
     ad = ascii_kok(kok)
-    return f"/pictograms/{ad}.png" if (PICTO_DIR / f"{ad}.png").exists() else None
+    return f"/pictograms/{ad}.png" if (PICTO_DIR / f"{ad}.png").exists() else picto_url(kok)
 
 
 _NOKTALAMA = re.compile(r"^(?P<on>[^\w']*)(?P<cekirdek>[\w'’]*?)(?P<son>[^\w]*)$", re.UNICODE)
@@ -226,7 +232,8 @@ def _kelime(token: str, cekirdek: str, bilinen: frozenset[str], cumle_basi: bool
         kok = tr_lower(cekirdek.split("'")[0])
         ek = cekirdek.split("'", 1)[1] if kesme else None
         ozel = buyuk and (kesme or not cumle_basi or kok not in bilinen)
-        return Kelime(token, kok, not ozel and kok not in bilinen, f"-{ek}" if ek else None, ozel_isim=ozel)
+        return Kelime(token, kok, not ozel and kok not in bilinen, f"-{ek}" if ek else None, ozel_isim=ozel,
+                      sign_video_url=None if ozel else _isaret_videosu(kok), suffixes=_ekler(cekirdek, kok))
 
     def puan(c: _Cozum):
         return (
@@ -247,7 +254,27 @@ def _kelime(token: str, cekirdek: str, bilinen: frozenset[str], cumle_basi: bool
         pictogram_url=None if ozel else _picto(en_iyi.kok),
         ozel_isim=ozel,
         tur=en_iyi.tur,
+        sign_video_url=None if ozel else _isaret_videosu(en_iyi.kok),
+        suffixes=_ekler(cekirdek, en_iyi.kok),
     )
+
+
+def _ekler(cekirdek: str, kok: str) -> list[dict]:
+    """Ek Köprüsü için ek dizisi; kök analiziyle aynı köke sahip çözüm seçilir."""
+    from .ekler import cozumler, ek_dizisi  # ekler kok'u içe aktarıyor; döngü olmasın diye burada
+
+    if "'" in cekirdek:
+        return [e.sozlesme() for e in ek_dizisi(cekirdek).ekler]
+    es = next((a for a in cozumler(cekirdek) if a.kok == kok), None)
+    return [e.sozlesme() for e in es.ekler] if es else []
+
+
+def _isaret_videosu(kok: str) -> str | None:
+    """Durak kelimelere (ve, bir, o, on...) video verilmez: işe yaramaz ve yanlış anlam riski var
+    ("ona" bazen "on" köküyle çözülüyor, sözlükte "on" = 10 sayısı)."""
+    from .tid_sozluk import video_url  # tid_sozluk kok'u içe aktarıyor; döngü olmasın diye burada
+
+    return None if kok in durak_kelimeler() else video_url(kok)
 
 
 @lru_cache(maxsize=20000)

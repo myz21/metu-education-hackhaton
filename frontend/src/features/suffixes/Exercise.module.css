@@ -1,0 +1,267 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  min-height: var(--touch);
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.promptHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: var(--space-2);
+}
+
+.kind {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sentence {
+  font-family: var(--font-read);
+  font-size: var(--text-read);
+  line-height: 1.6;
+}
+
+.word {
+  font-weight: 600;
+}
+
+.blank {
+  display: inline-block;
+  min-width: 2.2em;
+  border-bottom: 3px dashed var(--sfx);
+  color: transparent;
+}
+
+.glow {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: var(--sfx-tint);
+  color: var(--sfx);
+  box-shadow: 0 0 0 2px var(--sfx);
+}
+
+.plus {
+  color: var(--ink-soft);
+}
+
+.legend {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* Ünlü uyumu: kalın ve ince ünlüler renk + alt çizgi biçimiyle ayrılır */
+.kalin {
+  color: #7c2d12;
+  text-decoration: underline 3px solid #ea580c;
+  text-underline-offset: 4px;
+}
+
+.ince {
+  color: #1e3a8a;
+  text-decoration: underline 3px dotted #2563eb;
+  text-underline-offset: 4px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.optionsTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 140px;
+  padding: var(--space-4);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--sfx);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.right {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.wrong {
+  border-color: var(--red);
+  background: var(--red-tint);
+}
+
+.badgeOk,
+.badgeNo {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  color: #fff;
+}
+
+.badgeOk {
+  background: var(--green);
+}
+
+.badgeNo {
+  background: var(--red);
+}
+
+.optSuffix {
+  font-family: var(--font-read);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--sfx);
+}
+
+.optLabel {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.optWord {
+  font-family: var(--font-read);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+}
+
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-lg);
+  animation: pop var(--dur) var(--ease-pop);
+}
+
+.fbOk {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.fbNo {
+  background: var(--red-tint);
+  color: var(--red);
+}
+
+@keyframes pop {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Hareketli görsel: top ve kutu, zaman çizgisi */
+.visual {
+  width: 120px;
+  height: 56px;
+}
+
+.box {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ball {
+  fill: var(--sfx);
+}
+
+.into {
+  animation: into 2.4s var(--ease-out) infinite;
+}
+
+.outof {
+  animation: outof 2.4s var(--ease-out) infinite;
+}
+
+@keyframes into {
+  0%, 15% { transform: translateX(-70px); }
+  60%, 100% { transform: none; }
+}
+
+@keyframes outof {
+  0%, 15% { transform: none; }
+  60%, 100% { transform: translateX(-70px); }
+}
+
+.line {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.dot {
+  fill: var(--line-strong);
+}
+
+.dotOn {
+  fill: var(--sfx);
+}
+
+.time {
+  font-size: 11px;
+  fill: var(--ink-soft);
+}
+
+.timeOn {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--sfx);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .into,
+  .outof {
+    animation: none;
+  }
+
+  .outof {
+    transform: translateX(-70px);
+  }
+}

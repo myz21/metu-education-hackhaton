@@ -14,8 +14,18 @@
   object-fit: contain;
 }
 
-.empty {
-  background: var(--tray);
-  border: 1.5px dashed var(--line);
-  color: var(--line-strong);
+/* Resim yok: kelimenin baş harfi, karenin boyuna göre ölçeklenir */
+.letter {
+  container-type: inline-size;
+  background: var(--blue-wash);
+  border-color: var(--blue-tint);
+  color: var(--blue);
+  user-select: none;
+}
+
+.letter span {
+  font-family: var(--font-read);
+  font-weight: 600;
+  font-size: 46cqi; /* container: karenin kendisi */
+  line-height: 1;
 }

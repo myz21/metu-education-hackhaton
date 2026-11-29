@@ -63,7 +63,7 @@ export default function Dictionary() {
         <ul className={styles.list}>
           {visible.map((w) => (
             <li key={w.root} className={`card ${styles.word}`}>
-              <Pictogram src={w.pictogramUrl} alt="" size={72} />
+              <Pictogram src={w.pictogramUrl} alt="" label={w.root} size={72} />
               <div className={styles.info}>
                 <div className={styles.top}>
                   <h2>{w.root}</h2>

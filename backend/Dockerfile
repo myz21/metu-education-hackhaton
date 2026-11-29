@@ -1,7 +1,9 @@
+# Derleme bağlamı repo kökü (docker-compose.yml): Ek Köprüsü seed dosyaları data/seed/ klasöründe, ML ile ortak.
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
-COPY . .
-RUN dotnet publish src/Kopru.Api -c Release -o /app
+COPY backend/ backend/
+COPY data/ data/
+RUN dotnet publish backend/src/Kopru.Api -c Release -o /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app

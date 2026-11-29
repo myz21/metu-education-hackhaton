@@ -8,6 +8,7 @@ import { Pill } from "../../design/components/Pill";
 import { ErrorNote, Loading } from "../../design/components/StateNote";
 import { WordChip } from "../../design/components/WordChip";
 import { percent } from "../../design/paper";
+import { ClassSuffixCard } from "../suffixes/teacher/ClassSuffixCard";
 import styles from "./TeacherDashboard.module.css";
 
 function Activity({ activity }: { activity: StudentActivity }) {
@@ -161,6 +162,7 @@ export default function TeacherDashboard() {
             {visible.map((s) => <StudentCard key={s.student.id} s={s} />)}
           </div>
           <StruggleWords data={data} />
+          <ClassSuffixCard />
         </>
       )}
     </>

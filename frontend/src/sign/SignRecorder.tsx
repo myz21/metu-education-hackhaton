@@ -16,6 +16,10 @@ interface Props {
   startLabel?: string;
   /** MediaPipe'ın o an gördüğü eller rozet olarak gösterilsin (pratik ekranı) */
   showLive?: boolean;
+  /** Kayıt süresi (ms). Varsayılan 3 sn (tek işaret); işaret dizisinde işaret başına ~1,6 sn. */
+  recordMs?: number;
+  /** Kayıt sırasında gösterilecek yönerge */
+  recordingLabel?: string;
 }
 
 /** Kadraj rehberi: baş, omuzlar ve ellerin duracağı alan */
@@ -49,7 +53,7 @@ function errorMessage(err: unknown): string {
  * B2: kayıt sırasında MediaPipe ile her karede 75 nokta çıkarılır (useSignRecorder), iskelet
  * videonun üstüne çizilir ve kayıt 30 fps'e denkleştirilerek onRecorded'a verilir.
  */
-export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla", showLive = false }: Props) {
+export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla", showLive = false, recordMs = RECORD_MS, recordingLabel = "İşaretini yap" }: Props) {
   const { videoRef, state, start, stop } = useCamera();
   const [phase, setPhase] = useState<Phase>("ready");
   const [count, setCount] = useState(3);
@@ -82,18 +86,18 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla", sh
           .then(() => stop())
           .catch((err: unknown) => setError(errorMessage(err)))  // önceden sessizce yutuluyordu
           .finally(() => setPhase("ready"));
-      }, RECORD_MS);
+      }, recordMs);
       return () => clearTimeout(id);
     }
-  }, [phase, count, stop, startRecording, stopRecording]);
+  }, [phase, count, stop, startRecording, stopRecording, recordMs]);
 
   // Kayıtta kalan saniye (sadece gösterim, kayıt zamanlayıcısını etkilemez)
   useEffect(() => {
     if (phase !== "recording") return;
-    setLeft(RECORD_MS / 1000);
+    setLeft(Math.round(recordMs / 1000));
     const id = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);
     return () => clearInterval(id);
-  }, [phase]);
+  }, [phase, recordMs]);
 
   const hands = (live.leftHand ? 1 : 0) + (live.rightHand ? 1 : 0);
   const liveLabel = !live.pose ? "Vücudun görünmüyor" : hands === 2 ? "İki el görünüyor" : hands === 1 ? "Bir el görünüyor" : "El görünmüyor";
@@ -115,7 +119,7 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla", sh
     );
   }
 
-  const recStyle = { "--rec": `${RECORD_MS}ms` } as CSSProperties;
+  const recStyle = { "--rec": `${recordMs}ms` } as CSSProperties;
 
   return (
     <div>
@@ -137,7 +141,7 @@ export function SignRecorder({ onRecorded, startLabel = "İşaretle cevapla", sh
             <span className={`${styles.live} ${styles.rec}`}><span className={styles.dot} aria-hidden="true" /> Kayıt</span>
             <span className={styles.timer} aria-hidden="true">00:0{left}</span>
             <div className={styles.strip} style={recStyle}>
-              <span className={styles.stripTop}><Video size={16} aria-hidden="true" /> İşaretini yap</span>
+              <span className={styles.stripTop}><Video size={16} aria-hidden="true" /> {recordingLabel}</span>
               <div className={styles.progress}><span /></div>
             </div>
           </>

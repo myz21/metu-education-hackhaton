@@ -17,13 +17,32 @@ import type {
   WordStatus,
 } from "./types";
 
-// Somut nesneler Google Noto Emoji (SVG), fiiller ve özel kavramlar ARASAAC (PNG).
-const NOTO = new Set(["kitap", "ev", "okul", "kalem", "anne", "ogretmen", "doktor", "arkadas", "sehir", "hafta", "mutlu", "pazar", "eczane"]);
-const picto = (name: string) => `/pictograms/${name}.${NOTO.has(name) ? "svg" : "png"}`;
+// Görsel: önce public/pictograms/ (somut nesneler Noto Emoji SVG, fiiller ARASAAC PNG),
+// yoksa ARASAAC sitesinden (backend DemoContent.Picto ile aynı).
+const NOTO_PICTOS = new Set(["kitap", "ev", "okul", "kalem", "anne", "ogretmen", "doktor", "arkadas", "sehir", "hafta", "mutlu", "pazar", "eczane", "hemsire", "hastane", "ilac", "ates", "hasta", "baba", "gece", "sabah", "uyu", "para", "hediye", "muayene"]);
+const LOCAL_PICTOS = new Set(["aile", "al", "git", "gorevli", "kutuphane", "raf", "bak", "getir", "gotur", "odunc"]);
+const ARASAAC_PICTOS: Record<string, number> = {
+  "hemşire": 2375, "muayene": 27142, "ateş": 5470, "hastane": 3116, "ilaç": 30116, "hasta": 3308, "baba": 2497, "anne": 2458, "gece": 7181, "sabah": 25704, "uyu": 2369, "bak": 2474, "ver": 17038, "para": 4630, "hediye": 3149, "pazar": 32942,
+};
+const ASCII: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
+const picto = (root: string) => {
+  const ascii = root.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, (c) => ASCII[c]);
+  if (NOTO_PICTOS.has(ascii)) return `/pictograms/${ascii}.svg`;
+  if (LOCAL_PICTOS.has(ascii)) return `/pictograms/${ascii}.png`;
+  const id = ARASAAC_PICTOS[root];
+  return id ? `https://static.arasaac.org/pictograms/${id}/${id}_300.png` : undefined;
+};
 
-export const SAMPLE_TITLE = "Ayşe kütüphanede";
+export const SAMPLE_TITLE = "Ayşe hastanede";
 export const SAMPLE_TEXT =
-  "Ayşe hafta sonu ailesiyle birlikte şehir kütüphanesine gitti. Raflardaki kitaplara tek tek baktı ve görevliden iki kitap ödünç aldı. Kitapları iki hafta sonra geri getirecek.";
+  "Ayşe bir gece çok hasta oldu. Ateşi yükseldi ve başı ağrıdı. Sabah babasıyla birlikte hastaneye gitti. Önce bir hemşire Ayşe'nin ateşine baktı. Sonra doktor onu dikkatle muayene etti ve ona bir ilaç verdi. Ayşe eve dönünce ilacını içti ve erken uyudu.";
+
+// T.C. Aile ve Sosyal Hizmetler Bakanlığı, Güncel TİD Sözlüğü videoları (backend DemoContent.SignVideos ile aynı).
+const SIGN_VIDEOS: Record<string, string> = {
+  "hemşire": "1565/degiske/1565-01_cr_0.5.mp4", "muayene": "1181/degiske/1181-01_cr_0.5.mp4", "ateş": "0746/degiske/746-01_cr_0.5.mp4", "hastane": "0318/degiske/318-01_cr_0.5.mp4", "doktor": "0157/degiske/157-01_cr_0.5.mp4", "ilaç": "0889/degiske/889-01_cr_0.5.mp4", "hasta": "0054/degiske/54-01_cr_0.5.mp4", "baba": "0025/degiske/25-01_cr_0.5.mp4", "anne": "0038/degiske/38-01_cr_0.5.mp4", "git": "0005/degiske/05-01_cr_0.5.mp4", "ev": "0073/degiske/73-01_cr_0.5.mp4", "gece": "0733/degiske/733-01_cr_0.5.mp4", "sabah": "0282/degiske/282-01_cr_0.5.mp4", "uyu": "0284/degiske/284-01_cr_0.5.mp4", "bak": "0013/degiske/13-01_cr_0.5.mp4", "ver": "0018/degiske/18-01_cr_0.5.mp4", "gel": "0020/degiske/20-01_cr_0.5.mp4", "arkadaş": "0055/degiske/55-01_cr_0.5.mp4", "öğretmen": "0094/degiske/94-01_cr_0.5.mp4", "kitap": "0061/degiske/61-01_cr_0.5.mp4", "okul": "0041/degiske/41-01_cr_0.5.mp4", "kalem": "0782/degiske/782-01_cr_0.5.mp4", "aile": "0074/degiske/74-01_cr_0.5.mp4", "al": "0044/degiske/44-01_cr_0.5.mp4", "mutlu": "0237/degiske/237-01_cr_0.5.mp4", "iyi": "0033/degiske/33-01_cr_0.5.mp4", "para": "0045/degiske/45-01_cr_0.5.mp4", "hediye": "0515/degiske/515-01_cr_0.5.mp4", "pazar": "1264/degiske/1264-03_cr_0.5.mp4",
+};
+const video = (root: string) =>
+  SIGN_VIDEOS[root] ? `https://tidsozluk.aile.gov.tr/vidz_proc/${SIGN_VIDEOS[root]}` : undefined;
 
 const students: Student[] = [
   { id: "ali", name: "Ali", knownWordCount: 150 },
@@ -33,24 +52,16 @@ const students: Student[] = [
 
 // Kök analizi sonucu (gerçekte ML servisindeki Zeyrek'ten gelir).
 const lexicon: Record<string, Omit<Word, "surface" | "isNew">> = {
-  ailesiyle: { root: "aile", suffix: "-siyle", suffixMeaning: "onunla birlikte", pictogramUrl: picto("aile") },
-  annesiyle: { root: "anne", suffix: "-siyle", suffixMeaning: "onunla birlikte", pictogramUrl: picto("anne") },
-  kütüphaneye: { root: "kütüphane", suffix: "-ye", suffixMeaning: "bir yere doğru", pictogramUrl: picto("kutuphane") },
-  görevliden: { root: "görevli", suffix: "-den", suffixMeaning: "birinden, bir yerden", pictogramUrl: picto("gorevli") },
-  raflardaki: { root: "raf", suffix: "-lardaki", suffixMeaning: "birçok rafın üstündeki", pictogramUrl: picto("raf") },
-  kitap: { root: "kitap", pictogramUrl: picto("kitap") },
-  kitaplara: { root: "kitap", suffix: "-lara", suffixMeaning: "birçok kitaba doğru", pictogramUrl: picto("kitap") },
-  kitapları: { root: "kitap", suffix: "-ları", suffixMeaning: "birçok kitabı", pictogramUrl: picto("kitap") },
-  gitti: { root: "git", suffix: "-ti", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("git") },
-  aldı: { root: "al", suffix: "-dı", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("al") },
-  eve: { root: "ev", suffix: "-e", suffixMeaning: "bir yere doğru", pictogramUrl: picto("ev") },
-  şehirdeki: { root: "şehir", suffix: "-deki", suffixMeaning: "onun içindeki", pictogramUrl: picto("sehir") },
-  baktı: { root: "bak", suffix: "-tı", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("bak") },
-  ödünç: { root: "ödünç", pictogramUrl: picto("odunc") },
-  hafta: { root: "hafta", pictogramUrl: picto("hafta") },
-  getirecek: { root: "getir", suffix: "-ecek", suffixMeaning: "gelecekte olacak", pictogramUrl: picto("getir") },
-  götürdü: { root: "götür", suffix: "-dü", suffixMeaning: "geçmişte oldu", pictogramUrl: picto("gotur") },
-  mutluydu: { root: "mutlu", suffix: "-ydu", suffixMeaning: "geçmişte öyleydi", pictogramUrl: picto("mutlu") },
+  ateşi: { root: "ateş", suffix: "-i", suffixMeaning: "onun" },
+  babasıyla: { root: "baba", suffix: "-sıyla", suffixMeaning: "onunla birlikte" },
+  hastaneye: { root: "hastane", suffix: "-ye", suffixMeaning: "bir yere doğru" },
+  gitti: { root: "git", suffix: "-ti", suffixMeaning: "geçmişte oldu" },
+  "ayşe'ye": { root: "ayşe", suffix: "-ye", suffixMeaning: "ona doğru" },
+  baktı: { root: "bak", suffix: "-tı", suffixMeaning: "geçmişte oldu" },
+  doktor: { root: "doktor" },
+  verdi: { root: "ver", suffix: "-di", suffixMeaning: "geçmişte oldu" },
+  eve: { root: "ev", suffix: "-e", suffixMeaning: "bir yere doğru" },
+  uyudu: { root: "uyu", suffix: "-du", suffixMeaning: "geçmişte oldu" },
 };
 
 /** "*kelime" yeni kelimeyi işaretler. Noktalama kelimeye yapışık kalır. */
@@ -59,30 +70,27 @@ function words(sentence: string): Word[] {
     const isNew = token.startsWith("*");
     const surface = isNew ? token.slice(1) : token;
     const key = surface.toLocaleLowerCase("tr").replace(/[.,!?]/g, "");
-    return { surface, isNew, ...(lexicon[key] ?? { root: key }) };
+    const entry = lexicon[key] ?? { root: key };
+    return { surface, isNew, ...entry, pictogramUrl: picto(entry.root), signVideoUrl: video(entry.root) };
   });
 }
 
-const option = (sign: string, label: string, pictogram?: string): AnswerOption => ({
-  sign,
-  label,
-  pictogramUrl: pictogram ? picto(pictogram) : undefined,
-});
+const option = (sign: string, label: string): AnswerOption => ({ sign, label, pictogramUrl: picto(label) });
 
 const questions: Question[] = [
   {
     id: "q1",
-    text: "Ayşe ne aldı?",
-    options: [option("kitap", "kitap", "kitap"), option("kalem", "kalem", "kalem"),
-      option("ev", "ev", "ev"), option("okul", "okul", "okul")],
-    answer: "kitap",
+    text: "Ayşe kiminle hastaneye gitti?",
+    options: [option("baba", "baba"), option("anne", "anne"),
+      option("arkadas", "arkadaş"), option("ogretmen", "öğretmen")],
+    answer: "baba",
   },
   {
     id: "q2",
-    text: "Ayşe kiminle gitti?",
-    options: [option("arkadas", "arkadaş", "arkadas"), option("aile", "aile", "aile"),
-      option("ogretmen", "öğretmen", "ogretmen"), option("doktor", "doktor", "doktor")],
-    answer: "aile",
+    text: "Doktor Ayşe'ye ne verdi?",
+    options: [option("ilac", "ilaç"), option("kitap", "kitap"),
+      option("para", "para"), option("hediye", "hediye")],
+    answer: "ilac",
   },
 ];
 
@@ -93,11 +101,11 @@ function adapted(student: Student, sentence: string): AdaptedText {
 
 const adaptations: AdaptedText[] = [
   adapted(students[0],
-    "Ayşe annesiyle *kütüphaneye gitti. Orada çok kitap vardı. Ayşe bir kitap aldı."),
+    "Ayşe bir gece hasta oldu. Sabah babasıyla hastaneye gitti. Bir *hemşire Ayşe'ye baktı. Doktor onu *muayene etti ve ona bir ilaç verdi."),
   adapted(students[1],
-    "Ayşe hafta sonu ailesiyle birlikte şehirdeki *kütüphaneye gitti. Raflardaki kitaplara tek tek baktı. Sonra *görevliden iki kitap ödünç aldı. Kitapları iki hafta sonra geri getirecek."),
+    "Ayşe bir gece çok hasta oldu. *Ateşi yükseldi ve başı ağrıdı. Sabah babasıyla birlikte hastaneye gitti. Önce bir *hemşire Ayşe'nin ateşine baktı. Sonra doktor onu dikkatle *muayene etti ve ona bir ilaç verdi. Ayşe eve dönünce ilacını içti."),
   adapted(students[2],
-    "Ayşe hafta sonu ailesiyle *kütüphaneye gitti. Orada çok kitap vardı. Ayşe *görevliden iki kitap aldı. Kitapları eve götürdü. Ayşe çok mutluydu."),
+    "Ayşe bir gece çok hasta oldu. *Ateşi vardı. Sabah babasıyla hastaneye gitti. Bir *hemşire Ayşe'ye baktı. Sonra doktor onu *muayene etti ve ona bir ilaç verdi. Ayşe eve gelip uyudu."),
 ];
 
 const assignments: Assignment[] = adaptations.map((a) => ({
@@ -108,30 +116,31 @@ const assignments: Assignment[] = adaptations.map((a) => ({
 
 const overview: StudentSummary[] = [
   { student: students[0], activity: { kind: "reading", title: SAMPLE_TITLE },
-    lastComprehension: 0.5, struggleWord: "pazar", learnedThisWeek: 3, level: 3, streakDays: 2 },
+    lastComprehension: 0.5, struggleWord: "hemşire", learnedThisWeek: 3, level: 3, streakDays: 2 },
   { student: students[1], activity: { kind: "done", title: SAMPLE_TITLE },
-    lastComprehension: 1, struggleWord: "görevli", learnedThisWeek: 6, level: 6, streakDays: 4 },
+    lastComprehension: 1, struggleWord: "pazar", learnedThisWeek: 6, level: 6, streakDays: 4 },
   { student: students[2], activity: { kind: "answering", title: SAMPLE_TITLE, question: 1, total: 2 },
-    lastComprehension: 0.75, struggleWord: "kütüphane", learnedThisWeek: 4, level: 4, streakDays: 1 },
+    lastComprehension: 0.75, struggleWord: "ateş", learnedThisWeek: 4, level: 4, streakDays: 1 },
 ];
 
-const m = (root: string, status: WordStatus, pictogram?: string): WordMastery => ({
-  root, status, pictogramUrl: pictogram ? picto(pictogram) : undefined,
+const m = (root: string, status: WordStatus): WordMastery => ({
+  root, status, pictogramUrl: picto(root), signVideoUrl: video(root),
 });
 
+// Backend DemoSeed ile aynı.
 const wordMaps: Record<string, WordMastery[]> = {
-  ali: [m("kitap", "learned", "kitap"), m("ev", "learned", "ev"), m("okul", "learned", "okul"),
-    m("anne", "learned", "anne"), m("git", "learned", "git"), m("al", "learning", "al"),
-    m("kalem", "learned", "kalem"), m("aile", "learning", "aile"), m("pazar", "unknown", "pazar"),
-    m("kütüphane", "unknown", "kutuphane"), m("öğretmen", "learned", "ogretmen"), m("arkadaş", "learning", "arkadas")],
-  ece: [m("kitap", "learned", "kitap"), m("aile", "learned", "aile"), m("raf", "learned", "raf"),
-    m("kütüphane", "learning", "kutuphane"), m("görevli", "learning", "gorevli"), m("ödünç", "learned", "odunc"),
-    m("şehir", "learned", "sehir"), m("hafta", "learned", "hafta"), m("doktor", "learned", "doktor"),
-    m("arkadaş", "learned", "arkadas"), m("pazar", "learned", "pazar"), m("eczane", "unknown", "eczane")],
-  mert: [m("kitap", "learned", "kitap"), m("ev", "learned", "ev"), m("aile", "learned", "aile"),
-    m("git", "learned", "git"), m("al", "learned", "al"), m("kütüphane", "unknown", "kutuphane"),
-    m("görevli", "unknown", "gorevli"), m("raf", "learning", "raf"), m("okul", "learned", "okul"),
-    m("öğretmen", "learning", "ogretmen"), m("mutlu", "learned", "mutlu"), m("hafta", "learning", "hafta")],
+  ali: [m("kitap", "learned"), m("ev", "learned"), m("okul", "learned"),
+    m("anne", "learned"), m("git", "learned"), m("baba", "learned"),
+    m("kalem", "learned"), m("doktor", "learning"), m("hastane", "learning"),
+    m("hemşire", "unknown"), m("muayene", "learning"), m("öğretmen", "learned"), m("arkadaş", "learning")],
+  ece: [m("kitap", "learned"), m("aile", "learned"), m("baba", "learned"),
+    m("doktor", "learned"), m("hastane", "learned"), m("ilaç", "learned"),
+    m("hasta", "learned"), m("hemşire", "learning"), m("muayene", "learning"),
+    m("ateş", "learning"), m("arkadaş", "learned"), m("pazar", "unknown")],
+  mert: [m("kitap", "learned"), m("ev", "learned"), m("aile", "learned"),
+    m("git", "learned"), m("baba", "learned"), m("doktor", "learned"),
+    m("hasta", "learned"), m("hastane", "learning"), m("hemşire", "learning"), m("okul", "learned"),
+    m("muayene", "learning"), m("ateş", "learning")],
 };
 
 const details: Record<string, StudentDetail> = Object.fromEntries(
@@ -261,4 +270,21 @@ export const mockApi: Api = {
     const answer = questions.find((q) => q.id === questionId)!.answer;
     return delay({ selected: answer, correct: true, confidence: 0.94 }, 1200);
   },
+
+  // Ek Köprüsü sahte veride yok: içerik ML'in doğruladığı alıştırma bankasından (backend) geliyor.
+  getSuffixes: () => delay([]),
+  updateBridge: () => backendOnly(),
+  getStudentSuffixes: () => delay([]),
+  unlockSuffix: () => backendOnly(),
+  introduceSuffix: () => backendOnly(),
+  reorderSuffixes: () => backendOnly(),
+  generateSuffixExercise: () => backendOnly(),
+  answerSuffixExercise: () => backendOnly(),
+  recognizeSuffixSigns: () => backendOnly(),
+  getSuffixReport: () => backendOnly(),
+  getClassSuffixReport: () => delay([]),
 };
+
+function backendOnly(): Promise<never> {
+  return Promise.reject(new Error("Ek Köprüsü için backend gerekli (VITE_MOCK=false)."));
+}

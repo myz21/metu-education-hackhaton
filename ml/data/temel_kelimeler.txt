@@ -2,7 +2,7 @@
 # Öğrencinin bildiği kelime sayısı N ise bu listenin ilk N kelimesi "biliniyor" kabul edilir
 # (backend sadece "öğrenildi" işaretli birkaç kökü gönderiyor; bu liste aradaki boşluğu doldurur).
 # Kaynak: çocuk kitaplarında ve okuma-yazma setlerinde sık geçen somut kelimelerden elle derlendi (hackathon varsayımı).
-# Demo metninin öğretilecek kelimeleri (kütüphane, raf, görevli, ödünç) bilerek listede yok.
+# Demo metinlerinin öğretilecek kelimeleri (kütüphane, raf, görevli, ödünç; hemşire, muayene, ateş) bilerek listede yok.
 
 # 1–50: aile, ev, temel eylemler
 anne baba ev okul su git gel al ver ye iç yap gör bak oku yaz otur kalk koş oyna uyu
@@ -88,3 +88,7 @@ ses gürültü sessiz
 yorgun aç tok
 korku cesaret
 kahraman prenses kral
+
+# 307+: daha seyrek ama yaygın (yalnızca 300+ kelime bilen öğrenciye bilinir sayılır)
+# Demo metni "Ayşe hastanede"nin öğrettiği kelimeler (hemşire, muayene, ateş) bilerek listede yok.
+yüksel ağrı dikkat dön erken
